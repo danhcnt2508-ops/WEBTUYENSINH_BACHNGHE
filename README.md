@@ -55,7 +55,7 @@ DoAn_TuyenSinh_BachNghe/
 
 ---
 
-## 3. Các Kết quả Trọng tâm Đã Hoàn Thành (Đối chiếu Yêu cầu GVHD)
+## 3. Các Kết quả Trọng tâm Đã Hoàn Thành
 
 ### A. Phân tích Thiết kế Hệ thống (SRS, RBAC, BFD, Use Case, DFD)
 * **Đặc tả SRS & Ma trận RBAC:** Hoàn thiện yêu cầu chức năng (`FR-01` đến `FR-08`), phi chức năng (`NFR-01` đến `NFR-04`) và phân quyền CRUD chi tiết cho **5 nhóm vai trò**: `Thí sinh`, `Cán bộ Số hóa`, `Cán bộ Duyệt xét tuyển`, `Cán bộ Tư vấn`, và `Quản trị viên (Admin)`.
