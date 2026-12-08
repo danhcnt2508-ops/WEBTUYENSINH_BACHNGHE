@@ -1,0 +1,143 @@
+﻿@model WEBTUYENSINH_BACHNGHE.Models.HoSoTuyenSinh
+@{
+    ViewBag.Title = "Thẩm định Hồ sơ " + Model.MaHoSo;
+    Layout = "~/Views/Shared/_LayoutAdmin.cshtml";
+    var bangCap = Model.BangCapDiemSoes.FirstOrDefault();
+    var lePhi = Model.LePhiTuyenSinhs.FirstOrDefault();
+}
+
+<div class="container py-4">
+    <div class="d-flex justify-content-between align-items-center mb-3">
+        <h4 class="fw-bold text-primary mb-0">THẨM ĐỊNH HỒ SƠ: @Model.MaHoSo</h4>
+        <a href="@Url.Action("DanhSachDuyet")" class="btn btn-outline-secondary btn-sm">← Quay lại danh sách</a>
+    </div>
+
+    @if (TempData["Success"] != null)
+    {
+        <div class="alert alert-success">@TempData["Success"]</div>
+    }
+
+    <div class="row g-4">
+        <!-- Cột trái: Thông tin thí sinh, điểm số & minh chứng -->
+        <div class="col-md-7">
+            <div class="card shadow-sm mb-3">
+                <div class="card-header bg-light fw-bold">1. Thông tin Thí sinh & Lệ phí</div>
+                <div class="card-body">
+                    <p class="mb-1"><strong>Họ và tên:</strong> @Model.ThiSinh.HoTen (@Model.ThiSinh.GioiTinh - @Model.ThiSinh.NgaySinh.ToString("dd/MM/yyyy"))</p>
+                    <p class="mb-1"><strong>Số CCCD:</strong> @Model.ThiSinh.SoCCCD | <strong>SĐT:</strong> @Model.ThiSinh.SoDienThoai</p>
+                    <p class="mb-1"><strong>Địa chỉ thường trú:</strong> @Model.ThiSinh.DiaChiThuongTruXa, @Model.ThiSinh.DiaChiThuongTruTinh</p>
+                    <p class="mb-0">
+                        <strong>Lệ phí:</strong>
+                        @if (lePhi != null)
+                        {
+                            <span class="badge @(lePhi.TrangThaiThanhToan == "Đã thanh toán" ? "bg-success" : "bg-warning text-dark")">
+                                @lePhi.TrangThaiThanhToan (@lePhi.SoTien.ToString("N0") VNĐ - @lePhi.MaGiaoDich)
+                            </span>
+                        }
+                    </p>
+                </div>
+            </div>
+
+            <div class="card shadow-sm mb-3">
+                <div class="card-header bg-light fw-bold">2. Danh sách Nguyện vọng Đăng ký</div>
+                <div class="card-body p-0">
+                    <table class="table table-bordered table-sm mb-0">
+                        <thead class="table-secondary">
+                            <tr>
+                                <th>NV</th>
+                                <th>Mã & Tên ngành</th>
+                                <th>Tổ hợp</th>
+                                <th>Trạng thái</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @foreach (var nv in Model.NguyenVongDangKies.OrderBy(x => x.ThuTuNguyenVong))
+                            {
+                                <tr>
+                                    <td class="text-center fw-bold">@nv.ThuTuNguyenVong</td>
+                                    <td>[@nv.NganhDaoTao.TrinhDoDaoTao] @nv.NganhDaoTao.MaNganh - @nv.NganhDaoTao.TenNganh</td>
+                                    <td>@nv.ToHopXetTuyen.MaToHop</td>
+                                    <td>@nv.TrangThaiNguyenVong</td>
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <div class="card shadow-sm">
+                <div class="card-header bg-light fw-bold">3. Điểm học bạ & Tệp Minh chứng đối soát</div>
+                <div class="card-body">
+                    @if (bangCap != null)
+                    {
+                        <p>
+                            <strong>Loại bằng:</strong> @bangCap.LoaiBangCap |
+                            <strong>Môn 1:</strong> @bangCap.DiemTBMMon1 |
+                            <strong>Môn 2:</strong> @bangCap.DiemTBMMon2 |
+                            <strong>Môn 3:</strong> @(bangCap.DiemTBMMon3?.ToString() ?? "N/A") |
+                            <span class="text-danger fw-bold">ĐTB: @bangCap.DiemTrungBinhCong</span>
+                        </p>
+                        <ul class="list-unstyled mb-0">
+                            <li>📄 Học bạ: <code>@(bangCap.FileHocBaURL ?? "Thiếu file")</code></li>
+                            <li>🪪 CCCD Mặt trước: <code>@(bangCap.FileCCCDMatTruocURL ?? "Thiếu file")</code></li>
+                            <li>🪪 CCCD Mặt sau: <code>@(bangCap.FileCCCDMatSauURL ?? "Thiếu file")</code></li>
+                            <li>🎓 Bằng tốt nghiệp: <code>@(bangCap.FileBangTotNghiepURL ?? "Thiếu file")</code></li>
+                        </ul>
+                    }
+                </div>
+            </div>
+        </div>
+
+        <!-- Cột phải: Form Cán bộ Duyệt chuyển trạng thái & Ghi Audit Log -->
+        <div class="col-md-5">
+            <div class="card shadow border-primary">
+                <div class="card-header bg-primary text-white fw-bold">4. Quyết định Thẩm định & Xét tuyển</div>
+                <div class="card-body">
+                    <div class="mb-3">
+                        Trạng thái hiện tại:
+                        <span class="badge bg-@Model.TrangThaiHoSo.MauHienThi fs-6">@Model.TrangThaiHoSo.TenTrangThai</span>
+                    </div>
+
+                    @using (Html.BeginForm("CapNhatTrangThaiDuyet", "HoSoTuyenSinh", FormMethod.Post))
+                    {
+                        @Html.AntiForgeryToken()
+                        <input type="hidden" name="hoSoId" value="@Model.HoSoID" />
+
+                        <div class="mb-3">
+                            <label class="form-label fw-semibold">Chuyển sang Trạng thái mới *</label>
+                            @Html.DropDownList("trangThaiMoiId", (SelectList)ViewBag.TrangThaiList, new { @class = "form-select", required = "required" })
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label fw-semibold">Chọn Nguyện vọng trúng tuyển (nếu chọn Trúng tuyển)</label>
+                            <select name="nguyenVongTrungTuyenId" class="form-select">
+                                <option value="">-- Mặc định NV1 nếu trúng tuyển --</option>
+                                @foreach (var nv in Model.NguyenVongDangKies.OrderBy(x => x.ThuTuNguyenVong))
+                                {
+                                    <option value="@nv.NguyenVongID">NV @nv.ThuTuNguyenVong: @nv.NganhDaoTao.TenNganh (@nv.NganhDaoTao.TrinhDoDaoTao)</option>
+                                }
+                            </select>
+                        </div>
+
+                        <div class="form-check mb-3">
+                            <input class="form-check-input" type="checkbox" name="xacNhanDaDongLePhi" value="true" id="chkLePhi"
+                                   @(lePhi != null && lePhi.TrangThaiThanhToan == "Đã thanh toán" ? "checked disabled" : "") />
+                            <label class="form-check-label" for="chkLePhi">
+                                Xác nhận đã thu đủ lệ phí xét tuyển (30.000 VNĐ)
+                            </label>
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label fw-semibold">Nội dung phản hồi / Lý do bổ sung / Từ chối</label>
+                            <textarea name="noiDungPhanHoi" class="form-control" rows="3" placeholder="Nhập ghi chú gửi thí sinh...">@Model.NoiDungPhanHoi</textarea>
+                        </div>
+
+                        <button type="submit" class="btn btn-primary w-100 fw-bold py-2">
+                            Lưu Quyết định & Ghi Nhật ký Hệ thống
+                        </button>
+                    }
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

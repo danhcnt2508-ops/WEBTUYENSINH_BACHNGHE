@@ -1,0 +1,68 @@
+﻿/* Set padding to keep content from hitting the edges */
+.body-content {
+    margin-top: 15px;
+    padding-left: 15px;
+    padding-right: 15px;
+}
+
+/* Override the default bootstrap behavior where horizontal description lists 
+   will truncate terms that are too long to fit in the left column 
+*/
+.dl-horizontal dt {
+    white-space: normal;
+}
+
+/* Set width on the form input elements since they're 100% wide by default */
+input,
+select,
+textarea {
+    max-width: 280px;
+}
+
+/* định dạng 4 cột của footer */
+.footer-limiter {
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    background-color: #0055ff; /* Màu nền xanh đặc trưng của footer */
+    color: #ffffff;
+    padding: 30px 15px;
+}
+
+.footer-group {
+    flex: 1;
+    min-width: 220px;
+    margin: 10px;
+}
+
+.footer-group h6 {
+        font-size: 16px;
+        font-weight: bold;
+        margin-bottom: 15px;
+        border-bottom: 2px solid rgba(255,255,255,0.2);
+        padding-bottom: 5px;
+}
+
+.footer-contact div {
+    margin-bottom: 10px;
+}
+
+/* Định dạng danh sách kết nối Cột 3 Footer nằm ngang */
+.social-list {
+    list-style: none; /* Xóa bỏ dấu chấm tròn của thẻ ul */
+    padding: 0;
+    margin: 0;
+    display: flex; /* Sắp xếp các phần tử con nằm ngang */
+    align-items: center; /* Căn giữa theo chiều dọc */
+    gap: 12px; /* Khoảng cách giữa các icon */
+}
+
+.social-list li a img {
+    display: block;
+    transition: transform 0.2s ease;
+}
+
+/* Hiệu ứng phóng to nhẹ khi di chuột vào icon */
+.social-list li a img:hover {
+     transform: scale(1.1);
+}

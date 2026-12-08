@@ -1,0 +1,89 @@
+﻿
+@model WEBTUYENSINH_BACHNGHE.Models.ThiSinh
+@{
+    ViewBag.Title = "Thông tin Cá nhân Thí sinh";
+    Layout = "~/Views/Shared/_LayoutAdmin.cshtml";
+}
+
+<div class="container py-4">
+    <div class="row justify-content-center">
+        <div class="col-lg-8">
+            <div class="d-flex justify-content-between align-items-center mb-3">
+                <h4 class="fw-bold text-primary mb-0">HỒ SƠ THÔNG TIN CÁ NHÂN (PII)</h4>
+                <a href="@Url.Action("HoSoCuaToi", "HoSoTuyenSinh")" class="btn btn-outline-secondary btn-sm">← Về Hồ sơ xét tuyển</a>
+            </div>
+
+            @if (TempData["Success"] != null)
+            {
+                <div class="alert alert-success">@TempData["Success"]</div>
+            }
+            @if (ViewBag.Error != null)
+            {
+                <div class="alert alert-danger">@ViewBag.Error</div>
+            }
+
+            <div class="card shadow-sm">
+                <div class="card-body p-4">
+                    @using (Html.BeginForm("ThongTinCaNhan", "Account", FormMethod.Post))
+                    {
+                        @Html.AntiForgeryToken()
+
+                        <div class="row g-3">
+                            <div class="col-md-6">
+                                <label class="form-label fw-semibold">Số CCCD (Tài khoản định danh - Không thể đổi)</label>
+                                <input type="text" class="form-control bg-light fw-bold" value="@Model.SoCCCD" readonly />
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label fw-semibold">Họ và tên *</label>
+                                <input type="text" name="HoTen" class="form-control" value="@Model.HoTen" required />
+                            </div>
+
+                            <div class="col-md-4">
+                                <label class="form-label fw-semibold">Ngày sinh *</label>
+                                <input type="date" name="NgaySinh" class="form-control" value="@Model.NgaySinh.ToString("yyyy-MM-dd")" required />
+                            </div>
+                            <div class="col-md-4">
+                                <label class="form-label fw-semibold">Giới tính *</label>
+                                <select name="GioiTinh" class="form-select">
+                                    <option value="Nam" @(Model.GioiTinh == "Nam" ? "selected" : "")>Nam</option>
+                                    <option value="Nữ" @(Model.GioiTinh == "Nữ" ? "selected" : "")>Nữ</option>
+                                </select>
+                            </div>
+                            <div class="col-md-4">
+                                <label class="form-label fw-semibold">Dân tộc</label>
+                                <input type="text" name="DanToc" class="form-control" value="@Model.DanToc" />
+                            </div>
+
+                            <div class="col-md-12">
+                                <label class="form-label fw-semibold">Số điện thoại liên hệ *</label>
+                                <input type="tel" name="SoDienThoai" class="form-control" value="@Model.SoDienThoai" required />
+                            </div>
+
+                            <div class="col-md-6">
+                                <label class="form-label">Phường / Xã (Thường trú) *</label>
+                                <input type="text" name="DiaChiThuongTruXa" class="form-control" value="@Model.DiaChiThuongTruXa" required />
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label">Tỉnh / Thành phố (Thường trú) *</label>
+                                <input type="text" name="DiaChiThuongTruTinh" class="form-control" value="@Model.DiaChiThuongTruTinh" required />
+                            </div>
+
+                            <div class="col-md-6">
+                                <label class="form-label">Phường / Xã (Tạm trú)</label>
+                                <input type="text" name="DiaChiTamTruXa" class="form-control" value="@Model.DiaChiTamTruXa" />
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label">Tỉnh / Thành phố (Tạm trú)</label>
+                                <input type="text" name="DiaChiTamTruTinh" class="form-control" value="@Model.DiaChiTamTruTinh" />
+                            </div>
+                        </div>
+
+                        <div class="mt-4">
+                            <button type="submit" class="btn btn-primary px-4 fw-bold">Lưu thay đổi thông tin</button>
+                        </div>
+                    }
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

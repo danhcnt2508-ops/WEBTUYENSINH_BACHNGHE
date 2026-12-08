@@ -1,0 +1,72 @@
+﻿@model IEnumerable<WEBTUYENSINH_BACHNGHE.Models.HoSoTuyenSinh>
+@{
+    ViewBag.Title = "Quản lý & Thẩm định Hồ sơ Tuyển sinh";
+    Layout = "~/Views/Shared/_LayoutAdmin.cshtml";
+}
+
+<div class="container py-4">
+    <div class="d-flex justify-content-between align-items-center mb-3">
+        <h4 class="fw-bold text-primary mb-0">DANH SÁCH HỒ SƠ TUYỂN SINH CẦN THẨM ĐỊNH</h4>
+        <div>
+            <a href="@Url.Action("Index", "Dashboard")" class="btn btn-outline-dark btn-sm">📊 Xem Dashboard KPI</a>
+            <a href="@Url.Action("QuanLyPhanLoai", "TuVan")" class="btn btn-outline-info btn-sm">🤖 Kiểm duyệt NLP</a>
+        </div>
+    </div>
+
+    @using (Html.BeginForm("DanhSachDuyet", "HoSoTuyenSinh", FormMethod.Get, new { @class = "row g-2 mb-3 bg-light p-3 rounded border" }))
+    {
+        <div class="col-md-4">
+            @Html.DropDownList("dotId", ViewBag.DotList as SelectList ?? new SelectList(Enumerable.Empty<SelectListItem>()), "-- Tất cả đợt tuyển sinh --", new { @class = "form-select form-select-sm" })
+        </div>
+        <div class="col-md-3">
+            @Html.DropDownList("trangThaiId", ViewBag.TrangThaiList as SelectList ?? new SelectList(Enumerable.Empty<SelectListItem>()), "-- Tất cả trạng thái --", new { @class = "form-select form-select-sm" })
+        </div>
+
+        <div class="col-md-3">
+            <input type="text" name="keyword" value="@ViewBag.Keyword" class="form-control form-control-sm" placeholder="Mã hồ sơ, Họ tên, CCCD..." />
+        </div>
+        <div class="col-md-2">
+            <button type="submit" class="btn btn-primary btn-sm w-100">Lọc dữ liệu</button>
+        </div>
+    }
+
+    <div class="table-responsive">
+        <table class="table table-hover table-bordered align-middle">
+            <thead class="table-primary">
+                <tr>
+                    <th>Mã hồ sơ</th>
+                    <th>Thí sinh / CCCD</th>
+                    <th>Đợt tuyển sinh</th>
+                    <th>Nguyện vọng 1</th>
+                    <th>Ngày nộp</th>
+                    <th>Trạng thái</th>
+                    <th style="width:120px">Thao tác</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var item in Model)
+                {
+                    var nv1 = item.NguyenVongDangKies.OrderBy(n => n.ThuTuNguyenVong).FirstOrDefault();
+                    <tr>
+                        <td class="fw-bold">@item.MaHoSo</td>
+                        <td>
+                            @item.ThiSinh.HoTen<br />
+                            <small class="text-muted">CCCD: @item.ThiSinh.SoCCCD</small>
+                        </td>
+                        <td>@item.DotTuyenSinh.TenDot</td>
+                        <td>@(nv1 != null ? $"[{nv1.NganhDaoTao.TrinhDoDaoTao}] {nv1.NganhDaoTao.TenNganh}" : "-")</td>
+                        <td>@item.NgayNopHoSo.ToString("dd/MM/yyyy HH:mm")</td>
+                        <td>
+                            <span class="badge bg-@item.TrangThaiHoSo.MauHienThi">@item.TrangThaiHoSo.TenTrangThai</span>
+                        </td>
+                        <td class="text-center">
+                            <a href="@Url.Action("ChiTietDuyet", new { id = item.HoSoID })" class="btn btn-sm btn-primary">Thẩm định</a>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+        @Html.Partial("_Pagination")
+    </div>
+
+</div>

@@ -1,0 +1,173 @@
+﻿@model WEBTUYENSINH_BACHNGHE.Models.XetTuyenIndexViewModel
+@{
+    ViewBag.Title = "Chạy Luồng Xét tuyển Tự động";
+    Layout = "~/Views/Shared/_LayoutAdmin.cshtml";
+}
+
+<div class="container py-4">
+    <div class="d-flex justify-content-between align-items-center mb-3">
+        <div>
+            <h4 class="fw-bold text-primary mb-0">HỆ THỐNG XÉT TUYỂN TỰ ĐỘNG THEO CHỈ TIÊU & NGUYỆN VỌNG</h4>
+            <small class="text-muted">Nguyên tắc: Lọc hồ sơ [Đã duyệt] -> Xếp điểm TB giảm dần -> Ưu tiên NV1 -> NV2 -> NV3</small>
+        </div>
+        <a href="@Url.Action("DanhSachDuyet", "HoSoTuyenSinh")" class="btn btn-outline-secondary btn-sm">← Danh sách Hồ sơ</a>
+    </div>
+
+    @if (TempData["Success"] != null)
+    {
+        <div class="alert alert-success fw-semibold shadow-sm">@TempData["Success"]</div>
+    }
+    @if (TempData["Warning"] != null)
+    {
+        <div class="alert alert-warning shadow-sm">@TempData["Warning"]</div>
+    }
+    @if (TempData["Error"] != null || ViewBag.Error != null)
+    {
+        <div class="alert alert-danger shadow-sm">@(TempData["Error"] ?? ViewBag.Error)</div>
+    }
+
+    <!-- Thanh chọn đợt & Nút kích hoạt chạy xét tuyển -->
+    <div class="card shadow-sm border-primary mb-4">
+        <div class="card-body bg-light">
+            <div class="row g-3 align-items-end">
+                <div class="col-md-5">
+                    @using (Html.BeginForm("Index", "XetTuyen", FormMethod.Get, new { id = "formChonDot" }))
+                    {
+                        <label class="form-label fw-bold">1. Chọn Đợt tuyển sinh cần xét:</label>
+                        @Html.DropDownList("dotTuyenSinhId", (SelectList)ViewBag.DotTuyenSinhList,
+                            new { @class = "form-select", onchange = "document.getElementById('formChonDot').submit();" })
+                    }
+                </div>
+
+                <div class="col-md-4">
+                    <div class="p-2 bg-white border rounded text-center">
+                        <span class="small text-muted d-block">Hồ sơ [Đã duyệt] chờ xét / Đã trúng tuyển</span>
+                        <span class="fs-5 fw-bold text-primary">@Model.TongHoSoDaDuyet</span>
+                        <span class="text-muted">chờ xét</span> |
+                        <span class="fs-5 fw-bold text-success">@Model.TongHoSoDaTrungTuyen</span>
+                        <span class="text-muted">trúng tuyển</span>
+                    </div>
+                </div>
+
+                <div class="col-md-3">
+                    @using (Html.BeginForm("ChayXetTuyenTuDong", "XetTuyen", FormMethod.Post))
+                    {
+                        @Html.AntiForgeryToken()
+                        <input type="hidden" name="dotTuyenSinhId" value="@Model.DotTuyenSinhID" />
+                        <button type="submit" class="btn btn-danger w-100 py-2 fw-bold shadow-sm"
+                                @(Model.TongHoSoDaDuyet == 0 ? "disabled" : "")
+                                onclick="return confirm('Xác nhận khởi chạy thuật toán xét tuyển tự động cho đợt [@Model.TenDotTuyenSinh]?\nHệ thống sẽ xét toàn bộ @Model.TongHoSoDaDuyet hồ sơ [Đã duyệt] và cập nhật trạng thái trúng tuyển vào CSDL.');">
+                            🚀 Chạy Xét tuyển Tự động
+                        </button>
+                    }
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Bảng 1: Kết quả Danh sách Thí sinh Trúng tuyển -->
+    <div class="card shadow-sm mb-4">
+        <div class="card-header bg-success text-white d-flex justify-content-between align-items-center">
+            <span class="fw-bold">
+                @(Model.DaChayXetTuyen
+                    ? $"🎉 KẾT QUẢ THÍ SINH VỪA TRÚNG TUYỂN TRONG PHIÊN CHẠY ({Model.DanhSachTrungTuyen.Count} thí sinh)"
+                    : $"DANH SÁCH THÍ SINH ĐÃ TRÚNG TUYỂN CỦA ĐỢT ({Model.DanhSachTrungTuyen.Count} thí sinh)")
+            </span>
+        </div>
+        <div class="card-body p-0">
+            @if (!Model.DanhSachTrungTuyen.Any())
+            {
+                <div class="p-3 text-muted">Chưa có thí sinh trúng tuyển nào được ghi nhận trong đợt này.</div>
+            }
+            else
+            {
+                <div class="table-responsive">
+                    <table class="table table-striped table-bordered table-sm align-middle mb-0">
+                        <thead class="table-light">
+                            <tr>
+                                <th class="text-center" style="width:50px">STT</th>
+                                <th>Mã Hồ sơ</th>
+                                <th>Họ và tên Thí sinh</th>
+                                <th>Số CCCD</th>
+                                <th class="text-center">Điểm XT</th>
+                                <th class="text-center">Đỗ tại</th>
+                                <th>Mã ngành</th>
+                                <th>Ngành trúng tuyển</th>
+                                <th>Trình độ</th>
+                                <th class="text-center">Tổ hợp</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @{ int stt = 1; }
+                            @foreach (var ts in Model.DanhSachTrungTuyen)
+                            {
+                                <tr>
+                                    <td class="text-center">@(stt++)</td>
+                                    <td class="fw-bold text-primary">@ts.MaHoSo</td>
+                                    <td class="fw-semibold">@ts.HoTenThiSinh</td>
+                                    <td>@ts.SoCCCD</td>
+                                    <td class="text-center fw-bold text-danger">@ts.DiemXetTuyen.ToString("0.00")</td>
+                                    <td class="text-center"><span class="badge bg-success">NV @ts.NguyenVongTrungTuyen</span></td>
+                                    <td><code>@ts.MaNganh</code></td>
+                                    <td>@ts.TenNganh</td>
+                                    <td>@ts.TrinhDoDaoTao</td>
+                                    <td class="text-center">@ts.MaToHop</td>
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+                </div>
+            }
+        </div>
+    </div>
+
+    <!-- Bảng 2: Bảng Chỉ tiêu & Điểm chuẩn Thực tế 49 Ngành -->
+    <div class="card shadow-sm">
+        <div class="card-header bg-primary text-white fw-bold">
+            📊 BẢNG CHỈ TIÊU, SỐ LƯỢNG TRÚNG TUYỂN & ĐIỂM CHUẨN THỰC TẾ THEO NGÀNH
+        </div>
+        <div class="card-body p-0">
+            <div class="table-responsive" style="max-height: 480px; overflow-y: auto;">
+                <table class="table table-hover table-bordered table-sm align-middle mb-0">
+                    <thead class="table-secondary sticky-top">
+                        <tr>
+                            <th>Mã ngành</th>
+                            <th>Tên ngành đào tạo</th>
+                            <th>Trình độ</th>
+                            <th class="text-center">Chỉ tiêu</th>
+                            <th class="text-center">ĐK NV1</th>
+                            <th class="text-center">Tổng trúng tuyển</th>
+                            <th class="text-center">Chỉ tiêu còn lại</th>
+                            <th class="text-center">Điểm chuẩn thực tế</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var nganh in Model.BangChiTieuNganh)
+                        {
+                            int conLai = Math.Max(0, nganh.ChiTieuTuyenSinh - nganh.TongTrungTuyen);
+                            <tr class="@(nganh.TongTrungTuyen > 0 ? "table-info" : "")">
+                                <td><code>@nganh.MaNganh</code></td>
+                                <td class="fw-semibold">@nganh.TenNganh</td>
+                                <td>@nganh.TrinhDoDaoTao</td>
+                                <td class="text-center fw-bold">@nganh.ChiTieuTuyenSinh</td>
+                                <td class="text-center">@nganh.SoDangKyNV1</td>
+                                <td class="text-center fw-bold text-success">@nganh.TongTrungTuyen</td>
+                                <td class="text-center">@conLai</td>
+                                <td class="text-center">
+                                    @if (nganh.DiemChuanThucTe.HasValue)
+                                    {
+                                        <span class="badge bg-danger fs-6">@nganh.DiemChuanThucTe.Value.ToString("0.00")</span>
+                                    }
+                                    else
+                                    {
+                                        <span class="text-muted small">-</span>
+                                    }
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>

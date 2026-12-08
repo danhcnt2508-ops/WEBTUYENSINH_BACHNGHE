@@ -1,0 +1,102 @@
+﻿@model WEBTUYENSINH_BACHNGHE.Models.LePhiTuyenSinh
+@{
+    ViewBag.Title = "Thanh toán Lệ phí Xét tuyển";
+    Layout = "~/Views/Shared/_LayoutAdmin.cshtml";
+    var hoSo = ViewBag.HoSo as WEBTUYENSINH_BACHNGHE.Models.HoSoTuyenSinh;
+}
+
+<div class="container py-4">
+    <div class="row justify-content-center">
+        <div class="col-lg-7">
+            <div class="d-flex justify-content-between align-items-center mb-3">
+                <h4 class="fw-bold text-primary mb-0">THANH TOÁN LỆ PHÍ XÉT TUYỂN TRỰC TUYẾN</h4>
+                <a href="@Url.Action("HoSoCuaToi", "HoSoTuyenSinh")" class="btn btn-outline-secondary btn-sm">← Hồ sơ của tôi</a>
+            </div>
+
+            @if (TempData["Success"] != null)
+            {
+                <div class="alert alert-success">@TempData["Success"]</div>
+            }
+
+            <div class="card shadow border-primary">
+                <div class="card-header bg-primary text-white d-flex justify-content-between align-items-center">
+                    <span class="fw-bold">Phiếu thu Mô phỏng — Mã hồ sơ: @hoSo.MaHoSo</span>
+                    @if (Model.TrangThaiThanhToan == "Đã thanh toán")
+                    {
+                        <span class="badge bg-success fs-6">✔ Đã thanh toán</span>
+                    }
+                    else if (Model.TrangThaiThanhToan == "Hủy")
+                    {
+                        <span class="badge bg-danger fs-6">✖ Đã hủy</span>
+                    }
+                    else
+                    {
+                        <span class="badge bg-warning text-dark fs-6">⏳ Chờ xác nhận</span>
+                    }
+                </div>
+
+                <div class="card-body p-4">
+                    <div class="mb-3">
+                        <p class="mb-1"><strong>Thí sinh:</strong> @hoSo.ThiSinh.HoTen (CCCD: @hoSo.ThiSinh.SoCCCD)</p>
+                        <p class="mb-1"><strong>Đợt tuyển sinh:</strong> @hoSo.DotTuyenSinh.TenDot</p>
+                        <p class="mb-0"><strong>Mã giao dịch hệ thống:</strong> <code class="fs-6">@Model.MaGiaoDich</code></p>
+                    </div>
+
+                    <div class="border rounded bg-light p-3 mb-4">
+                        <h6 class="fw-bold text-danger mb-2">THÔNG TIN CHUYỂN KHOẢN LỆ PHÍ (MÔ PHỎNG)</h6>
+                        <table class="table table-sm table-borderless mb-0">
+                            <tr>
+                                <td style="width:190px"><strong>Đơn vị thụ hưởng:</strong></td>
+                                <td>Trường Cao đẳng Bách Nghệ TP.HCM</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Ngân hàng:</strong></td>
+                                <td>Vietcombank - Chi nhánh TP. Hồ Chí Minh</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Số tài khoản:</strong></td>
+                                <td><code class="fs-6 fw-bold">0071002026999</code></td>
+                            </tr>
+                            <tr>
+                                <td><strong>Số tiền lệ phí:</strong></td>
+                                <td class="text-danger fw-bold fs-5">@Model.SoTien.ToString("N0") VNĐ</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Nội dung chuyển khoản:</strong></td>
+                                <td><span class="badge bg-dark fs-6">@hoSo.MaHoSo</span> <small class="text-muted">(Ghi chính xác Mã hồ sơ)</small></td>
+                            </tr>
+                        </table>
+                    </div>
+
+                    @if (Model.TrangThaiThanhToan == "Đã thanh toán")
+                    {
+                        <div class="alert alert-success mb-0">
+                            <strong>Hoàn tất:</strong> Lệ phí xét tuyển đã được xác nhận thanh toán vào ngày
+                            <strong>@(Model.NgayThanhToan?.ToString("dd/MM/yyyy HH:mm"))</strong>.
+                        </div>
+                    }
+                    else
+                    {
+                        using (Html.BeginForm("XacNhanChuyenKhoan", "LePhi", FormMethod.Post))
+                        {
+                            @Html.AntiForgeryToken()
+                            <input type="hidden" name="hoSoId" value="@hoSo.HoSoID" />
+
+                            <div class="mb-3">
+                                <label class="form-label fw-semibold">Phương thức thực hiện</label>
+                                <select name="phuongThuc" class="form-select">
+                                    <option value="Chuyển khoản" @(Model.PhuongThucThanhToan == "Chuyển khoản" ? "selected" : "")>Chuyển khoản Ngân hàng / Ví điện tử</option>
+                                    <option value="Tiền mặt tại quầy" @(Model.PhuongThucThanhToan == "Tiền mặt tại quầy" ? "selected" : "")>Nộp tiền mặt trực tiếp tại Phòng Đào tạo</option>
+                                </select>
+                            </div>
+
+                            <button type="submit" class="btn btn-success w-100 py-2 fw-bold">
+                                ✔ Xác nhận đã chuyển khoản (Gửi yêu cầu đối soát)
+                            </button>
+                        }
+                    }
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

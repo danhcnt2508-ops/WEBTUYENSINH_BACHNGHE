@@ -1,0 +1,143 @@
+﻿@model WEBTUYENSINH_BACHNGHE.Models.HoSoTuyenSinh
+@{
+    ViewBag.Title = "Bổ sung Minh chứng Hồ sơ " + Model.MaHoSo;
+    Layout = "~/Views/Shared/_LayoutAdmin.cshtml";
+    var bangCap = Model.BangCapDiemSoes.FirstOrDefault();
+}
+
+<div class="container py-4">
+    <div class="d-flex justify-content-between align-items-center mb-3">
+        <h4 class="fw-bold text-primary mb-0">BỔ SUNG ĐIỂM & MINH CHỨNG HỒ SƠ: @Model.MaHoSo</h4>
+        <a href="@Url.Action("HoSoCuaToi")" class="btn btn-outline-secondary btn-sm">← Quay lại Hồ sơ của tôi</a>
+    </div>
+
+    <div class="alert alert-warning shadow-sm">
+        <div class="d-flex justify-content-between align-items-center">
+            <span><strong>Đợt tuyển sinh:</strong> @Model.DotTuyenSinh.TenDot</span>
+            <span class="badge bg-@Model.TrangThaiHoSo.MauHienThi fs-6">@Model.TrangThaiHoSo.TenTrangThai</span>
+        </div>
+        @if (!string.IsNullOrEmpty(Model.NoiDungPhanHoi))
+        {
+            <hr class="my-2" />
+            <div class="text-danger fw-semibold">
+                📌 Yêu cầu từ Cán bộ thẩm định: @Model.NoiDungPhanHoi
+            </div>
+        }
+    </div>
+
+    @using (Html.BeginForm("BoSungHoSo", "HoSoTuyenSinh", FormMethod.Post, new { enctype = "multipart/form-data" }))
+    {
+        @Html.AntiForgeryToken()
+        <input type="hidden" name="hoSoId" value="@Model.HoSoID" />
+
+        <div class="card shadow-sm mb-4">
+            <div class="card-header bg-light fw-bold">1. Cập nhật Điểm học bạ xét tuyển</div>
+            <div class="card-body">
+                <div class="row g-3">
+                    <div class="col-md-3">
+                        <label class="form-label fw-semibold">Bậc tốt nghiệp *</label>
+                        <select name="LoaiBangCap" class="form-select" required>
+                            <option value="Tốt nghiệp THPT" @(bangCap?.LoaiBangCap == "Tốt nghiệp THPT" ? "selected" : "")>Tốt nghiệp THPT (Cao đẳng - 3 môn)</option>
+                            <option value="Tốt nghiệp THCS" @(bangCap?.LoaiBangCap == "Tốt nghiệp THCS" ? "selected" : "")>Tốt nghiệp THCS (Trung cấp 9+ - 2 môn)</option>
+                        </select>
+                    </div>
+                    <div class="col-md-3">
+                        <label class="form-label">Điểm TB Môn 1 (Toán) *</label>
+                        <input type="number" step="0.01" min="0" max="10" name="DiemTBMMon1"
+                               value="@(bangCap?.DiemTBMMon1?.ToString(System.Globalization.CultureInfo.InvariantCulture))"
+                               class="form-control" required />
+                    </div>
+                    <div class="col-md-3">
+                        <label class="form-label">Điểm TB Môn 2 (Văn) *</label>
+                        <input type="number" step="0.01" min="0" max="10" name="DiemTBMMon2"
+                               value="@(bangCap?.DiemTBMMon2?.ToString(System.Globalization.CultureInfo.InvariantCulture))"
+                               class="form-control" required />
+                    </div>
+                    <div class="col-md-3">
+                        <label class="form-label">Điểm TB Môn 3 (Nếu xét CĐ)</label>
+                        <input type="number" step="0.01" min="0" max="10" name="DiemTBMMon3"
+                               value="@(bangCap?.DiemTBMMon3?.ToString(System.Globalization.CultureInfo.InvariantCulture))"
+                               class="form-control" />
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="card shadow-sm mb-4">
+            <div class="card-header bg-light fw-bold">
+                2. Tải lại tệp Minh chứng bị thiếu hoặc mờ (Chỉ chọn file mới ở mục cần thay thế)
+            </div>
+            <div class="card-body">
+                <div class="row g-3">
+                    <div class="col-md-6">
+                        <label class="form-label fw-semibold">Tệp Học bạ (PDF/Ảnh)</label>
+                        <div class="small mb-1">
+                            Hiện tại:
+                            @if (!string.IsNullOrEmpty(bangCap?.FileHocBaURL))
+                            {
+                                <span class="text-success">✔ Đã có (<code>@bangCap.FileHocBaURL</code>)</span>
+                            }
+                            else
+                            {
+                                <span class="text-danger fw-bold">✖ Chưa tải lên</span>
+                            }
+                        </div>
+                        <input type="file" name="FileHocBa" class="form-control" accept=".pdf,.jpg,.jpeg,.png" />
+                    </div>
+
+                    <div class="col-md-6">
+                        <label class="form-label fw-semibold">Bằng tốt nghiệp / Giấy CNTN tạm thời</label>
+                        <div class="small mb-1">
+                            Hiện tại:
+                            @if (!string.IsNullOrEmpty(bangCap?.FileBangTotNghiepURL))
+                            {
+                                <span class="text-success">✔ Đã có (<code>@bangCap.FileBangTotNghiepURL</code>)</span>
+                            }
+                            else
+                            {
+                                <span class="text-danger fw-bold">✖ Chưa tải lên</span>
+                            }
+                        </div>
+                        <input type="file" name="FileBangTotNghiep" class="form-control" accept=".pdf,.jpg,.jpeg,.png" />
+                    </div>
+
+                    <div class="col-md-6">
+                        <label class="form-label fw-semibold">CCCD Mặt trước</label>
+                        <div class="small mb-1">
+                            Hiện tại:
+                            @if (!string.IsNullOrEmpty(bangCap?.FileCCCDMatTruocURL))
+                            {
+                                <span class="text-success">✔ Đã có (<code>@bangCap.FileCCCDMatTruocURL</code>)</span>
+                            }
+                            else
+                            {
+                                <span class="text-danger fw-bold">✖ Chưa tải lên</span>
+                            }
+                        </div>
+                        <input type="file" name="FileCCCDTruoc" class="form-control" accept=".jpg,.jpeg,.png" />
+                    </div>
+
+                    <div class="col-md-6">
+                        <label class="form-label fw-semibold">CCCD Mặt sau</label>
+                        <div class="small mb-1">
+                            Hiện tại:
+                            @if (!string.IsNullOrEmpty(bangCap?.FileCCCDMatSauURL))
+                            {
+                                <span class="text-success">✔ Đã có (<code>@bangCap.FileCCCDMatSauURL</code>)</span>
+                            }
+                            else
+                            {
+                                <span class="text-danger fw-bold">✖ Thiếu minh chứng</span>
+                            }
+                        </div>
+                        <input type="file" name="FileCCCDSau" class="form-control" accept=".jpg,.jpeg,.png" />
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <button type="submit" class="btn btn-primary px-4 py-2 fw-bold">
+            Lưu bổ sung & Gửi duyệt lại hồ sơ
+        </button>
+    }
+</div>

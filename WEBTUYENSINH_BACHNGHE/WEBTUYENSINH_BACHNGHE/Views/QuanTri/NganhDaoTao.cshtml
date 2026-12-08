@@ -1,0 +1,217 @@
+﻿@model IEnumerable<WEBTUYENSINH_BACHNGHE.Models.NganhDaoTao>
+@{
+    ViewBag.Title = "Quản lý Danh mục Ngành Đào tạo";
+    Layout = "~/Views/Shared/_LayoutAdmin.cshtml";
+}
+
+<div class="container py-4">
+    <div class="d-flex justify-content-between align-items-center mb-3">
+        <div>
+            <h4 class="fw-bold text-primary mb-0">QUẢN LÝ DANH MỤC NGÀNH ĐÀO TẠO & CHỈ TIÊU</h4>
+            <small class="text-muted">Hiển thị: <strong>@ViewBag.TongNganh</strong> ngành | Tổng chỉ tiêu: <strong class="text-danger">@ViewBag.TongChiTieu</strong> sinh viên</small>
+        </div>
+        <div class="d-flex gap-2">
+            <a href="@Url.Action("DotTuyenSinh")" class="btn btn-outline-primary btn-sm">Đợt tuyển sinh</a>
+            <a href="@Url.Action("PhanQuyenRBAC")" class="btn btn-outline-dark btn-sm">Phân quyền RBAC</a>
+            <button type="button" class="btn btn-success btn-sm fw-bold"
+                    onclick="openNganhModal(0, '', '', 'Cao đẳng', 12000000, '2.5 năm', 50, '', '', 'Đang tuyển sinh')">
+                + Thêm Ngành mới
+            </button>
+        </div>
+    </div>
+
+    @if (TempData["Success"] != null)
+    {
+        <div class="alert alert-success">@TempData["Success"]</div>
+    }
+    @if (TempData["Error"] != null)
+    {
+        <div class="alert alert-danger">@TempData["Error"]</div>
+    }
+
+    <!-- Bộ lọc theo trình độ & từ khóa -->
+    @using (Html.BeginForm("NganhDaoTao", "QuanTri", FormMethod.Get, new { @class = "row g-2 mb-3 bg-light p-3 rounded border" }))
+    {
+        <div class="col-md-3">
+            <select name="trinhDo" class="form-select form-select-sm">
+                <option value="">-- Tất cả trình độ đào tạo --</option>
+                <option value="Cao đẳng" @(ViewBag.TrinhDo == "Cao đẳng" ? "selected" : "")>Cao đẳng</option>
+                <option value="Trung cấp" @(ViewBag.TrinhDo == "Trung cấp" ? "selected" : "")>Trung cấp</option>
+            </select>
+        </div>
+        <div class="col-md-7">
+            <input type="text" name="keyword" value="@ViewBag.Keyword" class="form-control form-control-sm"
+                   placeholder="Tìm kiếm theo Mã ngành hoặc Tên ngành đào tạo..." />
+        </div>
+        <div class="col-md-2">
+            <button type="submit" class="btn btn-primary btn-sm w-100">Lọc danh mục</button>
+        </div>
+    }
+
+    <div class="table-responsive shadow-sm" @*style="max-height: 560px; overflow-y: auto;"*@>
+        <table class="table table-bordered table-hover table-sm align-middle mb-0">
+            <thead class="table-primary sticky-top">
+                <tr>
+                    <th class="text-center" style="width:50px">STT</th>
+                    <th>Mã ngành</th>
+                    <th>Tên ngành đào tạo</th>
+                    <th class="text-center">Trình độ</th>
+                    <th class="text-center">Thời gian</th>
+                    <th class="text-center">Chỉ tiêu</th>
+                    <th class="text-end">Học phí dự kiến</th>
+                    <th class="text-center">Trạng thái</th>
+                    <th class="text-center" style="width:90px">Sửa</th>
+                </tr>
+            </thead>
+            <tbody>
+                @*@{ int stt = 1; } bỏ dòng này*@
+                @{ int stt = (((int)(ViewBag.CurrentPage ?? 1) - 1) * (int)(ViewBag.PageSize ?? 10)) + 1; }
+                @foreach (var item in Model)
+                {
+                    <tr>
+                        <td class="text-center">@(stt++)</td>
+                        <td><code>@item.MaNganh</code></td>
+                        <td class="fw-semibold">@item.TenNganh</td>
+                        <td class="text-center">
+                            <span class="badge @(item.TrinhDoDaoTao == "Cao đẳng" ? "bg-primary" : "bg-info text-dark")">
+                                @item.TrinhDoDaoTao
+                            </span>
+                        </td>
+                        <td class="text-center">@item.ThoiGianDaoTao</td>
+                        <td class="text-center fw-bold text-danger">@(item.ChiTieuTuyenSinh ?? 0)</td>
+                        <td class="text-end">@((item.HocPhiDuKien ?? 0).ToString("N0")) đ</td>
+                        <td class="text-center">
+                            <span class="badge @(item.TrangThai == "Đang tuyển sinh" ? "bg-success" : "bg-secondary")">
+                                @item.TrangThai
+                            </span>
+                        </td>
+                        <td class="text-center">
+                            <button type="button" class="btn btn-sm btn-outline-primary"
+                                    data-id="@item.NganhID"
+                                    data-ma="@item.MaNganh"
+                                    data-ten="@item.TenNganh"
+                                    data-trinhdo="@(item.TrinhDoDaoTao ?? "Cao đẳng")"
+                                    data-hocphi="@(item.HocPhiDuKien ?? 0)"
+                                    data-thoigian="@(item.ThoiGianDaoTao ?? "")"
+                                    data-chitieu="@(item.ChiTieuTuyenSinh ?? 0)"
+                                    data-mota="@(item.MotaChiTiet ?? "")"
+                                    data-vieclam="@(item.ViTriViecLam ?? "")"
+                                    data-trangthai="@(item.TrangThai ?? "Đang tuyển sinh")"
+                                    onclick="openNganhModalFromBtn(this)">
+                                Sửa
+                            </button>
+
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+    @Html.Partial("_Pagination")
+</div>
+
+<!-- Modal Thêm / Sửa Ngành Đào Tạo -->
+<div class="modal fade" id="nganhModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-lg">
+        <div class="modal-content">
+            @using (Html.BeginForm("LuuNganhDaoTao", "QuanTri", FormMethod.Post))
+            {
+                @Html.AntiForgeryToken()
+                <div class="modal-header bg-primary text-white">
+                    <h5 class="modal-title fw-bold" id="nganhModalTitle">Thông tin Ngành đào tạo</h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <input type="hidden" name="NganhID" id="NganhID" value="0" />
+
+                    <div class="row g-3 mb-3">
+                        <div class="col-md-4">
+                            <label class="form-label fw-semibold">Mã ngành *</label>
+                            <input type="text" name="MaNganh" id="MaNganh" class="form-control" required />
+                        </div>
+                        <div class="col-md-8">
+                            <label class="form-label fw-semibold">Tên ngành đào tạo *</label>
+                            <input type="text" name="TenNganh" id="TenNganh" class="form-control" required />
+                        </div>
+
+                        <div class="col-md-4">
+                            <label class="form-label fw-semibold">Trình độ đào tạo *</label>
+                            <select name="TrinhDoDaoTao" id="TrinhDoDaoTao" class="form-select">
+                                <option value="Cao đẳng">Cao đẳng</option>
+                                <option value="Trung cấp">Trung cấp</option>
+                            </select>
+                        </div>
+                        <div class="col-md-4">
+                            <label class="form-label fw-semibold">Chỉ tiêu tuyển sinh *</label>
+                            <input type="number" name="ChiTieuTuyenSinh" id="ChiTieuTuyenSinh" class="form-control" min="0" required />
+                        </div>
+                        <div class="col-md-4">
+                            <label class="form-label fw-semibold">Học phí dự kiến (VNĐ) *</label>
+                            <input type="number" name="HocPhiDuKien" id="HocPhiDuKien" class="form-control" min="0" step="100000" required />
+                        </div>
+
+                        <div class="col-md-6">
+                            <label class="form-label fw-semibold">Thời gian đào tạo</label>
+                            <input type="text" name="ThoiGianDaoTao" id="ThoiGianDaoTao" class="form-control" placeholder="VD: 2.5 năm" />
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label fw-semibold">Trạng thái tuyển sinh</label>
+                            <select name="TrangThai" id="TrangThaiNganh" class="form-select">
+                                <option value="Đang tuyển sinh">Đang tuyển sinh</option>
+                                <option value="Tạm dừng">Tạm dừng</option>
+                            </select>
+                        </div>
+
+                        <div class="col-md-12">
+                            <label class="form-label">Mô tả chương trình đào tạo</label>
+                            <textarea name="MotaChiTiet" id="MotaChiTiet" rows="2" class="form-control"></textarea>
+                        </div>
+                        <div class="col-md-12">
+                            <label class="form-label">Vị trí việc làm sau tốt nghiệp</label>
+                            <input type="text" name="ViTriViecLam" id="ViTriViecLam" class="form-control" />
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Đóng</button>
+                    <button type="submit" class="btn btn-primary fw-bold">Lưu thông tin ngành</button>
+                </div>
+            }
+        </div>
+    </div>
+</div>
+
+@section scripts {
+    <script>
+        function openNganhModal(id, ma, ten, trinhDo, hocPhi, thoiGian, chiTieu, moTa, viecLam, trangThai) {
+            document.getElementById('NganhID').value = id;
+            document.getElementById('MaNganh').value = ma;
+            document.getElementById('TenNganh').value = ten;
+            document.getElementById('TrinhDoDaoTao').value = trinhDo;
+            document.getElementById('HocPhiDuKien').value = hocPhi;
+            document.getElementById('ThoiGianDaoTao').value = thoiGian;
+            document.getElementById('ChiTieuTuyenSinh').value = chiTieu;
+            document.getElementById('MotaChiTiet').value = moTa;
+            document.getElementById('ViTriViecLam').value = viecLam;
+            document.getElementById('TrangThaiNganh').value = trangThai;
+            document.getElementById('nganhModalTitle').innerText = id === 0 ? 'Thêm Ngành đào tạo mới' : 'Cập nhật Ngành: ' + ma + ' - ' + ten;
+            var modal = new bootstrap.Modal(document.getElementById('nganhModal'));
+            modal.show();
+        }
+        function openNganhModalFromBtn(btn) {
+            openNganhModal(
+                parseInt(btn.dataset.id),
+                btn.dataset.ma,
+                btn.dataset.ten,
+                btn.dataset.trinhdo,
+                parseFloat(btn.dataset.hocphi),
+                btn.dataset.thoigian,
+                parseInt(btn.dataset.chitieu),
+                btn.dataset.mota,
+                btn.dataset.vieclam,
+                btn.dataset.trangthai
+            );
+        }
+
+    </script>
+}

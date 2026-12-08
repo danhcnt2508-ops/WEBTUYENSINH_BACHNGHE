@@ -1,0 +1,317 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Mapping Space="C-S" xmlns="http://schemas.microsoft.com/ado/2009/11/mapping/cs">
+  <EntityContainerMapping StorageEntityContainer="WEBTUYENSINH_BACHNGHEModelStoreContainer" CdmEntityContainer="WEBTUYENSINH_BACHNGHEEntities">
+    <EntitySetMapping Name="BangCapDiemSoes">
+      <EntityTypeMapping TypeName="WEBTUYENSINH_BACHNGHEModel.BangCapDiemSo">
+        <MappingFragment StoreEntitySet="BangCapDiemSo">
+          <ScalarProperty Name="FileBangTotNghiepURL" ColumnName="FileBangTotNghiepURL" />
+          <ScalarProperty Name="FileCCCDMatSauURL" ColumnName="FileCCCDMatSauURL" />
+          <ScalarProperty Name="FileCCCDMatTruocURL" ColumnName="FileCCCDMatTruocURL" />
+          <ScalarProperty Name="BangCapID" ColumnName="BangCapID" />
+          <ScalarProperty Name="HoSoID" ColumnName="HoSoID" />
+          <ScalarProperty Name="LoaiBangCap" ColumnName="LoaiBangCap" />
+          <ScalarProperty Name="DiemTBMMon1" ColumnName="DiemTBMMon1" />
+          <ScalarProperty Name="DiemTBMMon2" ColumnName="DiemTBMMon2" />
+          <ScalarProperty Name="DiemTBMMon3" ColumnName="DiemTBMMon3" />
+          <ScalarProperty Name="DiemTrungBinhCong" ColumnName="DiemTrungBinhCong" />
+          <ScalarProperty Name="FileHocBaURL" ColumnName="FileHocBaURL" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="CanBoes">
+      <EntityTypeMapping TypeName="WEBTUYENSINH_BACHNGHEModel.CanBo">
+        <MappingFragment StoreEntitySet="CanBo">
+          <ScalarProperty Name="CanBoID" ColumnName="CanBoID" />
+          <ScalarProperty Name="MaCanBo" ColumnName="MaCanBo" />
+          <ScalarProperty Name="HoTen" ColumnName="HoTen" />
+          <ScalarProperty Name="Email" ColumnName="Email" />
+          <ScalarProperty Name="SoDienThoai" ColumnName="SoDienThoai" />
+          <ScalarProperty Name="PhongBanID" ColumnName="PhongBanID" />
+          <ScalarProperty Name="ChucVu" ColumnName="ChucVu" />
+          <ScalarProperty Name="TrangThai" ColumnName="TrangThai" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="DotTuyenSinhs">
+      <EntityTypeMapping TypeName="WEBTUYENSINH_BACHNGHEModel.DotTuyenSinh">
+        <MappingFragment StoreEntitySet="DotTuyenSinh">
+          <ScalarProperty Name="DotTuyenSinhID" ColumnName="DotTuyenSinhID" />
+          <ScalarProperty Name="TenDot" ColumnName="TenDot" />
+          <ScalarProperty Name="NamHoc" ColumnName="NamHoc" />
+          <ScalarProperty Name="NgayBatDau" ColumnName="NgayBatDau" />
+          <ScalarProperty Name="NgayKetThuc" ColumnName="NgayKetThuc" />
+          <ScalarProperty Name="TrangThai" ColumnName="TrangThai" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="HoiThoaiChats">
+      <EntityTypeMapping TypeName="WEBTUYENSINH_BACHNGHEModel.HoiThoaiChat">
+        <MappingFragment StoreEntitySet="HoiThoaiChat">
+          <ScalarProperty Name="HoiThoaiID" ColumnName="HoiThoaiID" />
+          <ScalarProperty Name="MaPhien" ColumnName="MaPhien" />
+          <ScalarProperty Name="ThiSinhID" ColumnName="ThiSinhID" />
+          <ScalarProperty Name="NgayBatDau" ColumnName="NgayBatDau" />
+          <ScalarProperty Name="KenhTuVan" ColumnName="KenhTuVan" />
+          <ScalarProperty Name="DanhGiaHaiLong" ColumnName="DanhGiaHaiLong" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="HoSoTuyenSinhs">
+      <EntityTypeMapping TypeName="WEBTUYENSINH_BACHNGHEModel.HoSoTuyenSinh">
+        <MappingFragment StoreEntitySet="HoSoTuyenSinh">
+          <ScalarProperty Name="NoiDungPhanHoi" ColumnName="NoiDungPhanHoi" />
+          <ScalarProperty Name="NgayDuyet" ColumnName="NgayDuyet" />
+          <ScalarProperty Name="CanBoDuyetID" ColumnName="CanBoDuyetID" />
+          <ScalarProperty Name="HoSoID" ColumnName="HoSoID" />
+          <ScalarProperty Name="MaHoSo" ColumnName="MaHoSo" />
+          <ScalarProperty Name="ThiSinhID" ColumnName="ThiSinhID" />
+          <ScalarProperty Name="DotTuyenSinhID" ColumnName="DotTuyenSinhID" />
+          <ScalarProperty Name="NgayNopHoSo" ColumnName="NgayNopHoSo" />
+          <ScalarProperty Name="KieuNopHoSo" ColumnName="KieuNopHoSo" />
+          <ScalarProperty Name="TrangThaiHoSoID" ColumnName="TrangThaiHoSoID" />
+          <ScalarProperty Name="GhiChu" ColumnName="GhiChu" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="LePhiTuyenSinhs">
+      <EntityTypeMapping TypeName="WEBTUYENSINH_BACHNGHEModel.LePhiTuyenSinh">
+        <MappingFragment StoreEntitySet="LePhiTuyenSinh">
+          <ScalarProperty Name="LePhiID" ColumnName="LePhiID" />
+          <ScalarProperty Name="HoSoID" ColumnName="HoSoID" />
+          <ScalarProperty Name="SoTien" ColumnName="SoTien" />
+          <ScalarProperty Name="PhuongThucThanhToan" ColumnName="PhuongThucThanhToan" />
+          <ScalarProperty Name="MaGiaoDich" ColumnName="MaGiaoDich" />
+          <ScalarProperty Name="TrangThaiThanhToan" ColumnName="TrangThaiThanhToan" />
+          <ScalarProperty Name="NgayThanhToan" ColumnName="NgayThanhToan" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="LichSuDanhGiaAIs">
+      <EntityTypeMapping TypeName="WEBTUYENSINH_BACHNGHEModel.LichSuDanhGiaAI">
+        <MappingFragment StoreEntitySet="LichSuDanhGiaAI">
+          <ScalarProperty Name="GhiChu" ColumnName="GhiChu" />
+          <ScalarProperty Name="KetQuaDungSai" ColumnName="KetQuaDungSai" />
+          <ScalarProperty Name="NhanThucTeID" ColumnName="NhanThucTeID" />
+          <ScalarProperty Name="NhanDuDoanID" ColumnName="NhanDuDoanID" />
+          <ScalarProperty Name="DanhGiaID" ColumnName="DanhGiaID" />
+          <ScalarProperty Name="TinNhanID" ColumnName="TinNhanID" />
+          <ScalarProperty Name="CanBoID" ColumnName="CanBoID" />
+          <ScalarProperty Name="TrangThaiPhanHoi" ColumnName="TrangThaiPhanHoi" />
+          <ScalarProperty Name="CauTraLoiHieuChinh" ColumnName="CauTraLoiHieuChinh" />
+          <ScalarProperty Name="LoiAoGiac" ColumnName="LoiAoGiac" />
+          <ScalarProperty Name="NgayDanhGia" ColumnName="NgayDanhGia" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="NganhDaoTaos">
+      <EntityTypeMapping TypeName="WEBTUYENSINH_BACHNGHEModel.NganhDaoTao">
+        <MappingFragment StoreEntitySet="NganhDaoTao">
+          <ScalarProperty Name="TrinhDoDaoTao" ColumnName="TrinhDoDaoTao" />
+          <ScalarProperty Name="HinhAnhNganh" ColumnName="HinhAnhNganh" />
+          <ScalarProperty Name="ViTriViecLam" ColumnName="ViTriViecLam" />
+          <ScalarProperty Name="MotaChiTiet" ColumnName="MotaChiTiet" />
+          <ScalarProperty Name="NganhID" ColumnName="NganhID" />
+          <ScalarProperty Name="MaNganh" ColumnName="MaNganh" />
+          <ScalarProperty Name="TenNganh" ColumnName="TenNganh" />
+          <ScalarProperty Name="HocPhiDuKien" ColumnName="HocPhiDuKien" />
+          <ScalarProperty Name="ThoiGianDaoTao" ColumnName="ThoiGianDaoTao" />
+          <ScalarProperty Name="ChiTieuTuyenSinh" ColumnName="ChiTieuTuyenSinh" />
+          <ScalarProperty Name="TrangThai" ColumnName="TrangThai" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="NguyenVongDangKies">
+      <EntityTypeMapping TypeName="WEBTUYENSINH_BACHNGHEModel.NguyenVongDangKy">
+        <MappingFragment StoreEntitySet="NguyenVongDangKy">
+          <ScalarProperty Name="NguyenVongID" ColumnName="NguyenVongID" />
+          <ScalarProperty Name="HoSoID" ColumnName="HoSoID" />
+          <ScalarProperty Name="NganhID" ColumnName="NganhID" />
+          <ScalarProperty Name="ToHopID" ColumnName="ToHopID" />
+          <ScalarProperty Name="ThuTuNguyenVong" ColumnName="ThuTuNguyenVong" />
+          <ScalarProperty Name="TrangThaiNguyenVong" ColumnName="TrangThaiNguyenVong" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="NhanPhanLoaiNLPs">
+      <EntityTypeMapping TypeName="WEBTUYENSINH_BACHNGHEModel.NhanPhanLoaiNLP">
+        <MappingFragment StoreEntitySet="NhanPhanLoaiNLP">
+          <ScalarProperty Name="NhanNLPID" ColumnName="NhanNLPID" />
+          <ScalarProperty Name="MaNhan" ColumnName="MaNhan" />
+          <ScalarProperty Name="TenNhan" ColumnName="TenNhan" />
+          <ScalarProperty Name="MoTaNghiepVu" ColumnName="MoTaNghiepVu" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="NhatKyHeThongs">
+      <EntityTypeMapping TypeName="WEBTUYENSINH_BACHNGHEModel.NhatKyHeThong">
+        <MappingFragment StoreEntitySet="NhatKyHeThong">
+          <ScalarProperty Name="LogID" ColumnName="LogID" />
+          <ScalarProperty Name="TaiKhoanID" ColumnName="TaiKhoanID" />
+          <ScalarProperty Name="HanhDong" ColumnName="HanhDong" />
+          <ScalarProperty Name="BangTienHanh" ColumnName="BangTienHanh" />
+          <ScalarProperty Name="GiaTriCu" ColumnName="GiaTriCu" />
+          <ScalarProperty Name="GiaTriMoi" ColumnName="GiaTriMoi" />
+          <ScalarProperty Name="ThoiGianThucHien" ColumnName="ThoiGianThucHien" />
+          <ScalarProperty Name="DiaChiIP" ColumnName="DiaChiIP" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="PhanQuyenChucNangs">
+      <EntityTypeMapping TypeName="WEBTUYENSINH_BACHNGHEModel.PhanQuyenChucNang">
+        <MappingFragment StoreEntitySet="PhanQuyenChucNang">
+          <ScalarProperty Name="PhanQuyenID" ColumnName="PhanQuyenID" />
+          <ScalarProperty Name="VaiTroID" ColumnName="VaiTroID" />
+          <ScalarProperty Name="TenManHinhFunction" ColumnName="TenManHinhFunction" />
+          <ScalarProperty Name="QuyenXem" ColumnName="QuyenXem" />
+          <ScalarProperty Name="QuyenThem" ColumnName="QuyenThem" />
+          <ScalarProperty Name="QuyenSua" ColumnName="QuyenSua" />
+          <ScalarProperty Name="QuyenXoa" ColumnName="QuyenXoa" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="PhongBans">
+      <EntityTypeMapping TypeName="WEBTUYENSINH_BACHNGHEModel.PhongBan">
+        <MappingFragment StoreEntitySet="PhongBan">
+          <ScalarProperty Name="PhongBanID" ColumnName="PhongBanID" />
+          <ScalarProperty Name="MaPhongBan" ColumnName="MaPhongBan" />
+          <ScalarProperty Name="TenPhongBan" ColumnName="TenPhongBan" />
+          <ScalarProperty Name="MoTa" ColumnName="MoTa" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="sysdiagrams">
+      <EntityTypeMapping TypeName="WEBTUYENSINH_BACHNGHEModel.sysdiagram">
+        <MappingFragment StoreEntitySet="sysdiagrams">
+          <ScalarProperty Name="name" ColumnName="name" />
+          <ScalarProperty Name="principal_id" ColumnName="principal_id" />
+          <ScalarProperty Name="diagram_id" ColumnName="diagram_id" />
+          <ScalarProperty Name="version" ColumnName="version" />
+          <ScalarProperty Name="definition" ColumnName="definition" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="TaiKhoans">
+      <EntityTypeMapping TypeName="WEBTUYENSINH_BACHNGHEModel.TaiKhoan">
+        <MappingFragment StoreEntitySet="TaiKhoan">
+          <ScalarProperty Name="TaiKhoanID" ColumnName="TaiKhoanID" />
+          <ScalarProperty Name="TenDangNhap" ColumnName="TenDangNhap" />
+          <ScalarProperty Name="MatKhauHash" ColumnName="MatKhauHash" />
+          <ScalarProperty Name="LoaiTaiKhoan" ColumnName="LoaiTaiKhoan" />
+          <ScalarProperty Name="CanBoID" ColumnName="CanBoID" />
+          <ScalarProperty Name="ThiSinhID" ColumnName="ThiSinhID" />
+          <ScalarProperty Name="VaiTroID" ColumnName="VaiTroID" />
+          <ScalarProperty Name="NgayTao" ColumnName="NgayTao" />
+          <ScalarProperty Name="TrangThaiKhoa" ColumnName="TrangThaiKhoa" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="TaiLieuRAG_VectorMeta">
+      <EntityTypeMapping TypeName="WEBTUYENSINH_BACHNGHEModel.TaiLieuRAG_VectorMeta">
+        <MappingFragment StoreEntitySet="TaiLieuRAG_VectorMeta">
+          <ScalarProperty Name="TaiLieuID" ColumnName="TaiLieuID" />
+          <ScalarProperty Name="TenTaiLieu" ColumnName="TenTaiLieu" />
+          <ScalarProperty Name="ChunkID" ColumnName="ChunkID" />
+          <ScalarProperty Name="NoiDungText" ColumnName="NoiDungText" />
+          <ScalarProperty Name="VectorIDInChroma" ColumnName="VectorIDInChroma" />
+          <ScalarProperty Name="NgayIndexing" ColumnName="NgayIndexing" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="ThiSinhs">
+      <EntityTypeMapping TypeName="WEBTUYENSINH_BACHNGHEModel.ThiSinh">
+        <MappingFragment StoreEntitySet="ThiSinh">
+          <ScalarProperty Name="DiaChiTamTruTinh" ColumnName="DiaChiTamTruTinh" />
+          <ScalarProperty Name="DiaChiTamTruXa" ColumnName="DiaChiTamTruXa" />
+          <ScalarProperty Name="ThiSinhID" ColumnName="ThiSinhID" />
+          <ScalarProperty Name="HoTen" ColumnName="HoTen" />
+          <ScalarProperty Name="NgaySinh" ColumnName="NgaySinh" />
+          <ScalarProperty Name="GioiTinh" ColumnName="GioiTinh" />
+          <ScalarProperty Name="SoCCCD" ColumnName="SoCCCD" />
+          <ScalarProperty Name="DanToc" ColumnName="DanToc" />
+          <ScalarProperty Name="SoDienThoai" ColumnName="SoDienThoai" />
+          <ScalarProperty Name="DiaChiThuongTruXa" ColumnName="DiaChiThuongTruXa" />
+          <ScalarProperty Name="DiaChiThuongTruTinh" ColumnName="DiaChiThuongTruTinh" />
+          <ScalarProperty Name="AnhThe" ColumnName="AnhThe" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="TinNhanChiTiets">
+      <EntityTypeMapping TypeName="WEBTUYENSINH_BACHNGHEModel.TinNhanChiTiet">
+        <MappingFragment StoreEntitySet="TinNhanChiTiet">
+          <ScalarProperty Name="TinNhanID" ColumnName="TinNhanID" />
+          <ScalarProperty Name="HoiThoaiID" ColumnName="HoiThoaiID" />
+          <ScalarProperty Name="NguoiGui" ColumnName="NguoiGui" />
+          <ScalarProperty Name="NoiDungCauHoi" ColumnName="NoiDungCauHoi" />
+          <ScalarProperty Name="NoiDungTraLoi" ColumnName="NoiDungTraLoi" />
+          <ScalarProperty Name="ThoiGianGui" ColumnName="ThoiGianGui" />
+          <ScalarProperty Name="NhanNLPID" ColumnName="NhanNLPID" />
+          <ScalarProperty Name="DoTinCaiNLP" ColumnName="DoTinCaiNLP" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="ToHopXetTuyens">
+      <EntityTypeMapping TypeName="WEBTUYENSINH_BACHNGHEModel.ToHopXetTuyen">
+        <MappingFragment StoreEntitySet="ToHopXetTuyen">
+          <ScalarProperty Name="ToHopID" ColumnName="ToHopID" />
+          <ScalarProperty Name="MaToHop" ColumnName="MaToHop" />
+          <ScalarProperty Name="TenToHop" ColumnName="TenToHop" />
+          <ScalarProperty Name="MoTa" ColumnName="MoTa" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="TrangThaiHoSoes">
+      <EntityTypeMapping TypeName="WEBTUYENSINH_BACHNGHEModel.TrangThaiHoSo">
+        <MappingFragment StoreEntitySet="TrangThaiHoSo">
+          <ScalarProperty Name="TrangThaiHoSoID" ColumnName="TrangThaiHoSoID" />
+          <ScalarProperty Name="TenTrangThai" ColumnName="TenTrangThai" />
+          <ScalarProperty Name="MauHienThi" ColumnName="MauHienThi" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="TriThucOntologies">
+      <EntityTypeMapping TypeName="WEBTUYENSINH_BACHNGHEModel.TriThucOntology">
+        <MappingFragment StoreEntitySet="TriThucOntology">
+          <ScalarProperty Name="TriThucID" ColumnName="TriThucID" />
+          <ScalarProperty Name="ThucTheRoot" ColumnName="ThucTheRoot" />
+          <ScalarProperty Name="QuanHe" ColumnName="QuanHe" />
+          <ScalarProperty Name="ThucTheTarget" ColumnName="ThucTheTarget" />
+          <ScalarProperty Name="DieuKhoanQuyCheRef" ColumnName="DieuKhoanQuyCheRef" />
+          <ScalarProperty Name="NgayCapNhat" ColumnName="NgayCapNhat" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="VaiTroes">
+      <EntityTypeMapping TypeName="WEBTUYENSINH_BACHNGHEModel.VaiTro">
+        <MappingFragment StoreEntitySet="VaiTro">
+          <ScalarProperty Name="VaiTroID" ColumnName="VaiTroID" />
+          <ScalarProperty Name="TenVaiTro" ColumnName="TenVaiTro" />
+          <ScalarProperty Name="MoTa" ColumnName="MoTa" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <FunctionImportMapping FunctionImportName="sp_alterdiagram" FunctionName="WEBTUYENSINH_BACHNGHEModel.Store.sp_alterdiagram" />
+    <FunctionImportMapping FunctionImportName="sp_creatediagram" FunctionName="WEBTUYENSINH_BACHNGHEModel.Store.sp_creatediagram" />
+    <FunctionImportMapping FunctionImportName="sp_dropdiagram" FunctionName="WEBTUYENSINH_BACHNGHEModel.Store.sp_dropdiagram" />
+    <FunctionImportMapping FunctionImportName="sp_helpdiagramdefinition" FunctionName="WEBTUYENSINH_BACHNGHEModel.Store.sp_helpdiagramdefinition">
+      <ResultMapping>
+        <ComplexTypeMapping TypeName="WEBTUYENSINH_BACHNGHEModel.sp_helpdiagramdefinition_Result">
+          <ScalarProperty Name="version" ColumnName="version" />
+          <ScalarProperty Name="definition" ColumnName="definition" />
+        </ComplexTypeMapping>
+      </ResultMapping>
+    </FunctionImportMapping>
+    <FunctionImportMapping FunctionImportName="sp_helpdiagrams" FunctionName="WEBTUYENSINH_BACHNGHEModel.Store.sp_helpdiagrams">
+      <ResultMapping>
+        <ComplexTypeMapping TypeName="WEBTUYENSINH_BACHNGHEModel.sp_helpdiagrams_Result">
+          <ScalarProperty Name="Database" ColumnName="Database" />
+          <ScalarProperty Name="Name" ColumnName="Name" />
+          <ScalarProperty Name="ID" ColumnName="ID" />
+          <ScalarProperty Name="Owner" ColumnName="Owner" />
+          <ScalarProperty Name="OwnerID" ColumnName="OwnerID" />
+        </ComplexTypeMapping>
+      </ResultMapping>
+    </FunctionImportMapping>
+    <FunctionImportMapping FunctionImportName="sp_renamediagram" FunctionName="WEBTUYENSINH_BACHNGHEModel.Store.sp_renamediagram" />
+    <FunctionImportMapping FunctionImportName="sp_upgraddiagrams" FunctionName="WEBTUYENSINH_BACHNGHEModel.Store.sp_upgraddiagrams" />
+  </EntityContainerMapping>
+</Mapping>

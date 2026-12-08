@@ -1,0 +1,78 @@
+﻿@{
+    int currentPage = ViewBag.CurrentPage ?? 1;
+    int totalPages = ViewBag.TotalPages ?? 1;
+    int totalRecords = ViewBag.TotalRecords ?? 0;
+    int pageSize = ViewBag.PageSize ?? 10;
+
+    // Hàm tạo URL giữ nguyên toàn bộ tham số lọc hiện tại trên QueryString và chỉ thay đổi tham số "page"
+    Func<int, string> buildPageUrl = (targetPage) =>
+    {
+        var routeValues = new System.Web.Routing.RouteValueDictionary();
+        foreach (string key in Request.QueryString.AllKeys)
+        {
+            if (!string.IsNullOrEmpty(key) && !key.Equals("page", StringComparison.OrdinalIgnoreCase))
+            {
+                routeValues[key] = Request.QueryString[key];
+            }
+        }
+        routeValues["page"] = targetPage;
+        return Url.Action(ViewContext.RouteData.Values["action"].ToString(), routeValues);
+    };
+
+    int startRow = totalRecords == 0 ? 0 : ((currentPage - 1) * pageSize) + 1;
+    int endRow = Math.Min(currentPage * pageSize, totalRecords);
+
+    // Hiển thị tối đa 5 nút số trang xung quanh trang hiện tại
+    int startPage = Math.Max(1, currentPage - 2);
+    int endPage = Math.Min(totalPages, currentPage + 2);
+}
+
+@if (totalRecords > 0)
+{
+    <div class="d-flex flex-wrap justify-content-between align-items-center mt-3 gap-2">
+        <div class="small text-muted">
+            Hiển thị <strong>@startRow</strong> – <strong>@endRow</strong> trên tổng số <strong>@totalRecords</strong> bản ghi
+            (Trang <strong>@currentPage</strong>/@totalPages)
+        </div>
+
+        @if (totalPages > 1)
+        {
+            <nav aria-label="Phân trang dữ liệu">
+                <ul class="pagination pagination-sm mb-0">
+                    <!-- Trang đầu & Trang trước -->
+                    <li class="page-item @(currentPage <= 1 ? "disabled" : "")">
+                        <a class="page-link" href="@(currentPage > 1 ? buildPageUrl(1) : "#")" title="Trang đầu">«</a>
+                    </li>
+                    <li class="page-item @(currentPage <= 1 ? "disabled" : "")">
+                        <a class="page-link" href="@(currentPage > 1 ? buildPageUrl(currentPage - 1) : "#")">‹ Trước</a>
+                    </li>
+
+                    @if (startPage > 1)
+                    {
+                        <li class="page-item disabled"><span class="page-link">...</span></li>
+                    }
+
+                    @for (int p = startPage; p <= endPage; p++)
+                    {
+                        <li class="page-item @(p == currentPage ? "active" : "")">
+                            <a class="page-link" href="@buildPageUrl(p)">@p</a>
+                        </li>
+                    }
+
+                    @if (endPage < totalPages)
+                    {
+                        <li class="page-item disabled"><span class="page-link">...</span></li>
+                    }
+
+                    <!-- Trang sau & Trang cuối -->
+                    <li class="page-item @(currentPage >= totalPages ? "disabled" : "")">
+                        <a class="page-link" href="@(currentPage < totalPages ? buildPageUrl(currentPage + 1) : "#")">Sau ›</a>
+                    </li>
+                    <li class="page-item @(currentPage >= totalPages ? "disabled" : "")">
+                        <a class="page-link" href="@(currentPage < totalPages ? buildPageUrl(totalPages) : "#")" title="Trang cuối">»</a>
+                    </li>
+                </ul>
+            </nav>
+        }
+    </div>
+}

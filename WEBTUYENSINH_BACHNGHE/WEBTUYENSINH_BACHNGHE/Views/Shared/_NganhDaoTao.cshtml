@@ -1,0 +1,29 @@
+﻿<!-- Views/Shared/_NganhDaoTao.cshtml -->
+@model IEnumerable<WEBTUYENSINH_BACHNGHE.Models.NganhDaoTao>
+
+<section id="nganh-dao-tao" class="py-5">
+    <div class="container">
+        <h2 class="text-center fw-bold mb-3">ĐÀO TẠO HỆ CHÍNH QUY TRÌNH ĐỘ CAO ĐẲNG, TRUNG CẤP, TRUNG HỌC NGHỀ </h2>
+        <h4 class="text-center text-danger fw-bold mb-5">Các nhóm ngành Cơ khí - Ô tô, Kỹ thuật điện - Tự động hóa, Công nghệ thông tin, Kinh tế - Quản trị, Du lịch - Thẩm mỹ - Thời trang và Ngôn ngữ</h4>
+
+        <div class="row">
+            @if (Model != null)
+            {
+                foreach (var item in Model)
+                {
+                    <div class="col-md-4 mb-4">
+                        <div class="card shadow-sm h-100 border-0">
+                            <img src="@item.HinhAnhNganh" class="card-img-top" alt="@item.TenNganh" style="height: 200px; object-fit: cover;">
+                            <div class="card-body">
+                                <h5 class="card-title text-primary fw-bold">@item.TenNganh</h5>
+                                <span class="badge bg-danger mb-2">@item.ThoiGianDaoTao</span>
+                                <p class="card-text small text-muted">@item.MotaChiTiet</p>
+                                <p class="card-text small"><strong>Vị trí việc làm:</strong> @item.ViTriViecLam</p>
+                            </div>
+                        </div>
+                    </div>
+                }
+            }
+        </div>
+    </div>
+</section>

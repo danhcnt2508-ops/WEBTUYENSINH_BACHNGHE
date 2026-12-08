@@ -1,0 +1,94 @@
+﻿@{
+    ViewBag.Title = "Đăng nhập Hệ thống Tuyển sinh";
+    Layout = "~/Views/Shared/_LayoutAdmin.cshtml";
+}
+
+<div class="container py-5">
+    <div class="row justify-content-center">
+        <div class="col-md-5">
+            <div class="card shadow border-0 rounded-3">
+                <div class="card-header bg-primary text-white text-center py-3">
+                    <h5 class="mb-0 fw-bold">ĐĂNG NHẬP CỔNG TUYỂN SINH</h5>
+                    <small>Trường Cao đẳng Bách Nghệ TP.HCM</small>
+                </div>
+                <div class="card-body p-4">
+                    @if (TempData["Success"] != null)
+                    {
+                        <div class="alert alert-success py-2">@TempData["Success"]</div>
+                    }
+                    @if (ViewBag.Error != null)
+                    {
+                        <div class="alert alert-danger py-2">@ViewBag.Error</div>
+                    }
+
+                    @using (Html.BeginForm("Login", "Account", new { returnUrl = ViewBag.ReturnUrl }, FormMethod.Post, new { id = "loginForm" }))
+                    {
+                        @Html.AntiForgeryToken()
+
+                        <div class="mb-3">
+                            <label for="tenDangNhap" class="form-label fw-semibold">Tên đăng nhập (Số CCCD hoặc Mã Cán bộ)</label>
+                            <input type="text" id="tenDangNhap" name="tenDangNhap" class="form-control"
+                                   placeholder="VD: 079208001234 hoặc CB001" required autofocus />
+                        </div>
+
+                        <div class="mb-3">
+                            <label for="matKhau" class="form-label fw-semibold">Mật khẩu</label>
+                            <div class="input-group">
+                                <input type="password" id="matKhau" name="matKhau" class="form-control"
+                                       placeholder="Nhập mật khẩu..." required />
+                                <button class="btn btn-outline-secondary" type="button" id="btnTogglePassword" title="Hiện/Ẩn mật khẩu">
+                                    👁️
+                                </button>
+                            </div>
+                        </div>
+
+                        <button type="submit" class="btn btn-primary w-100 py-2 fw-bold">Đăng nhập</button>
+                    }
+
+                    <hr class="my-3" />
+
+                    <!-- Khối hỗ trợ điền nhanh tài khoản kiểm thử cho đồ án -->
+                    <div class="small text-muted">
+                        <div class="fw-semibold text-dark mb-2">Tài khoản kiểm thử nhanh (Bấm để điền):</div>
+                        <div class="d-grid gap-1">
+                            <button type="button" class="btn btn-sm btn-outline-primary text-start"
+                                    onclick="fillAccount('CB001', 'BachNghe@2026')">
+                                🛡️ <strong>Admin:</strong> <code>CB001</code> / <code>BachNghe@2026</code>
+                            </button>
+                            <button type="button" class="btn btn-sm btn-outline-success text-start"
+                                    onclick="fillAccount('CB002', 'BachNghe@2026')">
+                                📋 <strong>Cán bộ Duyệt:</strong> <code>CB002</code> / <code>BachNghe@2026</code>
+                            </button>
+                            <button type="button" class="btn btn-sm btn-outline-info text-start text-dark"
+                                    onclick="fillAccount('CB004', 'BachNghe@2026')">
+                                💬 <strong>Cán bộ Tư vấn:</strong> <code>CB004</code> / <code>BachNghe@2026</code>
+                            </button>
+                            <button type="button" class="btn btn-sm btn-outline-secondary text-start text-dark"
+                                    onclick="fillAccount('079208001234', 'password')">
+                                🎓 <strong>Thí sinh mẫu:</strong> <code>079208001234</code> / <code>password</code>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section scripts {
+    <script>
+        // Bật/tắt hiển thị mật khẩu
+        document.getElementById("btnTogglePassword").addEventListener("click", function () {
+            const pwdInput = document.getElementById("matKhau");
+            const isPassword = pwdInput.getAttribute("type") === "password";
+            pwdInput.setAttribute("type", isPassword ? "text" : "password");
+            this.textContent = isPassword ? "🙈" : "👁️";
+        });
+
+        // Điền nhanh tài khoản kiểm thử
+        function fillAccount(username, password) {
+            document.getElementById("tenDangNhap").value = username;
+            document.getElementById("matKhau").value = password;
+        }
+    </script>
+}

@@ -1,0 +1,100 @@
+﻿@{
+    ViewBag.Title = "Đăng ký Hồ sơ Xét tuyển Trực tuyến";
+    Layout = "~/Views/Shared/_LayoutAdmin.cshtml";
+}
+
+<div class="container py-4">
+    <div class="d-flex justify-content-between align-items-center mb-3">
+        <h4 class="fw-bold text-primary mb-0">ĐĂNG KÝ HỒ SƠ XÉT TUYỂN (TỐI ĐA 3 NGUYỆN VỌNG)</h4>
+        <a href="@Url.Action("HoSoCuaToi")" class="btn btn-outline-secondary btn-sm">← Hồ sơ của tôi</a>
+    </div>
+
+    @if (!ViewData.ModelState.IsValid)
+    {
+        <div class="alert alert-danger">
+            @Html.ValidationSummary(false, "", new { @class = "mb-0" })
+        </div>
+    }
+
+    @using (Html.BeginForm("NopHoSo", "HoSoTuyenSinh", FormMethod.Post, new { enctype = "multipart/form-data" }))
+    {
+        @Html.AntiForgeryToken()
+
+        <div class="card shadow-sm mb-4">
+            <div class="card-header bg-light fw-bold">1. Chọn Đợt tuyển sinh & Nguyện vọng (NV1 bắt buộc, NV2-NV3 tùy chọn)</div>
+            <div class="card-body">
+                <div class="mb-3">
+                    <label class="form-label fw-semibold">Đợt tuyển sinh đang mở *</label>
+                    @Html.DropDownList("DotTuyenSinhID", (SelectList)ViewBag.DotTuyenSinhList, new { @class = "form-select", required = "required" })
+                </div>
+
+                @for (int i = 1; i <= 3; i++)
+                {
+                    <div class="row g-2 align-items-end border rounded p-2 mb-2 bg-white">
+                        <div class="col-md-2">
+                            <span class="badge @(i == 1 ? "bg-danger" : "bg-secondary")">Nguyện vọng @i @(i == 1 ? "(Bắt buộc)" : "")</span>
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label small mb-1">Ngành đào tạo</label>
+                            @Html.DropDownList("NganhID", (SelectList)ViewBag.NganhList, "-- Chọn ngành đào tạo --",
+                                i == 1 ? (object)new { @class = "form-select form-select-sm", required = "required" } : new { @class = "form-select form-select-sm" })
+                        </div>
+                        <div class="col-md-4">
+                            <label class="form-label small mb-1">Tổ hợp xét tuyển</label>
+                            @Html.DropDownList("ToHopID", (SelectList)ViewBag.ToHopList, "-- Chọn tổ hợp --",
+                                i == 1 ? (object)new { @class = "form-select form-select-sm", required = "required" } : new { @class = "form-select form-select-sm" })
+                        </div>
+                    </div>
+                }
+            </div>
+        </div>
+
+        <div class="card shadow-sm mb-4">
+            <div class="card-header bg-light fw-bold">2. Thông tin Điểm học bạ & Tải tệp Minh chứng (JPG, PNG, PDF &lt; 5MB)</div>
+            <div class="card-body">
+                <div class="row g-3 mb-3">
+                    <div class="col-md-3">
+                        <label class="form-label fw-semibold">Bậc tốt nghiệp *</label>
+                        <select name="LoaiBangCap" class="form-select" required>
+                            <option value="Tốt nghiệp THPT">Tốt nghiệp THPT (Xét Cao đẳng - 3 môn)</option>
+                            <option value="Tốt nghiệp THCS">Tốt nghiệp THCS (Trung cấp 9+ - Toán, Văn)</option>
+                        </select>
+                    </div>
+                    <div class="col-md-3">
+                        <label class="form-label">Điểm TB Môn 1 (Toán) *</label>
+                        <input type="number" step="0.01" min="0" max="10" name="DiemTBMMon1" class="form-control" required />
+                    </div>
+                    <div class="col-md-3">
+                        <label class="form-label">Điểm TB Môn 2 (Văn) *</label>
+                        <input type="number" step="0.01" min="0" max="10" name="DiemTBMMon2" class="form-control" required />
+                    </div>
+                    <div class="col-md-3">
+                        <label class="form-label">Điểm TB Môn 3 (Nếu xét CĐ)</label>
+                        <input type="number" step="0.01" min="0" max="10" name="DiemTBMMon3" class="form-control" />
+                    </div>
+                </div>
+
+                <div class="row g-3">
+                    <div class="col-md-6">
+                        <label class="form-label fw-semibold">Tệp Học bạ (PDF/Ảnh) *</label>
+                        <input type="file" name="FileHocBa" class="form-control" accept=".pdf,.jpg,.jpeg,.png" required />
+                    </div>
+                    <div class="col-md-6">
+                        <label class="form-label fw-semibold">Bằng tốt nghiệp / Giấy CNTN tạm thời</label>
+                        <input type="file" name="FileBangTotNghiep" class="form-control" accept=".pdf,.jpg,.jpeg,.png" />
+                    </div>
+                    <div class="col-md-6">
+                        <label class="form-label fw-semibold">CCCD Mặt trước *</label>
+                        <input type="file" name="FileCCCDTruoc" class="form-control" accept=".jpg,.jpeg,.png" required />
+                    </div>
+                    <div class="col-md-6">
+                        <label class="form-label fw-semibold">CCCD Mặt sau *</label>
+                        <input type="file" name="FileCCCDSau" class="form-control" accept=".jpg,.jpeg,.png" required />
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <button type="submit" class="btn btn-success px-4 py-2 fw-bold">Xác nhận Nộp hồ sơ xét tuyển</button>
+    }
+</div>

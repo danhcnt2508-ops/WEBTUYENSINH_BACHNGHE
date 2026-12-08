@@ -1,0 +1,223 @@
+﻿@model IEnumerable<WEBTUYENSINH_BACHNGHE.Models.TinNhanChiTiet>
+@{
+    ViewBag.Title = "Trợ lý AI Tư vấn Tuyển sinh";
+    Layout = "~/Views/Shared/_LayoutAdmin.cshtml";
+}
+
+<div class="container py-4">
+    <div class="row justify-content-center">
+        <div class="col-lg-9">
+            <div class="card shadow border-0 rounded-3">
+                <!-- Header khung chat -->
+                <div class="card-header bg-primary text-white d-flex justify-content-between align-items-center py-3">
+                    <div>
+                        <h5 class="mb-0 fw-bold">🤖 TRỢ LÝ AI TƯ VẤN TUYỂN SINH BÁCH NGHỆ</h5>
+                        <small>Phân loại ý định tự động (NLP FastAPI) & Tra cứu dữ liệu đào tạo thời gian thực</small>
+                    </div>
+                    <div class="d-flex align-items-center gap-2">
+                        <span id="badgeMaPhien" class="badge bg-light text-dark">
+                            Phiên: @(ViewBag.MaPhien ?? "Mới")
+                        </span>
+                        <button type="button" id="btnNewSession" class="btn btn-sm btn-warning fw-semibold">
+                            + Phiên mới
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Vùng hiển thị lịch sử tin nhắn -->
+                <div id="chatBox" class="card-body bg-light" style="height: 440px; overflow-y: auto;">
+                    <!-- Lời chào mặc định -->
+                    <div class="d-flex flex-column align-items-start mb-3">
+                        <div class="bg-white border rounded-3 p-3 shadow-sm" style="max-width: 82%;">
+                            <div class="fw-bold text-primary small mb-1">Trợ lý AI Bách Nghệ</div>
+                            <div>Xin chào bạn! Mình có thể hỗ trợ giải đáp về <strong>49 ngành đào tạo</strong>, <strong>học phí & miễn giảm Nghị định 81</strong>, <strong>hồ sơ xét tuyển học bạ</strong>, và <strong>ký túc xá / học bổng</strong>. Bạn đang quan tâm nội dung nào ạ?</div>
+                        </div>
+                    </div>
+
+                    @if (Model != null)
+                    {
+                        foreach (var item in Model)
+                        {
+                            bool isFallback = (item.DoTinCaiNLP ?? 0.0) < 0.60;
+
+                            <!-- Bong bóng câu hỏi của Thí sinh -->
+                            <div class="d-flex flex-column align-items-end mb-2">
+                                <div class="bg-primary text-white rounded-3 p-3 shadow-sm" style="max-width: 80%;">
+                                    <div>@item.NoiDungCauHoi</div>
+                                    <div class="text-end small opacity-75 mt-1">@item.ThoiGianGui.ToString("HH:mm:ss")</div>
+                                </div>
+                            </div>
+
+                            <!-- Bong bóng phản hồi của AI -->
+                            <div class="d-flex flex-column align-items-start mb-3">
+                                <div class="bg-white border @(isFallback ? "border-danger" : "border-success") rounded-3 p-3 shadow-sm" style="max-width: 85%;">
+                                    <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-1">
+                                        <span class="fw-bold @(isFallback ? "text-danger" : "text-success") small">
+                                            @(isFallback ? "⚠️ Cảnh báo Fallback (Chuyển Cán bộ)" : "🤖 Trợ lý AI")
+                                        </span>
+                                        <span class="badge @(isFallback ? "bg-danger" : "bg-info text-dark")">
+                                            Nhãn: @(item.NhanPhanLoaiNLP?.TenNhan ?? "Chưa xác định") | Tin cậy: @(((item.DoTinCaiNLP ?? 0.0) * 100).ToString("0.0"))%
+                                        </span>
+                                    </div>
+                                    <div>@item.NoiDungTraLoi</div>
+                                </div>
+                            </div>
+                        }
+                    }
+                </div>
+
+                <!-- Câu hỏi gợi ý nhanh -->
+                <div class="px-3 py-2 bg-white border-top d-flex flex-wrap gap-1 align-items-center">
+                    <span class="small text-muted me-1">Gợi ý nhanh:</span>
+                    <button type="button" class="btn btn-outline-secondary btn-sm quick-q">Học phí ngành Công nghệ ô tô Cao đẳng bao nhiêu?</button>
+                    <button type="button" class="btn btn-outline-secondary btn-sm quick-q">Tốt nghiệp THCS học Trung cấp 9+ có được miễn học phí không?</button>
+                    <button type="button" class="btn btn-outline-secondary btn-sm quick-q">Hồ sơ xét tuyển học bạ gồm giấy tờ gì?</button>
+                </div>
+
+                <!-- Form nhập câu hỏi -->
+                <div class="card-footer bg-white py-3">
+                    <form id="chatForm" class="input-group">
+                        <input type="text" id="txtCauHoi" class="form-control form-control-lg"
+                               placeholder="Nhập câu hỏi tuyển sinh của bạn tại đây..." autocomplete="off" required />
+                        <button type="submit" id="btnGui" class="btn btn-primary btn-lg px-4 fw-bold">
+                            Gửi 🚀
+                        </button>
+                    </form>
+
+                    <!-- Thanh đánh giá mức độ hài lòng -->
+                    <div class="d-flex justify-content-between align-items-center mt-2 pt-2 border-top small text-muted">
+                        <span>Đánh giá chất lượng tư vấn phiên này:</span>
+                        <div id="ratingGroup" class="btn-group btn-group-sm" role="group">
+                            @for (int s = 1; s <= 5; s++)
+                            {
+                                <button type="button" class="btn btn-outline-warning text-dark btn-rate" data-star="@s">@s ⭐</button>
+                            }
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section scripts {
+    <script>
+        const chatBox = document.getElementById("chatBox");
+        const chatForm = document.getElementById("chatForm");
+        const txtCauHoi = document.getElementById("txtCauHoi");
+        const btnGui = document.getElementById("btnGui");
+
+        // Cuộn xuống cuối khung chat khi mở trang
+        chatBox.scrollTop = chatBox.scrollHeight;
+
+        function escapeHtml(str) {
+            const div = document.createElement("div");
+            div.appendChild(document.createTextNode(str));
+            return div.innerHTML;
+        }
+
+        function appendUserMessage(text, timeStr) {
+            const html = `
+                <div class="d-flex flex-column align-items-end mb-2">
+                    <div class="bg-primary text-white rounded-3 p-3 shadow-sm" style="max-width: 80%;">
+                        <div>${escapeHtml(text)}</div>
+                        <div class="text-end small opacity-75 mt-1">${timeStr}</div>
+                    </div>
+                </div>`;
+            chatBox.insertAdjacentHTML("beforeend", html);
+            chatBox.scrollTop = chatBox.scrollHeight;
+        }
+
+        function appendBotMessage(data) {
+            const isFallback = data.canChuyenCanBo === true;
+            const borderClass = isFallback ? "border-danger" : "border-success";
+            const titleClass = isFallback ? "text-danger" : "text-success";
+            const badgeClass = isFallback ? "bg-danger" : "bg-info text-dark";
+            const titleText = isFallback ? "⚠️ Cảnh báo Fallback (Chuyển Cán bộ)" : "🤖 Trợ lý AI";
+            const percent = (Number(data.doTinCai) * 100).toFixed(1);
+
+            const html = `
+                <div class="d-flex flex-column align-items-start mb-3">
+                    <div class="bg-white border ${borderClass} rounded-3 p-3 shadow-sm" style="max-width: 85%;">
+                        <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-1">
+                            <span class="fw-bold ${titleClass} small">${titleText}</span>
+                            <span class="badge ${badgeClass}">
+                                Nhãn: ${escapeHtml(data.tenNhan)} (${escapeHtml(data.maNhan)}) | Tin cậy: ${percent}%
+                            </span>
+                        </div>
+                        <div>${escapeHtml(data.cauTraLoi)}</div>
+                    </div>
+                </div>`;
+            chatBox.insertAdjacentHTML("beforeend", html);
+            chatBox.scrollTop = chatBox.scrollHeight;
+        }
+
+        chatForm.addEventListener("submit", async function (e) {
+            e.preventDefault();
+            const question = txtCauHoi.value.trim();
+            if (!question) return;
+
+            const nowStr = new Date().toLocaleTimeString("vi-VN");
+            appendUserMessage(question, nowStr);
+            txtCauHoi.value = "";
+            btnGui.disabled = true;
+            btnGui.innerText = "Đang xử lý...";
+
+            try {
+                const formData = new URLSearchParams();
+                formData.append("cauHoi", question);
+
+                const response = await fetch('@Url.Action("GuiCauHoi", "TuVan")', {
+                    method: "POST",
+                    headers: { "Content-Type": "application/x-www-form-urlencoded; charset=UTF-8" },
+                    body: formData.toString()
+                });
+
+                const result = await response.json();
+                if (result.success) {
+                    document.getElementById("badgeMaPhien").innerText = "Phiên: " + result.maPhien;
+                    appendBotMessage(result);
+                } else {
+                    alert(result.message || "Không thể xử lý câu hỏi.");
+                }
+            } catch (err) {
+                alert("Lỗi kết nối máy chủ Web Portal: " + err.message);
+            } finally {
+                btnGui.disabled = false;
+                btnGui.innerText = "Gửi 🚀";
+                txtCauHoi.focus();
+            }
+        });
+
+        // Bấm câu hỏi gợi ý nhanh
+        document.querySelectorAll(".quick-q").forEach(btn => {
+            btn.addEventListener("click", function () {
+                txtCauHoi.value = this.innerText;
+                chatForm.dispatchEvent(new Event("submit"));
+            });
+        });
+
+        // Tạo phiên mới
+        document.getElementById("btnNewSession").addEventListener("click", async function () {
+            await fetch('@Url.Action("TaoPhienMoi", "TuVan")', { method: "POST" });
+            location.reload();
+        });
+
+        // Chấm sao hài lòng
+        document.querySelectorAll(".btn-rate").forEach(btn => {
+            btn.addEventListener("click", async function () {
+                const star = this.getAttribute("data-star");
+                const formData = new URLSearchParams();
+                formData.append("soSao", star);
+
+                const res = await fetch('@Url.Action("DanhGiaPhienChat", "TuVan")', {
+                    method: "POST",
+                    headers: { "Content-Type": "application/x-www-form-urlencoded; charset=UTF-8" },
+                    body: formData.toString()
+                });
+                const data = await res.json();
+                alert(data.message);
+            });
+        });
+    </script>
+}

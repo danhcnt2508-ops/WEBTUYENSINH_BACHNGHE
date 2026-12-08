@@ -1,0 +1,22 @@
+﻿@model IEnumerable<WEBTUYENSINH_BACHNGHE.Models.NganhDaoTao>
+
+@{
+    ViewBag.Title = "Tuyển sinh trực tuyến - Trường CĐ Bách Nghệ TP.HCM";
+    Layout = "~/Views/Shared/_LayoutAdmin.cshtml";
+
+}
+
+<!-- 1. Banner chính / Hero Section -->
+@Html.Partial("_Hero")
+
+<!-- 2. Giới thiệu trường chất lượng cao -->
+@Html.Partial("_GioiThieu")
+
+<!-- 3. Danh sách các ngành đào tạo (Truyền model từ CSDL qua) -->
+@Html.Partial("_NganhDaoTao", Model)
+
+<!-- 4. Top 5 lợi thế đặc biệt -->
+@Html.Partial("_LoiThe")
+
+<!-- 5. Biểu mẫu đăng ký trực tuyến -->
+@Html.Partial("_DangKy")

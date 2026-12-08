@@ -1,0 +1,12 @@
+﻿@{
+    ViewBag.Title = "Không có quyền truy cập";
+    Layout = "~/Views/Shared/_LayoutAdmin.cshtml";
+}
+
+<div class="container py-5 text-center">
+    <div class="alert alert-warning shadow-sm d-inline-block p-4">
+        <h4 class="text-danger fw-bold">⛔ TỪ CHỐI TRUY CẬP (403 - RBAC)</h4>
+        <p class="mb-3">Vai trò <strong>@Session["TenVaiTro"]</strong> của bạn không được cấp quyền thực hiện chức năng này theo ma trận phân quyền hệ thống.</p>
+        <a href="@Url.Action("Index", "Home")" class="btn btn-outline-primary">Quay về Trang chủ</a>
+    </div>
+</div>

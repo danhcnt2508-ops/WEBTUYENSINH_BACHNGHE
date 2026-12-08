@@ -1,0 +1,187 @@
+﻿<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewBag.Title - Trường Cao đẳng Bách Nghệ TP.HCM</title>
+    <script src="https://connect.facebook.net/en_US/bundle/sdk.js/" async="" crossorigin="anonymous"></script>
+    <link rel="stylesheet" href="~/Content/bootstrap.min.css" />
+    <link rel="stylesheet" href="~/Content/site.css" />
+</head>
+<body>
+    <!-- 1. Header & Top Navigation Bar -->
+    <header class="sticky-top">
+        <div class="top-bar bg-primary text-white py-1 px-3 d-flex justify-content-between">
+            <span>📞 Hotline: (028) 37105730 - 076 667 2620 </span>
+            <span>ZALO: 076 667 2620</span>
+            <span>📍 Trụ sở chính: Số 146 Đỗ Văn Dậy, xã Hóc Môn, TP.HCM</span>
+        </div>
+        <nav class="navbar navbar-expand-lg navbar-light bg-light shadow-sm">
+            <div class="container">
+                <a class="navbar-link navbar-brand fw-bold text-primary" href="#">
+                    TRƯỜNG CAO ĐẲNG BÁCH NGHỆ TP.HCM
+                </a>
+                <div class="collapse navbar-collapse" id="navbarNav">
+                    <ul class="navbar-nav ms-auto align-items-center">
+                        <li class="nav-item"><a class="nav-link" href="@Url.Action("Index", "Home")#nganh-dao-tao">Ngành đào tạo</a></li>
+                        <li class="nav-item"><a class="nav-link fw-semibold text-primary" href="@Url.Action("Index", "TraCuu")">🔍 Tra cứu hồ sơ</a></li>
+                        <li class="nav-item"><a class="nav-link fw-semibold text-success" href="@Url.Action("Index", "TuVan")">💬 Trợ lý AI</a></li>
+
+                        @if (Session["TaiKhoanID"] == null)
+                        {
+                            <li class="nav-item"><a class="btn btn-danger text-white ms-2" href="@Url.Action("Register", "Account")">Đăng ký tài khoản</a></li>
+                            <li class="nav-item"><a class="btn btn-primary text-white ms-2" href="@Url.Action("Login", "Account")">Đăng nhập</a></li>
+                        }
+                        else
+                        {
+                            if (Session["LoaiTaiKhoan"]?.ToString() == "ThiSinh")
+                            {
+                                <li class="nav-item"><a class="nav-link" href="@Url.Action("HoSoCuaToi", "HoSoTuyenSinh")">Hồ sơ của tôi</a></li>
+                                <li class="nav-item"><a class="nav-link" href="@Url.Action("ThongTinCaNhan", "Account")">Cá nhân (PII)</a></li>
+                            }
+                            else
+                            {
+                                <li class="nav-item"><a class="nav-link" href="@Url.Action("DanhSachDuyet", "HoSoTuyenSinh")">Duyệt hồ sơ</a></li>
+                                <li class="nav-item"><a class="nav-link" href="@Url.Action("Index", "Dashboard")">Dashboard KPI</a></li>
+                                <li class="nav-item"><a class="nav-link" href="@Url.Action("QuanLyLePhi", "LePhi")">Quản lý lệ phí</a></li>
+                                <li class="nav-item"><a class="nav-link" href="@Url.Action("Index", "XetTuyen")">Xét tuyển tự động</a></li>
+                                <li class="nav-item"><a class="nav-link" href="@Url.Action("QuanLyPhanLoai", "TuVan")">Kiểm duyệt NLP</a></li>
+                                <li class="nav-item dropdown">
+                                    <a class="nav-link dropdown-toggle fw-semibold text-dark" href="#" id="adminDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                                        ⚙️ Quản trị
+                                    </a>
+                                    <ul class="dropdown-menu" aria-labelledby="adminDropdown">
+                                        <li><a class="dropdown-item" href="@Url.Action("DotTuyenSinh", "QuanTri")">Quản lý Đợt tuyển sinh</a></li>
+                                        <li><a class="dropdown-item" href="@Url.Action("NganhDaoTao", "QuanTri")">Quản lý Ngành & Chỉ tiêu</a></li>
+                                        <li><hr class="dropdown-divider"></li>
+                                        <li><a class="dropdown-item" href="@Url.Action("PhanQuyenRBAC", "QuanTri")">Cấu hình Phân quyền RBAC</a></li>
+                                        <li><a class="dropdown-item" href="@Url.Action("NhatKyAuditLog", "QuanTri")">Nhật ký Hệ thống (Audit Log)</a></li>
+                                    </ul>
+                                </li>
+                            }
+                            <li class="nav-item">
+                                <a class="btn btn-outline-danger ms-2" href="@Url.Action("Logout", "Account")">
+                                    Thoát (@Session["HoTen"])
+                                </a>
+                            </li>
+                        }
+                    </ul>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <!-- 2. Dynamic Main Body Content (Render các Partial View mô-đun) -->
+    <main role="main" class="container-fluid p-0">
+        @RenderBody()
+    </main>
+
+    <!-- 3. Footer Section -->
+<footer>
+    <div class="footer-limiter container">
+
+        <!-- Cột 1: Bản đồ -->
+        <div class="footer-group footer-map">
+            <h6>BẢN ĐỒ</h6>
+            <div class="map-content">
+                <!-- Bạn có thể thay thế bằng thẻ iframe Google Maps thực tế của trường -->
+                <iframe allowfullscreen="" height="200" loading="lazy" src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3917.8019486641647!2d106.59656487480686!3d10.902651089253917!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3174d59612b9f4b7%3A0x4d873e7ade067efc!2zVHJ1bmcgY-G6pXAgQsOhY2ggbmdo4buHIFRQSENN!5e0!3m2!1sen!2sus!4v1793533645906!5m2!1sen!2sus"
+                        style="border:0;" width="300">
+                </iframe>
+            </div>
+        </div>
+
+        <!-- Cột 2: Liên hệ -->
+        <div class="footer-group footer-contact">
+            <h6>LIÊN HỆ</h6>
+
+            <!-- Dòng Điện thoại -->
+            <div class="icon-footer phone d-flex align-items-center mb-2">
+                <span class="me-2">📞</span> <span>028.3842109</span>
+            </div>
+
+            <!-- Dòng Địa chỉ các cơ sở -->
+            <div class="icon-footer location mb-2">
+                <span class="me-2">📍</span>
+                <span>
+                    <strong>Trường Cao đẳng Bách Nghệ Thành phố Hồ Chí Minh</strong><br>
+                    Trụ sở chính: 146 Đỗ Văn Dậy, Xã Hóc Môn, TPHCM;<br>
+                    CS1: 02 Mai Thị Lựu, Phường Tân Định, TPHCM;<br>
+                    CS2: 02 Nguyễn Đại Năng, Xã Tân An Hội, TPHCM;<br>
+                    CS3: 30 Nguyễn Văn Dung, Phường An Nhơn, TPHCM
+                </span>
+            </div>
+
+            <!-- Dòng Bản quyền -->
+            @*<div class="icon-footer copyright mt-3 text-white-50 large">
+            <span class="me-3"> ©️ </span> <span>"Website thuộc bản quyền Trường Cao đẳng Bách Nghệ Thành phố Hồ Chí Minh."</span>
+        </div>*@
+            <div class="icon-footer copyright mt-3">
+                <table style="width: 100%; border-collapse: collapse;">
+                    <tr>
+                        <td style="width: 25px; vertical-align: top; color: #ffffff; font-size: 16px; font-weight: bold; border: none;">©️</td>
+                        <td style="color: #ffffff; font-weight: 500; border: none; white-space: nowrap;">
+                            "Website thuộc bản quyền Trường Cao đẳng Bách Nghệ Thành phố Hồ Chí Minh."
+                        </td>
+                    </tr>
+                </table>
+            </div>
+        </div>
+
+        <!-- Cột 3: Kết nối -->
+        <div class="footer-group social-profile-icon">
+            <h6>KẾT NỐI</h6>
+            <div class="icon-footer facebook">
+                <ul class="social-list">
+                    <li>
+                        <a href="https://www.youtube.com/watch?v=jGoUqdb_rWw" title="Youtube Trường Cao đẳng Bách Nghệ TPHCM" target="_blank">
+                            <img src="~/images/youtube-icon.png" alt="Youtube" width="32" height="32">
+                        </a>
+                    </li>
+                    <li>
+                        <a href="https://www.facebook.com/CDBachNgheTPHCM/" title="Facebook Trường Cao đẳng Bách Nghệ TPHCM" target="_blank">
+                            <img src="~/images/facebook-icon.png" alt="Facebook" width="32" height="32">
+                        </a>
+                    </li>
+                    <li>
+                        <a href="https://mail.google.com/mail/?view=cm&fs=1&to=tuyensinh@bnhcm.edu.vn&su=Tư%2520vấn%2520tuyển%2520sinh" title="Gửi email liên hệ" target="_blank">
+                            <img src="~/images/mail-icon.png" alt="Mail" width="32" height="32">
+                        </a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- Cột 4: Thống kê truy cập -->
+        <div class="footer-group statistic">
+            <h6>THỐNG KÊ TRUY CẬP</h6>
+            <table>
+                <tbody>
+                    <tr>
+                        <td class="statistic-1" style="border:none;">Đang online:</td>
+                        <td class="statistic-2" style="border:none; color: #ffeb3b;">15</td>
+                    </tr>
+                    <tr>
+                        <td class="statistic-1" style="border:none;">Hôm nay:</td>
+                        <td class="statistic-2" style="border:none; color: #ffeb3b;">2,180</td>
+                    </tr>
+                    <tr>
+                        <td class="statistic-1" style="border:none;">Hôm qua:</td>
+                        <td class="statistic-2" style="border:none; color: #ffeb3b;">4,136</td>
+                    </tr>
+                    <tr>
+                        <td class="statistic-1" style="border:none;">Tổng cộng:</td>
+                        <td class="statistic-2" style="border:none; color: #ffeb3b;">2,824,491</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+    </div>
+</footer>
+
+    <script src="~/Scripts/jquery-3.6.0.min.js"></script>
+    <script src="~/Scripts/bootstrap.bundle.min.js"></script>
+    @RenderSection("scripts", required: false)
+</body>
+</html>

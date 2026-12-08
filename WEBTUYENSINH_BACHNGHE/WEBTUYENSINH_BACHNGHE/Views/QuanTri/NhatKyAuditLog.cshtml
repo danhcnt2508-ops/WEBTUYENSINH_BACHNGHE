@@ -1,0 +1,147 @@
+﻿@model IEnumerable<WEBTUYENSINH_BACHNGHE.Models.NhatKyHeThong>
+@{
+    ViewBag.Title = "Giám sát Nhật ký Hệ thống (Audit Log)";
+    Layout = "~/Views/Shared/_LayoutAdmin.cshtml";
+    var danhSachBang = ViewBag.DanhSachBang as List<string> ?? new List<string>();
+    int currentPage = ViewBag.CurrentPage ?? 1;
+    int totalPages = ViewBag.TotalPages ?? 1;
+    int totalRecords = ViewBag.TotalRecords ?? 0;
+}
+
+<div class="container py-4">
+    <div class="d-flex justify-content-between align-items-center mb-3">
+        <div>
+            <h4 class="fw-bold text-primary mb-0">GIÁM SÁT NHẬT KÝ HỆ THỐNG (AUDIT LOG)</h4>
+            <small class="text-muted">Lưu vết toàn bộ biến động dữ liệu (Tổng số: <strong>@totalRecords</strong> bản ghi nhật ký)</small>
+        </div>
+        <div class="d-flex gap-2">
+            <a href="@Url.Action("DotTuyenSinh")" class="btn btn-outline-primary btn-sm">Quản lý Danh mục</a>
+            <a href="@Url.Action("PhanQuyenRBAC")" class="btn btn-outline-dark btn-sm">Cấu hình RBAC</a>
+        </div>
+    </div>
+
+    <!-- Bộ lọc Audit Log -->
+    @using (Html.BeginForm("NhatKyAuditLog", "QuanTri", FormMethod.Get, new { @class = "row g-2 mb-3 bg-light p-3 rounded border" }))
+    {
+        <div class="col-md-4">
+            <select name="bangTienHanh" class="form-select form-select-sm">
+                <option value="">-- Tất cả Bảng dữ liệu tác động --</option>
+                @foreach (var b in danhSachBang)
+                {
+                    <option value="@b" @(ViewBag.BangTienHanh == b ? "selected" : "")>@b</option>
+                }
+            </select>
+        </div>
+        <div class="col-md-6">
+            <input type="text" name="hanhDong" value="@ViewBag.HanhDong" class="form-control form-control-sm"
+                   placeholder="Lọc theo mã hành động (VD: LOGIN, DUYET_HOSO, XACNHAN_LEPHI, CHAY_XET_TUYEN, UPDATE_RBAC)..." />
+        </div>
+        <div class="col-md-2">
+            <button type="submit" class="btn btn-primary btn-sm w-100">Truy vấn Log</button>
+        </div>
+    }
+
+    <div class="table-responsive shadow-sm">
+        <table class="table table-bordered table-hover table-sm align-middle mb-0">
+            <thead class="table-dark">
+                <tr>
+                    <th style="width:75px">LogID</th>
+                    <th style="width:155px">Thời gian</th>
+                    <th>Tài khoản thực hiện</th>
+                    <th>Hành động</th>
+                    <th>Bảng tác động</th>
+                    <th>Địa chỉ IP</th>
+                    <th class="text-center" style="width:130px">Dữ liệu JSON</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var log in Model)
+                {
+                    string badgeColor = log.HanhDong.Contains("DELETE") || log.HanhDong.Contains("HUY") ? "bg-danger"
+                                      : (log.HanhDong.Contains("UPDATE") || log.HanhDong.Contains("DUYET") ? "bg-warning text-dark"
+                                      : (log.HanhDong.Contains("LOGIN") ? "bg-info text-dark" : "bg-success"));
+                    <tr>
+                        <td>#@log.LogID</td>
+                        <td>@log.ThoiGianThucHien.ToString("dd/MM/yyyy HH:mm:ss")</td>
+                        <td class="fw-semibold">
+                            @(log.TaiKhoan != null ? log.TaiKhoan.TenDangNhap : "Hệ thống / Ẩn danh")
+                        </td>
+                        <td><span class="badge @badgeColor">@log.HanhDong</span></td>
+                        <td><code>@log.BangTienHanh</code></td>
+                        <td><small class="text-muted">@log.DiaChiIP</small></td>
+                        <td class="text-center">
+                            <button type="button" class="btn btn-sm btn-outline-primary"
+                                    data-logid="@log.LogID"
+                                    data-hanhdong="@log.HanhDong"
+                                    data-bang="@log.BangTienHanh"
+                                    data-cu="@(log.GiaTriCu ?? "")"
+                                    data-moi="@(log.GiaTriMoi ?? "")"
+                                    onclick="xemChiTietJson(this)">
+                                🔍 Chi tiết
+                            </button>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+
+    <!-- Phân trang -->
+    @Html.Partial("_Pagination")
+</div>
+
+<!-- Modal So sánh JSON GiaTriCu vs GiaTriMoi -->
+<div class="modal fade" id="jsonModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-xl">
+        <div class="modal-content">
+            <div class="modal-header bg-dark text-white">
+                <h5 class="modal-title fw-bold" id="jsonModalTitle">Chi tiết Biến động Dữ liệu Audit Log</h5>
+                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body">
+                <div class="row g-3">
+                    <div class="col-md-6">
+                        <h6 class="fw-bold text-danger">Giá trị CŨ trước thao tác (<code>GiaTriCu</code>)</h6>
+                        <pre id="preGiaTriCu" class="bg-light border rounded p-3 small" style="max-height: 420px; overflow: auto;"></pre>
+                    </div>
+                    <div class="col-md-6">
+                        <h6 class="fw-bold text-success">Giá trị MỚI sau thao tác (<code>GiaTriMoi</code>)</h6>
+                        <pre id="preGiaTriMoi" class="bg-light border rounded p-3 small" style="max-height: 420px; overflow: auto;"></pre>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Đóng</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section scripts {
+    <script>
+        function formatJsonSafe(raw) {
+            if (!raw || raw.trim() === '') return '(NULL - Không có dữ liệu)';
+            try {
+                var parsed = JSON.parse(raw);
+                return JSON.stringify(parsed, null, 4);
+            } catch (e) {
+                return raw;
+            }
+        }
+
+        function xemChiTietJson(btn) {
+            var logId = btn.getAttribute('data-logid');
+            var hanhDong = btn.getAttribute('data-hanhdong');
+            var bang = btn.getAttribute('data-bang');
+            var rawCu = btn.getAttribute('data-cu');
+            var rawMoi = btn.getAttribute('data-moi');
+
+            document.getElementById('jsonModalTitle').innerText = 'Log #' + logId + ' — [' + hanhDong + '] trên bảng [' + bang + ']';
+            document.getElementById('preGiaTriCu').innerText = formatJsonSafe(rawCu);
+            document.getElementById('preGiaTriMoi').innerText = formatJsonSafe(rawMoi);
+
+            var modal = new bootstrap.Modal(document.getElementById('jsonModal'));
+            modal.show();
+        }
+    </script>
+}

@@ -1,0 +1,141 @@
+﻿@model IEnumerable<WEBTUYENSINH_BACHNGHE.Models.LePhiTuyenSinh>
+@{
+    ViewBag.Title = "Quản lý & Đối soát Lệ phí Tuyển sinh";
+    Layout = "~/Views/Shared/_LayoutAdmin.cshtml";
+    decimal tongDaThu = ViewBag.TongDaThu ?? 0m;
+    int soChoXacNhan = ViewBag.SoChoXacNhan ?? 0;
+}
+
+<div class="container py-4">
+    <div class="d-flex justify-content-between align-items-center mb-3">
+        <h4 class="fw-bold text-primary mb-0">QUẢN LÝ & XÁC NHẬN LỆ PHÍ XÉT TUYỂN</h4>
+        <a href="@Url.Action("DanhSachDuyet", "HoSoTuyenSinh")" class="btn btn-outline-secondary btn-sm">← Về Danh sách Hồ sơ</a>
+    </div>
+
+    @if (TempData["Success"] != null)
+    {
+        <div class="alert alert-success">@TempData["Success"]</div>
+    }
+
+    <!-- Thẻ thống kê nhanh -->
+    <div class="row g-3 mb-3">
+        <div class="col-md-4">
+            <div class="card border-success shadow-sm">
+                <div class="card-body py-2">
+                    <div class="small text-muted">Tổng lệ phí đã xác nhận thu</div>
+                    <div class="fs-5 fw-bold text-success">@tongDaThu.ToString("N0") VNĐ</div>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="card border-warning shadow-sm">
+                <div class="card-body py-2">
+                    <div class="small text-muted">Giao dịch đang chờ đối soát</div>
+                    <div class="fs-5 fw-bold text-warning">@soChoXacNhan giao dịch</div>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="card border-primary shadow-sm">
+                <div class="card-body py-2">
+                    <div class="small text-muted">Tổng số bản ghi hiển thị</div>
+                    <div class="fs-5 fw-bold text-primary">@Model.Count() bản ghi</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Bộ lọc -->
+    @using (Html.BeginForm("QuanLyLePhi", "LePhi", FormMethod.Get, new { @class = "row g-2 mb-3 bg-light p-3 rounded border" }))
+    {
+        <div class="col-md-4">
+            <select name="trangThai" class="form-select form-select-sm">
+                <option value="">-- Tất cả trạng thái thanh toán --</option>
+                <option value="Chờ xác nhận" @(ViewBag.TrangThai == "Chờ xác nhận" ? "selected" : "")>Chờ xác nhận</option>
+                <option value="Đã thanh toán" @(ViewBag.TrangThai == "Đã thanh toán" ? "selected" : "")>Đã thanh toán</option>
+                <option value="Hủy" @(ViewBag.TrangThai == "Hủy" ? "selected" : "")>Hủy</option>
+            </select>
+        </div>
+        <div class="col-md-6">
+            <input type="text" name="keyword" value="@ViewBag.Keyword" class="form-control form-control-sm"
+                   placeholder="Tìm theo Mã giao dịch, Mã hồ sơ, Họ tên thí sinh, CCCD..." />
+        </div>
+        <div class="col-md-2">
+            <button type="submit" class="btn btn-primary btn-sm w-100">Lọc giao dịch</button>
+        </div>
+    }
+
+    <div class="table-responsive">
+        <table class="table table-bordered table-hover align-middle">
+            <thead class="table-primary">
+                <tr>
+                    <th>Mã Giao dịch</th>
+                    <th>Mã Hồ sơ</th>
+                    <th>Thí sinh / CCCD</th>
+                    <th>Số tiền</th>
+                    <th>Phương thức</th>
+                    <th>Trạng thái</th>
+                    <th>Ngày thanh toán</th>
+                    <th style="width:190px">Thao tác đối soát</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var item in Model)
+                {
+                    <tr>
+                        <td><code>@item.MaGiaoDich</code></td>
+                        <td class="fw-bold">@item.HoSoTuyenSinh.MaHoSo</td>
+                        <td>
+                            @item.HoSoTuyenSinh.ThiSinh.HoTen<br />
+                            <small class="text-muted">@item.HoSoTuyenSinh.ThiSinh.SoCCCD</small>
+                        </td>
+                        <td class="fw-semibold text-end">@item.SoTien.ToString("N0") đ</td>
+                        <td>@item.PhuongThucThanhToan</td>
+                        <td>
+                            @if (item.TrangThaiThanhToan == "Đã thanh toán")
+                            {
+                                <span class="badge bg-success">Đã thanh toán</span>
+                            }
+                            else if (item.TrangThaiThanhToan == "Hủy")
+                            {
+                                <span class="badge bg-danger">Hủy</span>
+                            }
+                            else
+                            {
+                                <span class="badge bg-warning text-dark">Chờ xác nhận</span>
+                            }
+                        </td>
+                        <td>@(item.NgayThanhToan?.ToString("dd/MM/yyyy HH:mm") ?? "-")</td>
+                        <td class="text-center">
+                            @if (item.TrangThaiThanhToan == "Chờ xác nhận")
+                            {
+                                using (Html.BeginForm("XacNhanThuPhi", "LePhi", FormMethod.Post, new { @class = "d-inline" }))
+                                {
+                                    @Html.AntiForgeryToken()
+                                    <input type="hidden" name="lePhiId" value="@item.LePhiID" />
+                                    <input type="hidden" name="trangThaiMoi" value="Đã thanh toán" />
+                                    <button type="submit" class="btn btn-sm btn-success" onclick="return confirm('Xác nhận đã thu đủ lệ phí cho giao dịch @item.MaGiaoDich?');">
+                                        ✔ Duyệt thu
+                                    </button>
+                                }
+                                using (Html.BeginForm("XacNhanThuPhi", "LePhi", FormMethod.Post, new { @class = "d-inline" }))
+                                {
+                                    @Html.AntiForgeryToken()
+                                    <input type="hidden" name="lePhiId" value="@item.LePhiID" />
+                                    <input type="hidden" name="trangThaiMoi" value="Hủy" />
+                                    <button type="submit" class="btn btn-sm btn-outline-danger" onclick="return confirm('Hủy giao dịch @item.MaGiaoDich?');">
+                                        ✖ Hủy
+                                    </button>
+                                }
+                            }
+                            else
+                            {
+                                <span class="text-muted small">Đã chốt đối soát</span>
+                            }
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</div>

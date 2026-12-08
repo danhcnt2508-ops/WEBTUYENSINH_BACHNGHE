@@ -1,0 +1,200 @@
+﻿@model IEnumerable<WEBTUYENSINH_BACHNGHE.Models.DotTuyenSinh>
+@{
+    ViewBag.Title = "Quản lý Đợt Tuyển sinh";
+    Layout = "~/Views/Shared/_LayoutAdmin.cshtml";
+}
+
+<div class="container py-4">
+    <div class="d-flex justify-content-between align-items-center mb-3">
+        <div>
+            <h4 class="fw-bold text-primary mb-0">QUẢN LÝ ĐỢT TUYỂN SINH</h4>
+            <small class="text-muted">Thiết lập khung thời gian nhận hồ sơ và đóng/mở cổng đăng ký trực tuyến</small>
+        </div>
+        <div class="d-flex gap-2">
+            <a href="@Url.Action("NganhDaoTao")" class="btn btn-outline-primary btn-sm">Danh mục Ngành</a>
+            <a href="@Url.Action("PhanQuyenRBAC")" class="btn btn-outline-dark btn-sm">Phân quyền RBAC</a>
+            <a href="@Url.Action("NhatKyAuditLog")" class="btn btn-outline-secondary btn-sm">Audit Log</a>
+            @*<button type="button" class="btn btn-success btn-sm fw-bold" onclick="openDotModal(0, '', @DateTime.Now.Year, '', '', 'Sắp mở')">
+            + Thêm Đợt tuyển sinh
+        </button>*@
+            <button type="button" class="btn btn-success btn-sm fw-bold"
+                    data-id="0"
+                    data-tendot=""
+                    data-namhoc="@DateTime.Now.Year"
+                    data-ngaybd=""
+                    data-ngaykt=""
+                    data-trangthai="Sắp mở"
+                    onclick="openDotModalFromBtn(this)">
+                + Thêm Đợt tuyển sinh
+            </button>
+        </div>
+    </div>
+
+    @if (TempData["Success"] != null)
+    {
+        <div class="alert alert-success">@TempData["Success"]</div>
+    }
+    @if (TempData["Error"] != null)
+    {
+        <div class="alert alert-danger">@TempData["Error"]</div>
+    }
+
+    <div class="table-responsive shadow-sm">
+        <table class="table table-bordered table-hover align-middle mb-0">
+            <thead class="table-primary">
+                <tr>
+                    <th class="text-center" style="width:60px">ID</th>
+                    <th>Tên đợt tuyển sinh</th>
+                    <th class="text-center">Năm học</th>
+                    <th class="text-center">Ngày bắt đầu</th>
+                    <th class="text-center">Ngày kết thúc</th>
+                    <th class="text-center">Trạng thái</th>
+                    <th style="width:270px">Thao tác quản trị</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var item in Model)
+                {
+                    string badgeClass = item.TrangThai == "Đang mở" ? "bg-success"
+                                      : (item.TrangThai == "Sắp mở" ? "bg-warning text-dark" : "bg-secondary");
+                    <tr>
+                        <td class="text-center">@item.DotTuyenSinhID</td>
+                        <td class="fw-bold">@item.TenDot</td>
+                        <td class="text-center">@item.NamHoc</td>
+                        <td class="text-center">@item.NgayBatDau.ToString("dd/MM/yyyy")</td>
+                        <td class="text-center">@item.NgayKetThuc.ToString("dd/MM/yyyy")</td>
+                        <td class="text-center"><span class="badge @badgeClass">@item.TrangThai</span></td>
+                        <td>
+                            @*<button type="button" class="btn btn-sm btn-outline-primary"
+                                onclick="openDotModal(@item.DotTuyenSinhID, '@Html.Raw(HttpUtility.JavaScriptStringEncode(item.TenDot))', @item.NamHoc, '@item.NgayBatDau.ToString("yyyy-MM-dd")', '@item.NgayKetThuc.ToString("yyyy-MM-dd")', '@Html.Raw(HttpUtility.JavaScriptStringEncode(item.TrangThai))')">
+                                Sửa
+                            </button>*@
+                            <button type="button" class="btn btn-sm btn-outline-primary"
+                                    data-id="@item.DotTuyenSinhID"
+                                    data-tendot="@item.TenDot"
+                                    data-namhoc="@item.NamHoc"
+                                    data-ngaybd="@item.NgayBatDau.ToString("yyyy-MM-dd")"
+                                    data-ngaykt="@item.NgayKetThuc.ToString("yyyy-MM-dd")"
+                                    data-trangthai="@item.TrangThai"
+                                    onclick="openDotModalFromBtn(this)">
+                                Sửa
+                            </button>
+
+
+                            @if (item.TrangThai != "Đang mở")
+                            {
+                                using (Html.BeginForm("DoiTrangThaiDot", "QuanTri", FormMethod.Post, new { @class = "d-inline" }))
+                                {
+                                    @Html.AntiForgeryToken()
+                                    <input type="hidden" name="id" value="@item.DotTuyenSinhID" />
+                                    <input type="hidden" name="trangThaiMoi" value="Đang mở" />
+                                    <button type="submit" class="btn btn-sm btn-success">Mở đợt</button>
+                                }
+                            }
+                            else
+                            {
+                                using (Html.BeginForm("DoiTrangThaiDot", "QuanTri", FormMethod.Post, new { @class = "d-inline" }))
+                                {
+                                    @Html.AntiForgeryToken()
+                                    <input type="hidden" name="id" value="@item.DotTuyenSinhID" />
+                                    <input type="hidden" name="trangThaiMoi" value="Đã đóng" />
+                                    <button type="submit" class="btn btn-sm btn-warning">Đóng đợt</button>
+                                }
+                            }
+
+                            @using (Html.BeginForm("XoaDotTuyenSinh", "QuanTri", FormMethod.Post, new { @class = "d-inline" }))
+                            {
+                                @Html.AntiForgeryToken()
+                                <input type="hidden" name="id" value="@item.DotTuyenSinhID" />
+                                <button type="submit" class="btn btn-sm btn-outline-danger"
+                                        onclick="return confirm('Xác nhận xóa đợt tuyển sinh [@item.TenDot]?');">
+                                    Xóa
+                                </button>
+                            }
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</div>
+
+<!-- Modal Thêm / Sửa Đợt Tuyển Sinh -->
+<div class="modal fade" id="dotModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            @using (Html.BeginForm("LuuDotTuyenSinh", "QuanTri", FormMethod.Post))
+            {
+                @Html.AntiForgeryToken()
+                <div class="modal-header bg-primary text-white">
+                    <h5 class="modal-title fw-bold" id="dotModalTitle">Thông tin Đợt tuyển sinh</h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <input type="hidden" name="DotTuyenSinhID" id="DotTuyenSinhID" value="0" />
+
+                    <div class="mb-3">
+                        <label class="form-label fw-semibold">Tên đợt tuyển sinh *</label>
+                        <input type="text" name="TenDot" id="TenDot" class="form-control" placeholder="VD: Đợt 1 - Xét học bạ THPT 2026" required />
+                    </div>
+                    <div class="row g-2 mb-3">
+                        <div class="col-md-6">
+                            <label class="form-label fw-semibold">Năm học *</label>
+                            <input type="number" name="NamHoc" id="NamHoc" class="form-control" min="2024" max="2035" required />
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label fw-semibold">Trạng thái *</label>
+                            <select name="TrangThai" id="TrangThai" class="form-select">
+                                <option value="Sắp mở">Sắp mở</option>
+                                <option value="Đang mở">Đang mở</option>
+                                <option value="Đã đóng">Đã đóng</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="row g-2">
+                        <div class="col-md-6">
+                            <label class="form-label fw-semibold">Ngày bắt đầu *</label>
+                            <input type="date" name="NgayBatDau" id="NgayBatDau" class="form-control" required />
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label fw-semibold">Ngày kết thúc *</label>
+                            <input type="date" name="NgayKetThuc" id="NgayKetThuc" class="form-control" required />
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Hủy</button>
+                    <button type="submit" class="btn btn-primary fw-bold">Lưu thông tin</button>
+                </div>
+            }
+        </div>
+    </div>
+</div>
+
+@section scripts {
+    <script>
+        function openDotModalFromBtn(btn) {
+            openDotModal(
+                parseInt(btn.dataset.id),
+                btn.dataset.tendot,
+                parseInt(btn.dataset.namhoc),
+                btn.dataset.ngaybd,
+                btn.dataset.ngaykt,
+                btn.dataset.trangthai
+            );
+        }
+        function openDotModal(id, tenDot, namHoc, ngayBD, ngayKT, trangThai) {
+            document.getElementById('DotTuyenSinhID').value = id;
+            document.getElementById('TenDot').value = tenDot;
+            document.getElementById('NamHoc').value = namHoc;
+            document.getElementById('NgayBatDau').value = ngayBD;
+            document.getElementById('NgayKetThuc').value = ngayKT;
+            document.getElementById('TrangThai').value = trangThai || 'Sắp mở';
+            document.getElementById('dotModalTitle').innerText = id === 0 ? 'Thêm mới Đợt tuyển sinh' : 'Cập nhật Đợt tuyển sinh #' + id;
+            var modal = new bootstrap.Modal(document.getElementById('dotModal'));
+            modal.show();
+        }
+
+
+    </script>
+}

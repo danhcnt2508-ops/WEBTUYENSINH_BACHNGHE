@@ -1,0 +1,122 @@
+﻿@model WEBTUYENSINH_BACHNGHE.Models.PhanQuyenMatrixViewModel
+@{
+    ViewBag.Title = "Cấu hình Ma trận Phân quyền RBAC";
+    Layout = "~/Views/Shared/_LayoutAdmin.cshtml";
+}
+
+<div class="container py-4">
+    <div class="d-flex justify-content-between align-items-center mb-3">
+        <div>
+            <h4 class="fw-bold text-primary mb-0">CẤU HÌNH MA TRẬN PHÂN QUYỀN (RBAC)</h4>
+            <small class="text-muted">Phân quyền chi tiết Xem / Thêm / Sửa / Xóa theo từng Vai trò và Màn hình chức năng</small>
+        </div>
+        <div class="d-flex gap-2">
+            <a href="@Url.Action("DotTuyenSinh")" class="btn btn-outline-primary btn-sm">Quản lý Danh mục</a>
+            <a href="@Url.Action("NhatKyAuditLog")" class="btn btn-outline-secondary btn-sm">Nhật ký Audit Log</a>
+        </div>
+    </div>
+
+    @if (TempData["Success"] != null)
+    {
+        <div class="alert alert-success fw-semibold">@TempData["Success"]</div>
+    }
+    @if (ViewBag.Error != null)
+    {
+        <div class="alert alert-danger">@ViewBag.Error</div>
+    }
+
+    <!-- Thanh chọn Vai trò -->
+    <div class="card shadow-sm mb-4 bg-light">
+        <div class="card-body">
+            @using (Html.BeginForm("PhanQuyenRBAC", "QuanTri", FormMethod.Get, new { id = "formChonVaiTro", @class = "row g-3 align-items-center" }))
+            {
+                <div class="col-md-4">
+                    <label class="form-label fw-bold mb-1">Chọn Nhóm Vai trò cần cấu hình:</label>
+                    @Html.DropDownList("vaiTroId", (SelectList)ViewBag.VaiTroList,
+                        new { @class = "form-select fw-bold text-primary", onchange = "document.getElementById('formChonVaiTro').submit();" })
+                </div>
+                <div class="col-md-8">
+                    <div class="p-2 bg-white border rounded">
+                        <span class="fw-bold text-dark">Vai trò đang chọn: @Model.TenVaiTro</span><br />
+                        <small class="text-muted">@Model.MoTaVaiTro</small>
+                    </div>
+                </div>
+            }
+        </div>
+    </div>
+
+    <!-- Form Ma trận Checkbox CRUD -->
+    @using (Html.BeginForm("PhanQuyenRBAC", "QuanTri", FormMethod.Post))
+    {
+        @Html.AntiForgeryToken()
+        @Html.HiddenFor(m => m.VaiTroID)
+
+        <div class="card shadow-sm">
+            <div class="card-header bg-primary text-white d-flex justify-content-between align-items-center">
+                <span class="fw-bold">BẢNG MA TRẬN QUYỀN TRUY CẬP CHỨC NĂNG — @Model.TenVaiTro</span>
+                <button type="button" class="btn btn-sm btn-light fw-semibold" onclick="toggleAllCheckboxes()">
+                    Chọn / Bỏ chọn tất cả
+                </button>
+            </div>
+            <div class="card-body p-0">
+                <div class="table-responsive">
+                    <table class="table table-bordered table-hover align-middle mb-0">
+                        <thead class="table-secondary">
+                            <tr>
+                                <th class="text-center" style="width:60px">STT</th>
+                                <th>Mã Màn hình / Chức năng (<code>TenManHinhFunction</code>)</th>
+                                <th class="text-center" style="width:130px">Xem (View)</th>
+                                <th class="text-center" style="width:130px">Thêm (Create)</th>
+                                <th class="text-center" style="width:130px">Sửa (Update)</th>
+                                <th class="text-center" style="width:130px">Xóa (Delete)</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @for (int i = 0; i < Model.DanhSachQuyen.Count; i++)
+                            {
+                                <tr>
+                                    <td class="text-center">@(i + 1)</td>
+                                    <td class="fw-semibold">
+                                        @Html.HiddenFor(m => m.DanhSachQuyen[i].PhanQuyenID)
+                                        @Html.HiddenFor(m => m.DanhSachQuyen[i].TenManHinhFunction)
+                                        <code>@Model.DanhSachQuyen[i].TenManHinhFunction</code>
+                                    </td>
+                                    <td class="text-center">
+                                        @Html.CheckBoxFor(m => m.DanhSachQuyen[i].QuyenXem, new { @class = "form-check-input rbac-chk", style = "transform: scale(1.25);" })
+                                    </td>
+                                    <td class="text-center">
+                                        @Html.CheckBoxFor(m => m.DanhSachQuyen[i].QuyenThem, new { @class = "form-check-input rbac-chk", style = "transform: scale(1.25);" })
+                                    </td>
+                                    <td class="text-center">
+                                        @Html.CheckBoxFor(m => m.DanhSachQuyen[i].QuyenSua, new { @class = "form-check-input rbac-chk", style = "transform: scale(1.25);" })
+                                    </td>
+                                    <td class="text-center">
+                                        @Html.CheckBoxFor(m => m.DanhSachQuyen[i].QuyenXoa, new { @class = "form-check-input rbac-chk", style = "transform: scale(1.25);" })
+                                    </td>
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+            <div class="card-footer bg-white d-flex justify-content-end">
+                <button type="submit" class="btn btn-danger px-4 py-2 fw-bold">
+                    💾 Lưu Cấu hình Phân quyền RBAC
+                </button>
+            </div>
+        </div>
+    }
+</div>
+
+@section scripts {
+    <script>
+        var allChecked = false;
+        function toggleAllCheckboxes() {
+            allChecked = !allChecked;
+            var boxes = document.querySelectorAll('.rbac-chk');
+            for (var i = 0; i < boxes.length; i++) {
+                boxes[i].checked = allChecked;
+            }
+        }
+    </script>
+}

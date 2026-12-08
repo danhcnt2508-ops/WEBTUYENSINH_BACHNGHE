@@ -1,0 +1,81 @@
+﻿<section id="dang-ky" class="py-5 bg-primary text-white">
+    <div class="container">
+        <div class="row justify-content-center">
+            <div class="col-lg-8">
+                <div class="card shadow p-4 text-dark rounded-3">
+                    <h3 class="text-center fw-bold mb-4 text-primary">ĐĂNG KÝ TÀI KHOẢN TRỰC TUYẾN</h3>
+
+                    <!-- Trỏ action đến đúng TaiKhoan/DangKy và phương thức POST -->
+                    <form id="formDangKy" action="@Url.Action("DangKy", "TaiKhoan")" method="post" onsubmit="return xuLyDangKy(event)">
+                        <div class="row">
+                            <!-- Họ và tên -->
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label">Họ và tên *</label>
+                                <input type="text" id="hoVaTen" name="HoTen" class="form-control" required />
+                            </div>
+
+                            <!-- Ngày sinh -->
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label">Ngày/tháng/năm sinh *</label>
+                                <input type="date" name="NgaySinh" class="form-control" required />
+                            </div>
+                        </div>
+                        <div class="row">
+                            <!-- Giới tính -->
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label">Giới tính</label>
+                                <select name="GioiTinh" class="form-control">
+                                    <option value="Nam">Nam</option>
+                                    <option value="Nữ">Nữ</option>
+                                    <option value="Khác">Khác</option>
+                                </select>
+                            </div>
+
+                            <!-- Căn cước công dân (Lưu ý name trùng với controller: SoCCCD) -->
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label">Căn cước công dân *</label>
+                                <input type="text" name="SoCCCD" class="form-control" maxlength="12" required />
+                            </div>
+                        </div>
+                        <div class="row">
+                            <!-- Số điện thoại -->
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label">Số điện thoại</label>
+                                <input type="tel" name="SoDienThoai" class="form-control" />
+                            </div>
+
+                            <!-- Email -->
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label">Email (nếu có)</label>
+                                <input type="email" name="Email" class="form-control" />
+                            </div>
+                        </div>
+                        <div class="row">
+                            <!-- Tên đăng nhập -->
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label">Tên đăng nhập *</label>
+                                <input type="text" name="TenDangNhap" class="form-control" required />
+                            </div>
+
+                            <!-- Mật khẩu (Lưu ý name trong controller của bạn đang lấy là MatKhauHash) -->
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label">Password (từ 8 ký tự trở lên) *</label>
+                                <input type="password" name="MatKhauHash" class="form-control" minlength="8" required />
+                            </div>
+                        </div>
+                        <button type="submit" class="btn btn-success w-100 py-2 fw-bold">Đăng ký ngay</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<script>
+    function xuLyDangKy(event) {
+        var hoTen = document.getElementById('hoVaTen').value;
+        // Hiển thị thông báo, khi người dùng bấm OK thì form sẽ tiếp tục được gửi (submit) lên Controller
+        alert("Đăng ký thành công! Chào mừng bạn, " + hoTen + " đã gia nhập hệ thống.");
+        return true; // Cho phép form tiếp tục submit về server
+    }
+</script>
