@@ -4,16 +4,6 @@
 -- Phiên bản: T-SQL Hiệu chỉnh Hoàn chỉnh (21 Bảng - Chuẩn 3NF)
 -- ============================================================================
 
-USE master;
-GO
-
-IF EXISTS (SELECT name FROM sys.databases WHERE name = N'WEBTUYENSINH_BACHNGHE')
-BEGIN
-    ALTER DATABASE WEBTUYENSINH_BACHNGHE SET SINGLE_USER WITH ROLLBACK IMMEDIATE;
-    DROP DATABASE WEBTUYENSINH_BACHNGHE;
-END
-GO
-
 CREATE DATABASE WEBTUYENSINH_BACHNGHE;
 GO
 
@@ -339,4 +329,18 @@ GO
 
 -- Kiểm tra nhanh tổng số bảng đã tạo (Phải trả về đúng 21)
 SELECT COUNT(*) AS TongSoBangDaTao FROM sys.tables;
+GO
+
+-- Bổ sung các cột còn thiếu vào bảng LichSuDanhGiaAI 08.12.2026
+IF COL_LENGTH('LichSuDanhGiaAI', 'NhanDuDoanID') IS NULL
+    ALTER TABLE LichSuDanhGiaAI ADD NhanDuDoanID INT NULL;
+
+IF COL_LENGTH('LichSuDanhGiaAI', 'NhanThucTeID') IS NULL
+    ALTER TABLE LichSuDanhGiaAI ADD NhanThucTeID INT NULL;
+
+IF COL_LENGTH('LichSuDanhGiaAI', 'KetQuaDungSai') IS NULL
+    ALTER TABLE LichSuDanhGiaAI ADD KetQuaDungSai BIT NULL;
+
+IF COL_LENGTH('LichSuDanhGiaAI', 'GhiChu') IS NULL
+    ALTER TABLE LichSuDanhGiaAI ADD GhiChu NVARCHAR(500) NULL;
 GO
