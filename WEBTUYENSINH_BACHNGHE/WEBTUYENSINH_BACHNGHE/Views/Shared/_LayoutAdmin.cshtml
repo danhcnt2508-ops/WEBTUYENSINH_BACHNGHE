@@ -11,10 +11,93 @@
 <body>
     <!-- 1. Header & Top Navigation Bar -->
     <header class="sticky-top">
-        <div class="top-bar bg-primary text-white py-1 px-3 d-flex justify-content-between">
+        @*<div class="top-bar bg-primary text-white py-1 px-3 d-flex justify-content-between">
             <span>📞 Hotline: (028) 37105730 - 076 667 2620 </span>
             <span>ZALO: 076 667 2620</span>
             <span>📍 Trụ sở chính: Số 146 Đỗ Văn Dậy, xã Hóc Môn, TP.HCM</span>
+        </div>*@
+
+        <style>
+            .bnhcm-topbar {
+                background: linear-gradient(90deg, #005ce6 0%, #0d6efd 50%, #005ce6 100%);
+                color: #ffffff;
+                font-size: 0.92rem;
+                font-weight: 500;
+                height: 38px;
+                line-height: 38px;
+                overflow: hidden;
+                position: relative;
+                white-space: nowrap;
+                border-bottom: 1px solid rgba(255, 255, 255, 0.18);
+            }
+
+            .bnhcm-marquee-track {
+                display: inline-flex;
+                align-items: center;
+                width: max-content;
+                padding-left: 100%;
+                animation: bnhcmMarqueeLeft 25s linear infinite;
+            }
+
+            /* Tạm dừng chạy chữ khi người dùng rê chuột vào để đọc hoặc sao chép */
+            .bnhcm-topbar:hover .bnhcm-marquee-track {
+                animation-play-state: paused;
+            }
+
+            .bnhcm-marquee-item {
+                display: inline-flex;
+                align-items: center;
+                gap: 3.5rem;
+            }
+
+            .bnhcm-topbar a {
+                color: #ffffff;
+                text-decoration: none;
+                font-weight: 600;
+                transition: color 0.2s ease, text-decoration 0.2s ease;
+            }
+
+                .bnhcm-topbar a:hover {
+                    color: #ffeb3b;
+                    text-decoration: underline;
+                }
+
+            .bnhcm-separator {
+                color: rgba(255, 255, 255, 0.55);
+                font-weight: 300;
+            }
+
+            @@keyframes bnhcmMarqueeLeft {
+                0% {
+                    transform: translateX(0%);
+                }
+
+                100% {
+                    transform: translateX(-100%);
+                }
+            }
+        </style>
+
+        <!-- Thanh Top Bar chạy chữ từ phải qua trái -->
+        <div class="bnhcm-topbar" title="Rê chuột vào để tạm dừng dòng chữ">
+            <div class="bnhcm-marquee-track">
+                <div class="bnhcm-marquee-item">
+                    <span>
+                        📞 Hotline:
+                        <a href="tel:02837105730">(028) 37105730</a> -
+                        <a href="tel:0766672620">076 667 2620</a>
+                    </span>
+                    <span class="bnhcm-separator">|</span>
+                    <span>
+                        💬 ZALO:
+                        <a href="https://zalo.me/0766672620" target="_blank" rel="noopener">076 667 2620</a>
+                    </span>
+                    <span class="bnhcm-separator">|</span>
+                    <span>
+                        📍 Trụ sở chính: Số 146 Đỗ Văn Dậy, xã Hóc Môn, TP.HCM
+                    </span>
+                </div>
+            </div>
         </div>
         <nav class="navbar navbar-expand-lg navbar-light bg-light shadow-sm">
             <div class="container">

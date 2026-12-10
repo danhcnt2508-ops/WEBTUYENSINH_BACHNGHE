@@ -6,6 +6,26 @@
 
 }
 
+@if (TempData["ThongBaoYeuCauDangNhap"] != null)
+{
+    <div class="container mt-3">
+        <div class="alert alert-warning alert-dismissible fade show shadow-sm border-warning d-flex flex-wrap align-items-center justify-content-between gap-3 mb-0" role="alert">
+            <div class="fw-semibold text-dark">
+                ⚠️ @TempData["ThongBaoYeuCauDangNhap"]
+            </div>
+            <div class="d-flex align-items-center gap-2">
+                <a href="@Url.Action("Register", "Account")" class="btn btn-danger btn-sm fw-bold">
+                    Đăng ký tài khoản
+                </a>
+                <a href="@Url.Action("Login", "Account")" class="btn btn-primary btn-sm fw-bold">
+                    Đăng nhập ngay
+                </a>
+                <button type="button" class="btn-close ms-2" data-bs-dismiss="alert" aria-label="Đóng"></button>
+            </div>
+        </div>
+    </div>
+}
+
 <!-- 1. Banner chính / Hero Section -->
 @Html.Partial("_Hero")
 
@@ -17,6 +37,3 @@
 
 <!-- 4. Top 5 lợi thế đặc biệt -->
 @Html.Partial("_LoiThe")
-
-<!-- 5. Biểu mẫu đăng ký trực tuyến -->
-@Html.Partial("_DangKy")

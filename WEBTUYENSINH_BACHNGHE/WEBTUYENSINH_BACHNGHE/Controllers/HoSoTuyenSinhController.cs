@@ -45,8 +45,9 @@ namespace WEBTUYENSINH_BACHNGHE.Controllers
 
         [HttpGet]
         [RbacAuthorize("DangKy_HoSo_NguyenVong", PermissionAction.Create)]
-        public ActionResult NopHoSo()
+        public ActionResult NopHoSo(int? nganhId)
         {
+            
             if (Session["ThiSinhID"] == null)
             {
                 TempData["Error"] = "Chỉ tài khoản Thí sinh mới được thực hiện nộp hồ sơ trực tuyến tại màn hình này.";
@@ -54,6 +55,26 @@ namespace WEBTUYENSINH_BACHNGHE.Controllers
             }
 
             LoadDropdownDanhMuc();
+            //bỏ code này chèn vào đoạn dưới trước return View để thử nghiệm tự động chọn ds ngành khi bấm Đăng ký xét tuyển ngành này từ trang thông tin chi tiết ngành
+            // Lấy danh sách ngành đang tuyển sinh
+            var dsNganh = db.NganhDaoTaos
+                .Where(n => n.TrangThai == "Đang tuyển sinh")
+                .OrderBy(n => n.TenNganh)
+                .Select(n => new
+                {
+                    n.NganhID,
+                    TenHienThi = n.TenNganh + " (" + n.TrinhDoDaoTao + ")"
+                })
+                .ToList();
+
+            // Lưu lại nganhId được truyền từ trang ChiTiet để View sử dụng
+            ViewBag.SelectedNganhId = nganhId;
+
+            // Truyền selectedValue = nganhId trực tiếp vào SelectList cho Nguyện vọng 1
+            ViewBag.NganhID_NV1 = new SelectList(dsNganh, "NganhID", "TenHienThi", nganhId);
+            //ViewBag.NganhID_NV2 = new SelectList(dsNganh, "NganhID", "TenHienThi");
+            //ViewBag.NganhID_NV3 = new SelectList(dsNganh, "NganhID", "TenHienThi");
+
             return View();
         }
 

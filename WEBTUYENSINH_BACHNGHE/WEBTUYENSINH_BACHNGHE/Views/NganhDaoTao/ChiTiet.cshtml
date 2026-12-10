@@ -1,0 +1,184 @@
+﻿@model WEBTUYENSINH_BACHNGHE.Models.NganhDaoTao
+@using System.Globalization
+@using WEBTUYENSINH_BACHNGHE.Models
+
+@{
+    ViewBag.Title = Model.TenNganh + " (" + Model.TrinhDoDaoTao + ") - Trường CĐ Bách Nghệ TP.HCM";
+    Layout = "~/Views/Shared/_LayoutAdmin.cshtml";
+
+    var viCulture = new CultureInfo("vi-VN");
+    var hocPhiHienThi = Model.HocPhiDuKien.HasValue
+        ? Model.HocPhiDuKien.Value.ToString("#,##0", viCulture) + " VNĐ/năm"
+        : "Liên hệ Phòng Đào tạo";
+
+    var chiTieuHienThi = Model.ChiTieuTuyenSinh.HasValue
+        ? Model.ChiTieuTuyenSinh.Value.ToString("#,##0", viCulture) + " sinh viên"
+        : "Đang cập nhật";
+
+    var imgSrc = string.IsNullOrWhiteSpace(Model.HinhAnhNganh)
+        ? Url.Content("~/Content/Images/Nganh/default_nganh.jpg")
+        : Model.HinhAnhNganh;
+
+    bool dangTuyen = !string.IsNullOrWhiteSpace(Model.TrangThai)
+                     && Model.TrangThai.Trim().Equals("Đang tuyển sinh", System.StringComparison.OrdinalIgnoreCase);
+
+    var dsLienQuan = ViewBag.NganhLienQuan as List<NganhDaoTao>;
+}
+
+<div class="container py-4">
+    <!-- Thanh điều hướng Breadcrumb -->
+    <nav aria-label="breadcrumb" class="mb-4">
+        <ol class="breadcrumb bg-light px-3 py-2 rounded-3 shadow-sm">
+            <li class="breadcrumb-item">
+                <a href="@Url.Action("Index", "Home")" class="text-decoration-none">Trang chủ</a>
+            </li>
+            <li class="breadcrumb-item">
+                <a href="@Url.Action("Index", "Home")#nganh-dao-tao" class="text-decoration-none">Ngành đào tạo</a>
+            </li>
+            <li class="breadcrumb-item active fw-semibold text-primary" aria-current="page">@Model.TenNganh</li>
+        </ol>
+    </nav>
+
+    <!-- Khối thông tin chính của Ngành đào tạo -->
+    <div class="card border-0 shadow-sm rounded-4 overflow-hidden mb-5">
+        <div class="row g-0">
+            <!-- Cột trái: Hình ảnh đại diện ngành -->
+            <div class="col-lg-5 bg-light d-flex align-items-center">
+                <img src="@imgSrc"
+                     onerror="this.onerror=null;this.src='@Url.Content("~/Content/Images/Nganh/default_nganh.jpg")';"
+                     alt="@Model.TenNganh"
+                     class="img-fluid w-100 h-100"
+                     style="min-height: 220px; max-height: 320px; object-fit: cover;">
+            </div>
+
+            <!-- Cột phải: Thông tin tổng quan & Thông số tuyển sinh -->
+            <div class="col-lg-7">
+                <div class="card-body p-4 p-lg-5 d-flex flex-column h-100">
+                    <div class="d-flex flex-wrap align-items-center gap-2 mb-2">
+                        <span class="badge bg-primary fs-6 px-3 py-2">@Model.TrinhDoDaoTao</span>
+                        @if (dangTuyen)
+                        {
+                            <span class="badge bg-success fs-6 px-3 py-2">@Model.TrangThai</span>
+                        }
+                        else
+                        {
+                            <span class="badge bg-secondary fs-6 px-3 py-2">@(Model.TrangThai ?? "Tạm ngưng")</span>
+                        }
+                    </div>
+
+                    <h2 class="fw-bold text-dark mb-3">@Model.TenNganh</h2>
+
+                    <!-- Bảng thông số kỹ thuật tuyển sinh -->
+                    <div class="row g-3 mb-4">
+                        <div class="col-sm-6">
+                            <div class="p-3 border rounded-3 bg-light h-100">
+                                <div class="small text-muted fw-semibold text-uppercase">Mã ngành tuyển sinh</div>
+                                <div class="fs-5 fw-bold text-primary mt-1">@Model.MaNganh</div>
+                            </div>
+                        </div>
+
+                        <div class="col-sm-6">
+                            <div class="p-3 border rounded-3 bg-light h-100">
+                                <div class="small text-muted fw-semibold text-uppercase">Học phí dự kiến</div>
+                                <div class="fs-5 fw-bold text-danger mt-1">@hocPhiHienThi</div>
+                            </div>
+                        </div>
+
+                        <div class="col-sm-6">
+                            <div class="p-3 border rounded-3 bg-light h-100">
+                                <div class="small text-muted fw-semibold text-uppercase">Thời gian đào tạo</div>
+                                <div class="fs-5 fw-bold text-dark mt-1">@(string.IsNullOrWhiteSpace(Model.ThoiGianDaoTao) ? "Đang cập nhật" : Model.ThoiGianDaoTao)</div>
+                            </div>
+                        </div>
+
+                        <div class="col-sm-6">
+                            <div class="p-3 border rounded-3 bg-light h-100">
+                                <div class="small text-muted fw-semibold text-uppercase">Chỉ tiêu tuyển sinh</div>
+                                <div class="fs-5 fw-bold text-success mt-1">@chiTieuHienThi</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Cụm nút hành động -->
+                    <div class="mt-auto d-flex flex-wrap gap-3">
+                        @if (dangTuyen)
+                        {
+                            <a @*href="@Url.Action("Index", "Home")#dang-ky" class="btn btn-danger btn-lg px-4 fw-bold shadow-sm">*@
+                               href="@Url.Action("DangKyXetTuyen", "NganhDaoTao", new { id = Model.NganhID })"
+                               class="btn btn-danger btn-lg px-4 fw-bold shadow-sm">
+                                Đăng ký xét tuyển ngành này
+                            </a>
+                        }
+                        <a href="@Url.Action("Index", "Home")#nganh-dao-tao" class="btn btn-outline-secondary btn-lg px-4">
+                            &larr; Quay lại danh sách ngành
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Phần nội dung chi tiết bên dưới (Mô tả & Vị trí việc làm) -->
+        <div class="card-footer bg-white border-top p-4 p-lg-5">
+            <div class="row g-4">
+                <div class="col-md-6">
+                    <div class="p-4 rounded-3 border-start border-primary border-4 bg-light h-100">
+                        <h5 class="fw-bold text-primary mb-3">Mục tiêu &amp; Nội dung đào tạo</h5>
+                        <p class="text-dark mb-0" style="line-height: 1.7;">
+                            @(string.IsNullOrWhiteSpace(Model.MotaChiTiet)
+                                ? "Chương trình đào tạo chú trọng thực hành nghề nghiệp thực tế tại xưởng và doanh nghiệp liên kết."
+                                : Model.MotaChiTiet)
+                        </p>
+                    </div>
+                </div>
+
+                <div class="col-md-6">
+                    <div class="p-4 rounded-3 border-start border-success border-4 bg-light h-100">
+                        <h5 class="fw-bold text-success mb-3">Cơ hội nghề nghiệp &amp; Vị trí việc làm</h5>
+                        <p class="text-dark mb-0" style="line-height: 1.7;">
+                            @(string.IsNullOrWhiteSpace(Model.ViTriViecLam)
+                                ? "Sinh viên tốt nghiệp được nhà trường giới thiệu việc làm tại các doanh nghiệp đối tác."
+                                : Model.ViTriViecLam)
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Khối gợi ý các ngành đào tạo liên quan cùng trình độ -->
+    @if (dsLienQuan != null && dsLienQuan.Any())
+    {
+        <div class="mb-4">
+            <h4 class="fw-bold text-primary mb-4">CÁC NGÀNH ĐÀO TẠO CÙNG HỆ @Model.TrinhDoDaoTao.ToUpper()</h4>
+            <div class="row">
+                @foreach (var item in dsLienQuan)
+                {
+                    var relatedImg = string.IsNullOrWhiteSpace(item.HinhAnhNganh)
+                        ? Url.Content("~/Content/Images/Nganh/default_nganh.jpg")
+                        : item.HinhAnhNganh;
+
+                    <div class="col-md-3 col-sm-6 mb-4">
+                        <div class="card h-100 border-0 shadow-sm">
+                            <a href="@Url.Action("ChiTiet", "NganhDaoTao", new { id = item.NganhID })">
+                                <img src="@relatedImg"
+                                     onerror="this.onerror=null;this.src='@Url.Content("~/Content/Images/Nganh/default_nganh.jpg")';"
+                                     class="card-img-top"
+                                     alt="@item.TenNganh"
+                                     style="height: 150px; object-fit: cover;">
+                            </a>
+                            <div class="card-body d-flex flex-column">
+                                <span class="badge bg-light text-primary border mb-2 align-self-start">Mã: @item.MaNganh</span>
+                                <h6 class="card-title fw-bold">
+                                    <a href="@Url.Action("ChiTiet", "NganhDaoTao", new { id = item.NganhID })" class="text-decoration-none text-dark">
+                                        @item.TenNganh
+                                    </a>
+                                </h6>
+                                <small class="text-muted mt-auto">Thời gian: @item.ThoiGianDaoTao</small>
+                            </div>
+                        </div>
+                    </div>
+                }
+            </div>
+        </div>
+    }
+</div>

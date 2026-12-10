@@ -130,9 +130,11 @@
     <Compile Include="App_Start\FilterConfig.cs" />
     <Compile Include="App_Start\RouteConfig.cs" />
     <Compile Include="Controllers\AccountController.cs" />
+    <Compile Include="Controllers\DashboardController.cs" />
     <Compile Include="Controllers\HomeController.cs" />
     <Compile Include="Controllers\HoSoTuyenSinhController.cs" />
     <Compile Include="Controllers\LePhiController.cs" />
+    <Compile Include="Controllers\NganhDaoTaoController.cs" />
     <Compile Include="Controllers\QuanTriController.cs" />
     <Compile Include="Controllers\TracuuController.cs" />
     <Compile Include="Controllers\TuVanController.cs" />
@@ -148,6 +150,7 @@
     <Compile Include="Models\CanBo.cs">
       <DependentUpon>MyDBModel.tt</DependentUpon>
     </Compile>
+    <Compile Include="Models\DashboardViewModels.cs" />
     <Compile Include="Models\DotTuyenSinh.cs">
       <DependentUpon>MyDBModel.tt</DependentUpon>
     </Compile>
@@ -251,6 +254,56 @@
     <Content Include="Content\bootstrap.min.css" />
     <Content Include="Content\bootstrap.rtl.css" />
     <Content Include="Content\bootstrap.rtl.min.css" />
+    <Content Include="Content\Images\Nganh\bao_tri_va_sua_chua_o_to_tc.jpg" />
+    <Content Include="Content\Images\Nganh\cat_got_kim_loai_cd.jpg" />
+    <Content Include="Content\Images\Nganh\cat_got_kim_loai_tc.jpg" />
+    <Content Include="Content\Images\Nganh\cong_nghe_ky_thuat_co_dien_tu_tc.jpg" />
+    <Content Include="Content\Images\Nganh\cong_nghe_ky_thuat_co_khi_tc.jpg" />
+    <Content Include="Content\Images\Nganh\cong_nghe_ky_thuat_dien_dien_tu_tc.jpg" />
+    <Content Include="Content\Images\Nganh\cong_nghe_ky_thuat_dien_tu_truyen_thong_tc.jpg" />
+    <Content Include="Content\Images\Nganh\cong_nghe_ky_thuat_dieu_khien_tu_dong_tc.jpg" />
+    <Content Include="Content\Images\Nganh\cong_nghe_ky_thuat_nhiet_tc.jpg" />
+    <Content Include="Content\Images\Nganh\cong_nghe_o_to_cd.jpg" />
+    <Content Include="Content\Images\Nganh\cong_nghe_thong_tin_udpm_tc.jpg" />
+    <Content Include="Content\Images\Nganh\default_nganh.jpg" />
+    <Content Include="Content\Images\Nganh\dien_cong_nghiep_cd.jpg" />
+    <Content Include="Content\Images\Nganh\dien_cong_nghiep_tc.jpg" />
+    <Content Include="Content\Images\Nganh\dien_nuoc_tc.jpg" />
+    <Content Include="Content\Images\Nganh\dien_tu_cong_nghiep_cd.jpg" />
+    <Content Include="Content\Images\Nganh\dien_tu_cong_nghiep_tc.jpg" />
+    <Content Include="Content\Images\Nganh\han_tc.jpg" />
+    <Content Include="Content\Images\Nganh\huong_dan_du_lich_cd.jpg" />
+    <Content Include="Content\Images\Nganh\huong_dan_du_lich_tc.jpg" />
+    <Content Include="Content\Images\Nganh\ke_toan_doanh_nghiep_cd.jpg" />
+    <Content Include="Content\Images\Nganh\ke_toan_doanh_nghiep_tc.jpg" />
+    <Content Include="Content\Images\Nganh\ke_toan_xay_dung_tc.jpg" />
+    <Content Include="Content\Images\Nganh\kinh_doanh_thuong_mai_va_dich_vu_tc.jpg" />
+    <Content Include="Content\Images\Nganh\kinh_doanh_xuat_nhap_khau_tc.jpg" />
+    <Content Include="Content\Images\Nganh\ky_thuat_lap_dat_dien_va_dieu_khien_trong_cong_nghiep_tc.jpg" />
+    <Content Include="Content\Images\Nganh\ky_thuat_may_lanh_va_dieu_hoa_khong_khi_cd.jpg" />
+    <Content Include="Content\Images\Nganh\ky_thuat_may_lanh_va_dieu_hoa_khong_khi_tc.jpg" />
+    <Content Include="Content\Images\Nganh\ky_thuat_sua_chua_lap_rap_may_tinh_cd.jpg" />
+    <Content Include="Content\Images\Nganh\ky_thuat_sua_chua_lap_rap_may_tinh_tc.jpg" />
+    <Content Include="Content\Images\Nganh\logistics_cd.jpg" />
+    <Content Include="Content\Images\Nganh\logistics_tc.jpg" />
+    <Content Include="Content\Images\Nganh\may_thoi_trang_tc.jpg" />
+    <Content Include="Content\Images\Nganh\nghiep_vu_nha_hang_tc.jpg" />
+    <Content Include="Content\Images\Nganh\quan_ly_toa_nha_tc.jpg" />
+    <Content Include="Content\Images\Nganh\quan_tri_du_lich_mice_tc.jpg" />
+    <Content Include="Content\Images\Nganh\quan_tri_khach_san_cd.jpg" />
+    <Content Include="Content\Images\Nganh\quan_tri_khach_san_tc.jpg" />
+    <Content Include="Content\Images\Nganh\quan_tri_kinh_doanh_tc.jpg" />
+    <Content Include="Content\Images\Nganh\quan_tri_mang_may_tinh_cd.jpg" />
+    <Content Include="Content\Images\Nganh\quan_tri_nha_hang_cd.jpg" />
+    <Content Include="Content\Images\Nganh\tai_chinh_ngan_hang_tc.jpg" />
+    <Content Include="Content\Images\Nganh\tao_mau_va_cham_soc_sac_dep_tc.jpg" />
+    <Content Include="Content\Images\Nganh\thiet_ke_do_hoa_tc.jpg" />
+    <Content Include="Content\Images\Nganh\thiet_ke_trang_web_cd.jpg" />
+    <Content Include="Content\Images\Nganh\tieng_anh_cd.jpg" />
+    <Content Include="Content\Images\Nganh\tieng_anh_tc.jpg" />
+    <Content Include="Content\Images\Nganh\tieng_trung_quoc_cd.jpg" />
+    <Content Include="Content\Images\Nganh\tieng_trung_quoc_tc.jpg" />
+    <Content Include="Content\Images\Nganh\tin_hoc_ung_dung_tc.jpg" />
     <Content Include="favicon.ico" />
     <Content Include="Global.asax" />
     <Content Include="Content\Site.css" />
@@ -332,6 +385,8 @@
     <Content Include="Views\Shared\_Pagination.cshtml" />
     <Content Include="Views\TuVan\Index.cshtml" />
     <Content Include="Views\TuVan\QuanLyPhanLoai.cshtml" />
+    <Content Include="Views\Dashboard\Index.cshtml" />
+    <Content Include="Views\NganhDaoTao\ChiTiet.cshtml" />
   </ItemGroup>
   <ItemGroup>
     <Folder Include="App_Data\" />

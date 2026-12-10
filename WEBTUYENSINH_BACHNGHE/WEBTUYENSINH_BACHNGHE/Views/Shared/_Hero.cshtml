@@ -1,22 +1,167 @@
 ﻿<!-- Views/Shared/_Hero.cshtml -->
-<section id="hero-section" class="bg-primary text-white py-5">
+<!--<section id="hero-section" class="bg-primary text-white py-5">
     <div class="container">
         <div class="row align-items-center">
             <div class="col-lg-7">
                 <h1 class="display-5 fw-bold mb-3">TUYỂN SINH CAO ĐẲNG TRUNG CẤP TRUNG HỌC NGHỀ HỆ CHÍNH QUY 2027</h1>
                 <div class="mb-3">
                     <span class="badge bg-warning text-dark fs-6 me-2 mb-2">✨ TRƯỜNG CÔNG LẬP CHẤT LƯỢNG CAO</span>
-                    @*<span class="badge bg-light text-dark fs-6 me-2 mb-2">💻 NHÀ NƯỚC ĐẦU TƯ MÁY MÓC > 150 TỶ ĐỒNG</span>*@
+                    <span class="badge bg-light text-dark fs-6 me-2 mb-2">💻 NHÀ NƯỚC ĐẦU TƯ MÁY MÓC > 150 TỶ ĐỒNG</span>
                 </div>
                 <div class="mt-4">
-                    <a href="#dang-ky" class="btn btn-warning btn-lg fw-bold text-dark px-4 py-3 shadow">ĐĂNG KÝ TUYỂN SINH TRỰC TUYẾN</a>
+                    <a href="#dang-ky" class="btn btn-warning btn-lg fw-bold text-dark px-4 py-3 shadow">NHẤP VÀO ĐĂNG KÝ ĐỂ TẠO TÀI KHOẢN VÀ NỘP HỒ SƠ TUYỂN SINH</a>
                 </div>
             </div>
             <div class="col-lg-5 text-center mt-4 mt-lg-0">
-                <div class="p-3 bg-white rounded shadow-lg text-dark">
-                    <!-- Khung mô phỏng video/hình ảnh giới thiệu -->
-                    <div class="ratio ratio-16x9 bg-dark rounded d-flex align-items-center justify-content-center text-white">
+                <div class="p-3 bg-white rounded shadow-lg text-dark">-->
+<!-- Khung mô phỏng video/hình ảnh giới thiệu -->
+<!--<div class="ratio ratio-16x9 bg-dark rounded d-flex align-items-center justify-content-center text-white">
                         <span>▶ Video Giới Thiệu (0:00 / 2:03)</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>-->
+
+
+<!-- Views/Shared/_Hero.cshtml -->
+<style>
+    .hero-section {
+        background: linear-gradient(135deg, #0062e6 0%, #0d6efd 60%, #0a58ca 100%);
+        color: #ffffff;
+        padding: 3.5rem 0;
+    }
+
+    /* Hiệu ứng phát sáng lan tỏa & nhịp nháy nhẹ nhàng cho nút CTA */
+    @@keyframes ctaPulseGlow {
+        0% {
+            transform: scale(1);
+            box-shadow: 0 0 0 0 rgba(255, 193, 7, 0.85), 0 6px 18px rgba(0, 0, 0, 0.25);
+        }
+
+        50% {
+            transform: scale(1.028);
+            box-shadow: 0 0 22px 10px rgba(255, 193, 7, 0.35), 0 10px 24px rgba(0, 0, 0, 0.3);
+        }
+
+        100% {
+            transform: scale(1);
+            box-shadow: 0 0 0 0 rgba(255, 193, 7, 0), 0 6px 18px rgba(0, 0, 0, 0.25);
+        }
+    }
+
+    /* Hiệu ứng dải ánh sáng lướt ngang (Shimmer) */
+    @@keyframes ctaShimmer {
+        0% {
+            left: -85%;
+        }
+
+        60%, 100% {
+            left: 135%;
+        }
+    }
+
+    .btn-cta-blink {
+        position: relative;
+        overflow: hidden;
+        display: inline-block;
+        background: linear-gradient(90deg, #ffc107 0%, #ffb300 50%, #ff9800 100%);
+        color: #111827 !important;
+        font-weight: 800;
+        font-size: 1.05rem;
+        letter-spacing: 0.3px;
+        padding: 16px 28px;
+        border-radius: 10px;
+        border: 2px solid #fff3cd;
+        text-decoration: none;
+        text-transform: uppercase;
+        animation: ctaPulseGlow 1.6s infinite ease-in-out;
+        transition: transform 0.25s ease, background 0.25s ease, box-shadow 0.25s ease;
+    }
+
+        .btn-cta-blink::after {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: -85%;
+            width: 55%;
+            height: 100%;
+            background: linear-gradient( 120deg, rgba(255, 255, 255, 0) 0%, rgba(255, 255, 255, 0.65) 50%, rgba(255, 255, 255, 0) 100% );
+            transform: skewX(-25deg);
+            animation: ctaShimmer 2.4s infinite ease-in-out;
+            pointer-events: none;
+        }
+
+        .btn-cta-blink:hover,
+        .btn-cta-blink:focus {
+            animation: none;
+            transform: translateY(-3px) scale(1.02);
+            background: linear-gradient(90deg, #ffca2c 0%, #ffa000 100%);
+            color: #000000 !important;
+            box-shadow: 0 10px 26px rgba(255, 193, 7, 0.75);
+        }
+
+    .hero-badge-item {
+        background-color: #ffffff;
+        color: #1f2937;
+        font-weight: 700;
+        font-size: 0.9rem;
+        padding: 7px 14px;
+        border-radius: 8px;
+        display: inline-block;
+        box-shadow: 0 2px 6px rgba(0, 0, 0, 0.12);
+    }
+
+    .hero-badge-highlight {
+        background: linear-gradient(90deg, #facc15, #f59e0b);
+        color: #111827;
+    }
+
+    .video-frame-wrapper {
+        background-color: #ffffff;
+        padding: 14px;
+        border-radius: 14px;
+        box-shadow: 0 12px 30px rgba(0, 0, 0, 0.22);
+    }
+</style>
+
+<section class="hero-section">
+    <div class="container">
+        <div class="row align-items-center g-4">
+            <!-- Cột trái: Tiêu đề tuyển sinh, 2 huy hiệu ưu điểm & Nút CTA chớp nháy -->
+            <div class="col-lg-6">
+                <h1 class="display-5 fw-bold text-uppercase lh-sm mb-3">
+                    TUYỂN SINH CAO ĐẲNG TRUNG CẤP TRUNG HỌC NGHỀ HỆ CHÍNH QUY 2027
+                </h1>
+
+                <div class="d-flex flex-column align-items-start gap-2 mb-4">
+                    <span class="hero-badge-item hero-badge-highlight">
+                        ✨ TRƯỜNG CÔNG LẬP CHẤT LƯỢNG CAO
+                    </span>
+                    <span class="hero-badge-item">
+                        🖥️ NHÀ NƯỚC ĐẦU TƯ MÁY MÓC &gt; 150 TỶ ĐỒNG
+                    </span>
+                </div>
+
+                <div class="mt-2">
+                    <a href="@Url.Action("Register", "Account")"
+                       class="btn-cta-blink"
+                       title="Nhấp để tạo tài khoản và nộp hồ sơ tuyển sinh trực tuyến">
+                        NHẤP VÀO ĐÂY ĐỂ TẠO TÀI KHOẢN VÀ NỘP HỒ SƠ TUYỂN SINH
+                    </a>
+                </div>
+            </div>
+
+            <!-- Cột phải: Khung Video Giới Thiệu Trường -->
+            <div class="col-lg-6">
+                <div class="video-frame-wrapper">
+                    <div class="ratio ratio-16x9 rounded-3 overflow-hidden bg-dark">
+                        <iframe src="https://www.youtube.com/embed/jGoUqdb_rWw"
+                                title="Video Giới Thiệu Trường Cao đẳng Bách Nghệ TP.HCM"
+                                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                                allowfullscreen>
+                        </iframe>
                     </div>
                 </div>
             </div>

@@ -1,12 +1,71 @@
 {
   "Version": 1,
   "WorkspaceRootPath": "C:\\Users\\Laptop\\Downloads\\MON_THUCTAPNGANH\\WEBTUYENSINH_BACHNGHE\\WEBTUYENSINH_BACHNGHE\\",
-  "Documents": [],
+  "Documents": [
+    {
+      "AbsoluteMoniker": "D:0:0:{4566243A-882E-44B7-8E30-D935C8C5B7D4}|WEBTUYENSINH_BACHNGHE\\WEBTUYENSINH_BACHNGHE.csproj|c:\\users\\laptop\\downloads\\mon_thuctapnganh\\webtuyensinh_bachnghe\\webtuyensinh_bachnghe\\webtuyensinh_bachnghe\\controllers\\hosotuyensinhcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{4566243A-882E-44B7-8E30-D935C8C5B7D4}|WEBTUYENSINH_BACHNGHE\\WEBTUYENSINH_BACHNGHE.csproj|solutionrelative:webtuyensinh_bachnghe\\controllers\\hosotuyensinhcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{4566243A-882E-44B7-8E30-D935C8C5B7D4}|WEBTUYENSINH_BACHNGHE\\WEBTUYENSINH_BACHNGHE.csproj|c:\\users\\laptop\\downloads\\mon_thuctapnganh\\webtuyensinh_bachnghe\\webtuyensinh_bachnghe\\webtuyensinh_bachnghe\\controllers\\nganhdaotaocontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{4566243A-882E-44B7-8E30-D935C8C5B7D4}|WEBTUYENSINH_BACHNGHE\\WEBTUYENSINH_BACHNGHE.csproj|solutionrelative:webtuyensinh_bachnghe\\controllers\\nganhdaotaocontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{4566243A-882E-44B7-8E30-D935C8C5B7D4}|WEBTUYENSINH_BACHNGHE\\WEBTUYENSINH_BACHNGHE.csproj|c:\\users\\laptop\\downloads\\mon_thuctapnganh\\webtuyensinh_bachnghe\\webtuyensinh_bachnghe\\webtuyensinh_bachnghe\\views\\nganhdaotao\\chitiet.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{4566243A-882E-44B7-8E30-D935C8C5B7D4}|WEBTUYENSINH_BACHNGHE\\WEBTUYENSINH_BACHNGHE.csproj|solutionrelative:webtuyensinh_bachnghe\\views\\nganhdaotao\\chitiet.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    }
+  ],
   "DocumentGroupContainers": [
     {
       "Orientation": 0,
       "VerticalTabListWidth": 256,
-      "DocumentGroups": []
+      "DocumentGroups": [
+        {
+          "DockedWidth": 200,
+          "SelectedChildIndex": 0,
+          "Children": [
+            {
+              "$type": "Document",
+              "DocumentIndex": 0,
+              "Title": "HoSoTuyenSinhController.cs",
+              "DocumentMoniker": "C:\\Users\\Laptop\\Downloads\\MON_THUCTAPNGANH\\WEBTUYENSINH_BACHNGHE\\WEBTUYENSINH_BACHNGHE\\WEBTUYENSINH_BACHNGHE\\Controllers\\HoSoTuyenSinhController.cs",
+              "RelativeDocumentMoniker": "WEBTUYENSINH_BACHNGHE\\Controllers\\HoSoTuyenSinhController.cs",
+              "ToolTip": "C:\\Users\\Laptop\\Downloads\\MON_THUCTAPNGANH\\WEBTUYENSINH_BACHNGHE\\WEBTUYENSINH_BACHNGHE\\WEBTUYENSINH_BACHNGHE\\Controllers\\HoSoTuyenSinhController.cs",
+              "RelativeToolTip": "WEBTUYENSINH_BACHNGHE\\Controllers\\HoSoTuyenSinhController.cs",
+              "ViewState": "AgIAAD4AAAAAAAAAAAAswEUAAABLAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-10T16:40:22.203Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 1,
+              "Title": "NganhDaoTaoController.cs",
+              "DocumentMoniker": "C:\\Users\\Laptop\\Downloads\\MON_THUCTAPNGANH\\WEBTUYENSINH_BACHNGHE\\WEBTUYENSINH_BACHNGHE\\WEBTUYENSINH_BACHNGHE\\Controllers\\NganhDaoTaoController.cs",
+              "RelativeDocumentMoniker": "WEBTUYENSINH_BACHNGHE\\Controllers\\NganhDaoTaoController.cs",
+              "ToolTip": "C:\\Users\\Laptop\\Downloads\\MON_THUCTAPNGANH\\WEBTUYENSINH_BACHNGHE\\WEBTUYENSINH_BACHNGHE\\WEBTUYENSINH_BACHNGHE\\Controllers\\NganhDaoTaoController.cs",
+              "RelativeToolTip": "WEBTUYENSINH_BACHNGHE\\Controllers\\NganhDaoTaoController.cs",
+              "ViewState": "AgIAAB4AAAAAAAAAAAAswD8AAAAJAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-10T16:37:03.801Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 2,
+              "Title": "ChiTiet.cshtml",
+              "DocumentMoniker": "C:\\Users\\Laptop\\Downloads\\MON_THUCTAPNGANH\\WEBTUYENSINH_BACHNGHE\\WEBTUYENSINH_BACHNGHE\\WEBTUYENSINH_BACHNGHE\\Views\\NganhDaoTao\\ChiTiet.cshtml",
+              "RelativeDocumentMoniker": "WEBTUYENSINH_BACHNGHE\\Views\\NganhDaoTao\\ChiTiet.cshtml",
+              "ToolTip": "C:\\Users\\Laptop\\Downloads\\MON_THUCTAPNGANH\\WEBTUYENSINH_BACHNGHE\\WEBTUYENSINH_BACHNGHE\\WEBTUYENSINH_BACHNGHE\\Views\\NganhDaoTao\\ChiTiet.cshtml",
+              "RelativeToolTip": "WEBTUYENSINH_BACHNGHE\\Views\\NganhDaoTao\\ChiTiet.cshtml",
+              "ViewState": "AgIAAFEAAAAAAAAAAAAAAGsAAABUAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-12-10T16:35:11.751Z",
+              "EditorCaption": ""
+            }
+          ]
+        }
+      ]
     }
   ]
 }
