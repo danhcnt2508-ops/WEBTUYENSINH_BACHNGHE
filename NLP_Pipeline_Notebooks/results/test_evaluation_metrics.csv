@@ -1,0 +1,9 @@
+﻿,precision,recall,f1-score,support
+Hoc_Phi,0.9647,0.9318,0.948,88.0
+Khac_Gop_Y,0.9615,0.9434,0.9524,53.0
+Ky_Tuc_Xa_Hoc_Bong,0.9683,1.0,0.9839,61.0
+Nganh_Dao_Tao,0.9531,0.9531,0.9531,64.0
+Xet_Tuyen_Ho_So,0.9296,0.9565,0.9429,69.0
+accuracy,0.9552,0.9552,0.9552,0.9552
+macro avg,0.9554,0.957,0.956,335.0
+weighted avg,0.9554,0.9552,0.9551,335.0

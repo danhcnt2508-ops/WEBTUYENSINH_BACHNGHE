@@ -1,0 +1,336 @@
+﻿id,source,text,label
+TS_NLP_1061,Fanpage,"cho mình hỏi chút ạ, ngoài học phí khoảng 11-13 triệu/năm của hệ cao đẳng hướng dẫn du lịch thì còn thu thêm khoản nào không?",Hoc_Phi
+TS_NLP_0300,Hotline,việc miễn giảm học phí cho sinh viên trường nghề có được áp dụng tự động suốt toàn khóa học không?,Hoc_Phi
+TS_NLP_2079,FAQ,"cho mình hỏi chút ạ, thời hạn nộp hồ sơ xét tuyển đợt này đến ngày nào thì chốt danh sách vậy thầy cô giúp em với.",Xet_Tuyen_Ho_So
+TS_NLP_1301,FAQ,"cho mình hỏi chút ạ, xin chào trợ lý tuyển sinh trường cao đẳng bách nghệ tp.hcm giúp em với.",Khac_Gop_Y
+TS_NLP_2074,FAQ,"chào trường, em tên [TEN], cccd [CCCD], em đã nộp hồ sơ online ngành kỹ thuật máy lạnh và điều hòa không khí nhờ trường kiểm tra giúp với ạ.",Xet_Tuyen_Ho_So
+TS_NLP_2260,Hotline,"chào trường, cho hỏi mức học phí ngành điện - nước hệ trung cấp 9+ hiện tại như thế nào với ạ.",Hoc_Phi
+TS_NLP_1947,Fanpage,"chào trường, hệ thống chatbot trả lời rất nhanh và dễ hiểu, chúc nhà trường mùa tuyển sinh thành công với ạ.",Khac_Gop_Y
+TS_NLP_0751,Fanpage,học phí ngành thiết kế trang web có tăng qua từng năm không hay giữ ổn định suốt 2.5 năm?,Hoc_Phi
+TS_NLP_1096,FAQ,"ad ơi, nhà trường có cho đóng học phí ngành quản trị nhà hàng chia làm nhiều đợt trong kỳ không nhé!",Hoc_Phi
+TS_NLP_0502,Hotline,dạ thời hạn nộp hồ sơ xét tuyển đợt này đến ngày nào thì chốt danh sách vậy thầy cô giúp em với.,Xet_Tuyen_Ho_So
+TS_NLP_0233,FAQ,sinh viên học nghề ngành sư phạm mầm non hệ cao đẳng có được nhà nước hỗ trợ tiền đóng học phí và sinh hoạt phí không?,Hoc_Phi
+TS_NLP_0069,FAQ,em muốn đăng ký học nghề nhưng bị mất căn cước công dân (cccd) chưa kịp làm lại thì dùng giấy tờ gì thay thế?,Xet_Tuyen_Ho_So
+TS_NLP_0937,Hotline,"em tên [TEN], email dặngtuấnkiệt38@gmail.com, em quên mật khẩu đăng nhập cổng tra cứu hồ sơ nhờ hỗ trợ cấp lại.",Khac_Gop_Y
+TS_NLP_1848,Hotline,"chào trường, sinh viên hệ trung cấp 9+ học ngành tin học ứng dụng có được đăng ký ở ký túc xá của trường không nhé!",Ky_Tuc_Xa_Hoc_Bong
+TS_NLP_2424,Fanpage,trường cao đẳng bách nghệ tp.hcm hiện nay có đào tạo ngành cắt gọt kim loại không ạ nhé!,Nganh_Dao_Tao
+TS_NLP_1974,Fanpage,thầy cô cho em hỏi: học xong ngành cắt gọt kim loại tại trường cao đẳng bách nghệ ra trường có được giới thiệu việc làm không ạ.,Nganh_Dao_Tao
+TS_NLP_1468,FAQ,thầy cô cho em hỏi: ký túc xá của trường có quy định giờ giới nghiêm và có chỗ nấu ăn hay căng tin không nhé!,Ky_Tuc_Xa_Hoc_Bong
+TS_NLP_0341,Fanpage,"nữ sinh học ngành vận hành máy trục, cần trục (ngành độc hại nặng nhọc) được giảm bao nhiêu học phí?",Hoc_Phi
+TS_NLP_0203,Fanpage,"theo nghị định 81/2021/nđ-cp, mức học phí trần của trường nghề công lập tự chủ tài chính được tính thế nào?",Hoc_Phi
+TS_NLP_2136,FAQ,"dạ trường mình có [DIA_CHI], tây ninh không?",Khac_Gop_Y
+TS_NLP_0109,FAQ,chương trình học của hệ cao đẳng chất lượng cao có gì khác so với hệ đại trà?,Nganh_Dao_Tao
+TS_NLP_0296,FAQ,con của người bị tai nạn lao động suy giảm khả năng lao động 60% học trường nghề được giảm bao nhiêu học phí?,Hoc_Phi
+TS_NLP_1557,FAQ,vị trí việc làm sau khi tốt nghiệp ngành tài chính - ngân hàng thường làm ở các công ty nào với ạ.,Nganh_Dao_Tao
+TS_NLP_1860,Fanpage,"khi nào trường công bố kết quả trúng tuyển và gửi giấy báo nhập học về địa chỉ [DIA_CHI], tây ninh với ạ.",Xet_Tuyen_Ho_So
+TS_NLP_1079,Fanpage,"em chào anh chị tư vấn, em là [TEN], sđt [SDT], gia đình thuộc diện hộ cận nghèo thì có được hỗ trợ học bổng gì không với ạ.",Ky_Tuc_Xa_Hoc_Bong
+TS_NLP_0748,Fanpage,"ad ơi, lệ phí xét tuyển hồ sơ trực tuyến là bao nhiêu và chuyển khoản qua số tài khoản nào?",Hoc_Phi
+TS_NLP_0983,Hotline,dạ trường cao đẳng bách nghệ tp.hcm hiện nay có đào tạo ngành thiết kế trang web không ạ cảm ơn trường nhiều.,Nganh_Dao_Tao
+TS_NLP_0491,FAQ,học sinh hệ trung cấp 9+ thi trượt tốt nghiệp thpt có được nhà trường [DIA_CHI]?,Hoc_Phi
+TS_NLP_1421,Fanpage,điều kiện để xét nhận học bổng tài trợ của doanh nghiệp dành cho sinh viên ngành điện tử công nghiệp là gì?,Ky_Tuc_Xa_Hoc_Bong
+TS_NLP_1151,Hotline,"chào trường, học sinh tốt nghiệp thcs học song song văn hóa và nghề kinh doanh thương mại và dịch vụ đóng tổng cộng bao nhiêu tiền?",Hoc_Phi
+TS_NLP_1193,Hotline,"thầy cô cho em hỏi: em là [TEN], sđt [SDT], gia đình thuộc diện hộ cận nghèo thì có được hỗ trợ học bổng gì không ạ.",Ky_Tuc_Xa_Hoc_Bong
+TS_NLP_0674,Hotline,"cho mình hỏi chút ạ, em tên [TEN], sđt [SDT], muốn hỏi thủ tục làm hồ sơ cấp bù miễn giảm học phí nđ 81 khi nhập học.",Hoc_Phi
+TS_NLP_2114,Hotline,sinh viên ngành điện công nghiệp đi thực tập doanh nghiệp ở năm cuối có được hưởng lương không giúp em với.,Nganh_Dao_Tao
+TS_NLP_0830,Hotline,"ad ơi, tốt nghiệp thcs năm nay thì nộp hồ sơ vào ngành tài chính - ngân hàng theo hình thức nào cảm ơn trường nhiều.",Xet_Tuyen_Ho_So
+TS_NLP_0430,Fanpage,các lớp dạy nghề ngắn hạn dưới 3 tháng dành cho người khuyết tật có thu học phí không?,Hoc_Phi
+TS_NLP_1536,Hotline,"ad ơi, cho hỏi mức học phí ngành tin học ứng dụng hệ trung cấp 9+ hiện tại như thế nào nhé!",Hoc_Phi
+TS_NLP_0687,Hotline,"em chào anh chị tư vấn, điều kiện để xét nhận học bổng tài trợ của doanh nghiệp dành cho sinh viên ngành hướng dẫn du lịch là gì giúp em với.",Ky_Tuc_Xa_Hoc_Bong
+TS_NLP_0632,Fanpage,thầy cô cho em hỏi: điểm trung bình học bạ lớp 12 bao nhiêu thì đủ điều kiện trúng tuyển ngành cắt gọt kim loại?,Xet_Tuyen_Ho_So
+TS_NLP_1688,Hotline,thầy cô cho em hỏi: ký túc xá của trường có quy định giờ giới nghiêm và có chỗ nấu ăn hay căng tin không với ạ.,Ky_Tuc_Xa_Hoc_Bong
+TS_NLP_2252,FAQ,"thầy cô cho em hỏi: hệ thống chatbot trả lời rất nhanh và dễ hiểu, chúc nhà trường mùa tuyển sinh thành công giúp em với.",Khac_Gop_Y
+TS_NLP_1296,Fanpage,thầy cô cho em hỏi: trường có nhận hồ sơ nộp trực tiếp tại cơ sở củ chi không hay bắt buộc đăng ký trên web ạ.,Xet_Tuyen_Ho_So
+TS_NLP_2231,Fanpage,"ad ơi, cho em hỏi chương trình học của ngành công nghệ kỹ thuật điện, điện tử gồm những môn chuyên ngành nào nhé!",Nganh_Dao_Tao
+TS_NLP_2395,Fanpage,"chào trường, góp ý là giao diện tra cứu nguyện vọng trên điện thoại hơi nhỏ, mong trường tối ưu thêm nhé!",Khac_Gop_Y
+TS_NLP_2069,Hotline,dạ em đóng lệ phí xét tuyển cho số cccd [CCCD] rồi mà chưa thấy hệ thống cập nhật trạng thái.,Hoc_Phi
+TS_NLP_1649,Fanpage,"chào trường, khi nào trường công bố kết quả trúng tuyển và gửi giấy báo nhập học về địa chỉ [DIA_CHI], long an với ạ.",Xet_Tuyen_Ho_So
+TS_NLP_0812,Hotline,thầy cô cho em hỏi: cho em hỏi chương trình học của ngành bảo trì và sửa chữa ô tô gồm những môn chuyên ngành nào với ạ.,Nganh_Dao_Tao
+TS_NLP_0895,Hotline,"ad ơi, nhà trường có cho đóng học phí ngành điện tử công nghiệp chia làm nhiều đợt trong kỳ không ạ.",Hoc_Phi
+TS_NLP_1300,Fanpage,"em tên [TEN], email lýthànhdạt84@gmail.com, em quên mật khẩu đăng nhập cổng tra cứu hồ sơ nhờ hỗ trợ cấp lại với ạ.",Khac_Gop_Y
+TS_NLP_0454,FAQ,có suất học bổng nào tài trợ toàn bộ chi phí mua dụng cụ vẽ kỹ thuật cho sinh viên ngành thiết kế nội thất không?,Hoc_Phi
+TS_NLP_1442,Hotline,dạ sự khác nhau giữa ngành thiết kế trang web bậc cao đẳng và bậc trung cấp là gì ạ?,Nganh_Dao_Tao
+TS_NLP_0622,Fanpage,ký túc xá của trường có quy định giờ giới nghiêm và có chỗ nấu ăn hay căng tin không?,Ky_Tuc_Xa_Hoc_Bong
+TS_NLP_0222,FAQ,nếu gia đình thuộc diện hộ cận nghèo thì sinh viên cao đẳng được giảm bao nhiêu % học phí?,Hoc_Phi
+TS_NLP_0556,Fanpage,"em chào anh chị tư vấn, cho em xin số điện thoại hotline và giờ làm việc của phòng đào tạo để phụ huynh gọi hỏi trực tiếp với ạ.",Khac_Gop_Y
+TS_NLP_0396,FAQ,sinh viên học ngành vận hành nhà máy thủy điện hệ cao đẳng được giảm bao nhiêu học phí?,Hoc_Phi
+TS_NLP_2431,Hotline,"chào trường, em đóng lệ phí xét tuyển cho số cccd [CCCD] rồi mà chưa thấy hệ thống cập nhật trạng thái.",Hoc_Phi
+TS_NLP_1874,Fanpage,"ad ơi, em tên [TEN], email võthịkimoanh51@gmail.com, em quên mật khẩu đăng nhập cổng tra cứu hồ sơ nhờ hỗ trợ cấp lại ạ.",Khac_Gop_Y
+TS_NLP_2408,FAQ,học phí ngành điện công nghiệp có tăng qua từng năm không hay giữ ổn định suốt 2.5 năm nhé!,Hoc_Phi
+TS_NLP_1341,Hotline,"cho mình hỏi chút ạ, mức học bổng loại giỏi mỗi học kỳ tại trường cao đẳng bách nghệ được cấp bao nhiêu cảm ơn trường nhiều.",Ky_Tuc_Xa_Hoc_Bong
+TS_NLP_1733,Hotline,"chào trường, xét tuyển học bạ ngành điện tử công nghiệp hệ cao đẳng cần chuẩn bị những giấy tờ gì giúp em với.",Xet_Tuyen_Ho_So
+TS_NLP_2230,Fanpage,học sinh tốt nghiệp thcs học song song văn hóa và nghề tiếng trung quốc đóng tổng cộng bao nhiêu tiền giúp em với.,Hoc_Phi
+TS_NLP_2370,Hotline,trường có chính sách học bổng khuyến khích học tập cho tân sinh viên có điểm học bạ cao không nhé!,Ky_Tuc_Xa_Hoc_Bong
+TS_NLP_0916,Hotline,thầy cô cho em hỏi: xung quanh cơ sở đào tạo của trường có nhiều nhà trọ giá sinh viên cho bạn nữ thuê không ạ ạ.,Ky_Tuc_Xa_Hoc_Bong
+TS_NLP_2318,Hotline,"ad ơi, điều kiện để xét nhận học bổng tài trợ của doanh nghiệp dành cho sinh viên ngành quản trị mạng máy tính là gì nhé!",Ky_Tuc_Xa_Hoc_Bong
+TS_NLP_0047,FAQ,chỉ tiêu tuyển sinh của các trường cao đẳng hàng năm do ai quyết định?,Xet_Tuyen_Ho_So
+TS_NLP_1146,Fanpage,"thầy cô cho em hỏi: em mới tốt nghiệp lớp 9 ở [DIA_CHI], long an, đăng ký ngành công nghệ thông tin (ứng dụng phần mềm) có được miễn học phí theo nghị định 81 không?",Hoc_Phi
+TS_NLP_0684,Fanpage,em đóng lệ phí xét tuyển cho số cccd [CCCD] rồi mà chưa thấy hệ thống cập nhật trạng thái nhé!,Hoc_Phi
+TS_NLP_1997,Fanpage,"em chào anh chị tư vấn, em lỡ tải nhầm ảnh học bạ bị mờ, giờ muốn bổ sung lại minh chứng cho hồ sơ của trầnthịbíchngọc73@gmail.com thì làm sao?",Xet_Tuyen_Ho_So
+TS_NLP_0003,FAQ,điều kiện để đăng ký xét tuyển vào hệ cao đẳng nghề năm 2025 - 2026 là gì?,Xet_Tuyen_Ho_So
+TS_NLP_0529,Hotline,"ad ơi, tốt nghiệp thcs năm nay thì nộp hồ sơ vào ngành tài chính - ngân hàng theo hình thức nào?",Xet_Tuyen_Ho_So
+TS_NLP_0345,FAQ,hồ sơ miễn giảm học phí nộp vào học kỳ 1 có giá trị tự động áp dụng cho học kỳ 2 không?,Hoc_Phi
+TS_NLP_1270,FAQ,ngành hướng dẫn du lịch hệ cao đẳng đào tạo trong bao lâu và thực hành chiếm bao nhiêu phần trăm cảm ơn trường nhiều.,Nganh_Dao_Tao
+TS_NLP_1855,FAQ,"em chào anh chị tư vấn, ngành công nghệ ô tô hệ cao đẳng đào tạo trong bao lâu và thực hành chiếm bao nhiêu phần trăm?",Nganh_Dao_Tao
+TS_NLP_2255,FAQ,"ad ơi, trường mình có ký túc xá cho sinh viên ở tỉnh xa lên học tại cơ sở củ chi không ạ?",Ky_Tuc_Xa_Hoc_Bong
+TS_NLP_1528,Fanpage,"em chào anh chị tư vấn, cho hỏi mức học phí ngành công nghệ kỹ thuật điện tử truyền thông hệ trung cấp 9+ hiện tại như thế nào ạ.",Hoc_Phi
+TS_NLP_1768,Hotline,dạ sau khi tốt nghiệp cao đẳng ngành kế toán doanh nghiệp 2.5 năm thì em có thể học liên thông lên đại học không với ạ.,Nganh_Dao_Tao
+TS_NLP_0718,Fanpage,"em chào anh chị tư vấn, sinh viên hệ trung cấp 9+ học ngành tin học ứng dụng có được đăng ký ở ký túc xá của trường không cảm ơn trường nhiều.",Ky_Tuc_Xa_Hoc_Bong
+TS_NLP_2040,Fanpage,"chào trường, lệ phí xét tuyển hồ sơ trực tuyến là bao nhiêu và chuyển khoản qua số tài khoản nào cảm ơn trường nhiều.",Hoc_Phi
+TS_NLP_0227,FAQ,trường cao đẳng nghề tư thục có được tự ý tăng học phí đột ngột giữa khóa học không?,Hoc_Phi
+TS_NLP_0187,Hotline,chứng chỉ tin học đầu ra của hệ cao đẳng nghề thường yêu cầu chứng chỉ gì?,Xet_Tuyen_Ho_So
+TS_NLP_1215,Fanpage,"em chào anh chị tư vấn, học xong ngành điện tử công nghiệp tại trường cao đẳng bách nghệ ra trường có được giới thiệu việc làm không giúp em với.",Nganh_Dao_Tao
+TS_NLP_1835,Hotline,"em tên [TEN], sđt [SDT], muốn hỏi thủ tục làm hồ sơ cấp bù miễn giảm học phí nđ 81 khi nhập học cảm ơn trường nhiều.",Hoc_Phi
+TS_NLP_2122,Fanpage,"em chào anh chị tư vấn, sinh viên hệ trung cấp 9+ học ngành thiết kế đồ họa có được đăng ký ở ký túc xá của trường không cảm ơn trường nhiều.",Ky_Tuc_Xa_Hoc_Bong
+TS_NLP_1670,Hotline,ký túc xá của trường có quy định giờ giới nghiêm và có chỗ nấu ăn hay căng tin không giúp em với.,Ky_Tuc_Xa_Hoc_Bong
+TS_NLP_1685,Fanpage,"ad ơi, trường mình có ký túc xá cho sinh viên ở tỉnh xa lên học tại cơ sở củ chi không ạ ạ.",Ky_Tuc_Xa_Hoc_Bong
+TS_NLP_1453,Hotline,"cho mình hỏi chút ạ, học sinh tốt nghiệp thcs học song song văn hóa và nghề công nghệ kỹ thuật điện, điện tử đóng tổng cộng bao nhiêu tiền với ạ.",Hoc_Phi
+TS_NLP_0786,Fanpage,"em tên [TEN], sđt [SDT], muốn hỏi thủ tục làm hồ sơ cấp bù miễn giảm học phí nđ 81 khi nhập học.",Hoc_Phi
+TS_NLP_0623,Hotline,"chào trường, cho em xin số điện thoại hotline và giờ làm việc của phòng đào tạo để phụ huynh gọi hỏi trực tiếp cảm ơn trường nhiều.",Khac_Gop_Y
+TS_NLP_0642,FAQ,"thầy cô cho em hỏi: em lỡ tải nhầm ảnh học bạ bị mờ, giờ muốn bổ sung lại minh chứng cho hồ sơ của [EMAIL] thì làm sao?",Xet_Tuyen_Ho_So
+TS_NLP_1337,FAQ,ngoài học phí khoảng 11-13 triệu/năm của hệ cao đẳng quản trị nhà hàng thì còn thu thêm khoản nào không cảm ơn trường nhiều.,Hoc_Phi
+TS_NLP_0183,Hotline,em muốn xin bảng điểm tạm thời trong quá trình học cao đẳng để xin việc làm thêm thì liên hệ phòng nào?,Nganh_Dao_Tao
+TS_NLP_0980,Fanpage,ngành điện công nghiệp hệ cao đẳng đào tạo trong bao lâu và thực hành chiếm bao nhiêu phần trăm giúp em với.,Nganh_Dao_Tao
+TS_NLP_0524,Fanpage,"em chào anh chị tư vấn, mình là [TEN] ([SDT]), muốn được tư vấn chọn giữa ngành kỹ thuật sửa chữa, lắp ráp máy tính và ngành nghiệp vụ nhà hàng.",Nganh_Dao_Tao
+TS_NLP_0447,Fanpage,đơn xin giãn thời gian nộp học phí nộp muộn sau khi trường đã chốt danh sách cấm thi học phần có được giải quyết không?,Hoc_Phi
+TS_NLP_2102,FAQ,dạ vị trí việc làm sau khi tốt nghiệp ngành công nghệ kỹ thuật cơ khí thường làm ở các công ty nào?,Nganh_Dao_Tao
+TS_NLP_2189,Hotline,"ad ơi, góp ý là giao diện tra cứu nguyện vọng trên điện thoại hơi nhỏ, mong trường tối ưu thêm nhé!",Khac_Gop_Y
+TS_NLP_0133,Hotline,việc đánh giá kết quả môn học ở trường nghề được tính như thế nào?,Nganh_Dao_Tao
+TS_NLP_1370,Hotline,"dạ em tên [TEN], cccd [CCCD], em đã nộp hồ sơ online ngành điện tử công nghiệp nhờ trường kiểm tra giúp.",Xet_Tuyen_Ho_So
+TS_NLP_1054,Fanpage,"em chào anh chị tư vấn, trường mình có [DIA_CHI], long an không?",Khac_Gop_Y
+TS_NLP_1632,FAQ,"thầy cô cho em hỏi: nhà em ở [DIA_CHI], củ chi, đi học ngành quản trị mạng máy tính thì học ở cơ sở nào và có tuyến xe buýt đi qua không nhé!",Ky_Tuc_Xa_Hoc_Bong
+TS_NLP_0633,Hotline,"ad ơi, tốt nghiệp thcs năm nay thì nộp hồ sơ vào ngành công nghệ kỹ thuật cơ khí theo hình thức nào với ạ.",Xet_Tuyen_Ho_So
+TS_NLP_1966,Fanpage,"ad ơi, em tên [TEN], email dặngtuấnkiệt47@gmail.com, em quên mật khẩu đăng nhập cổng tra cứu hồ sơ nhờ hỗ trợ cấp lại với ạ.",Khac_Gop_Y
+TS_NLP_1073,Hotline,"ad ơi, khi nào trường công bố kết quả trúng tuyển và gửi giấy báo nhập học về địa chỉ [DIA_CHI], quận 12, tp.hcm ạ.",Xet_Tuyen_Ho_So
+TS_NLP_0379,FAQ,"học bổng ""ươm mầm tài năng kỹ thuật"" do các tập đoàn nhật bản tài trợ thường yêu cầu sinh viên cam kết điều gì?",Ky_Tuc_Xa_Hoc_Bong
+TS_NLP_1378,Fanpage,trường cao đẳng bách nghệ tp.hcm hiện nay có đào tạo ngành kỹ thuật máy lạnh và điều hòa không khí không ạ?,Nganh_Dao_Tao
+TS_NLP_0448,FAQ,tiền bảo hiểm thân thể tự nguyện có được hoàn trả nếu sinh viên bị buộc thôi học vào tháng thứ 2 của năm học không?,Khac_Gop_Y
+TS_NLP_1641,FAQ,"thầy cô cho em hỏi: mình là [TEN] ([SDT]), muốn được tư vấn chọn giữa ngành công nghệ ô tô và ngành kinh doanh xuất nhập khẩu giúp em với.",Nganh_Dao_Tao
+TS_NLP_0761,FAQ,học sinh tốt nghiệp thcs học song song văn hóa và nghề nghiệp vụ nhà hàng đóng tổng cộng bao nhiêu tiền?,Hoc_Phi
+TS_NLP_0768,Hotline,cho em hỏi chương trình học của ngành công nghệ kỹ thuật điện tử truyền thông gồm những môn chuyên ngành nào với ạ.,Nganh_Dao_Tao
+TS_NLP_0510,Fanpage,"cho mình hỏi chút ạ, ngoài học phí khoảng 11-13 triệu/năm của hệ cao đẳng thiết kế trang web thì còn thu thêm khoản nào không ạ.",Hoc_Phi
+TS_NLP_0889,Hotline,"sinh viên ngành kỹ thuật sửa chữa, lắp ráp máy tính đi thực tập doanh nghiệp ở năm cuối có được hưởng lương không giúp em với.",Nganh_Dao_Tao
+TS_NLP_0908,Hotline,"em chào anh chị tư vấn, điều kiện để xét nhận học bổng tài trợ của doanh nghiệp dành cho sinh viên ngành kỹ thuật sửa chữa, lắp ráp máy tính là gì giúp em với.",Ky_Tuc_Xa_Hoc_Bong
+TS_NLP_0785,Hotline,tốt nghiệp thcs năm nay thì nộp hồ sơ vào ngành quản lý tòa nhà theo hình thức nào?,Xet_Tuyen_Ho_So
+TS_NLP_1209,Hotline,"chào trường, học xong ngành thiết kế trang web tại trường cao đẳng bách nghệ ra trường có được giới thiệu việc làm không cảm ơn trường nhiều.",Nganh_Dao_Tao
+TS_NLP_0449,Fanpage,học phí ngành hướng dẫn du lịch quốc tế hệ cao đẳng có bao gồm tiền vé vào cổng các điểm tham quan khi đi thực tế không?,Hoc_Phi
+TS_NLP_0132,FAQ,bằng kỹ sư thực hành hệ cao đẳng có thể dùng để thi công chức nhà nước không?,Xet_Tuyen_Ho_So
+TS_NLP_1181,FAQ,"ad ơi, hệ thống chatbot trả lời rất nhanh và dễ hiểu, chúc nhà trường mùa tuyển sinh thành công ạ.",Khac_Gop_Y
+TS_NLP_1250,Fanpage,học sinh tốt nghiệp thcs học song song văn hóa và nghề thiết kế đồ họa đóng tổng cộng bao nhiêu tiền?,Hoc_Phi
+TS_NLP_0412,Fanpage,mức học phí hệ cao đẳng nghề đào tạo theo đơn đặt hàng của ủy ban nhân dân tỉnh được tính thế nào?,Hoc_Phi
+TS_NLP_0565,Fanpage,thầy cô cho em hỏi: trường có chính sách học bổng khuyến khích học tập cho tân sinh viên có điểm học bạ cao không ạ.,Ky_Tuc_Xa_Hoc_Bong
+TS_NLP_1516,Hotline,"ad ơi, ngành kỹ thuật máy lạnh và điều hòa không khí hệ cao đẳng đào tạo trong bao lâu và thực hành chiếm bao nhiêu phần trăm nhé!",Nganh_Dao_Tao
+TS_NLP_1202,Fanpage,"ad ơi, em lỡ tải nhầm ảnh học bạ bị mờ, giờ muốn bổ sung lại minh chứng cho hồ sơ của võthịkimoanh78@gmail.com thì làm sao ạ.",Xet_Tuyen_Ho_So
+TS_NLP_1066,Fanpage,"em chào anh chị tư vấn, ngoài học phí khoảng 11-13 triệu/năm của hệ cao đẳng kỹ thuật sửa chữa, lắp ráp máy tính thì còn thu thêm khoản nào không?",Hoc_Phi
+TS_NLP_0023,FAQ,"em có bằng sơ cấp nghề, muốn lên trung cấp nghề thì có cần bằng cấp cấp cấp gì khác không?",Xet_Tuyen_Ho_So
+TS_NLP_0538,Fanpage,"ad ơi, chào anh chị tư vấn viên, cho em hỏi địa chỉ chính xác các cơ sở của trường sau sáp nhập giúp em với.",Khac_Gop_Y
+TS_NLP_2172,Fanpage,học phí ngành điện công nghiệp có tăng qua từng năm không hay giữ ổn định suốt 2.5 năm ạ.,Hoc_Phi
+TS_NLP_0152,Fanpage,sinh viên hệ cao đẳng nghề có được đi thực tập tốt nghiệp ở nước ngoài không?,Nganh_Dao_Tao
+TS_NLP_0290,FAQ,mức trần học phí trường nghề công lập có tăng đều đặn qua các năm không?,Hoc_Phi
+TS_NLP_2351,Fanpage,"cho mình hỏi chút ạ, vị trí việc làm sau khi tốt nghiệp ngành kinh doanh thương mại và dịch vụ thường làm ở các công ty nào cảm ơn trường nhiều.",Nganh_Dao_Tao
+TS_NLP_1926,Hotline,xét tuyển học bạ ngành quản trị mạng máy tính hệ cao đẳng cần chuẩn bị những giấy tờ gì nhé!,Xet_Tuyen_Ho_So
+TS_NLP_1807,FAQ,"cho mình hỏi chút ạ, điều kiện để xét nhận học bổng tài trợ của doanh nghiệp dành cho sinh viên ngành kỹ thuật sửa chữa, lắp ráp máy tính là gì nhé!",Ky_Tuc_Xa_Hoc_Bong
+TS_NLP_1161,Hotline,"chào anh chị tư vấn viên, cho em hỏi địa chỉ chính xác các cơ sở của trường sau sáp nhập.",Khac_Gop_Y
+TS_NLP_2378,Hotline,trường mình có ký túc xá cho sinh viên ở tỉnh xa lên học tại cơ sở củ chi không ạ giúp em với.,Ky_Tuc_Xa_Hoc_Bong
+TS_NLP_0540,Fanpage,nhà trường có cho đóng học phí ngành kế toán doanh nghiệp chia làm nhiều đợt trong kỳ không với ạ.,Hoc_Phi
+TS_NLP_1465,Fanpage,"chào trường, cho em xin số điện thoại hotline và giờ làm việc của phòng đào tạo để phụ huynh gọi hỏi trực tiếp với ạ.",Khac_Gop_Y
+TS_NLP_0095,FAQ,thời gian thu nhận hồ sơ xét tuyển cao đẳng đợt 1 thường kết thúc vào ngày nào?,Xet_Tuyen_Ho_So
+TS_NLP_1644,Hotline,"ad ơi, nhà em ở [DIA_CHI], củ chi, đi học ngành logistics thì học ở cơ sở nào và có tuyến xe buýt đi qua không cảm ơn trường nhiều.",Ky_Tuc_Xa_Hoc_Bong
+TS_NLP_0617,Fanpage,"chào trường, mức học bổng loại giỏi mỗi học kỳ tại trường cao đẳng bách nghệ được cấp bao nhiêu nhé!",Ky_Tuc_Xa_Hoc_Bong
+TS_NLP_0721,Fanpage,mình nhắn tin trên fanpage từ sáng mà chưa thấy cán bộ tư vấn phản hồi lại cho sđt [SDT] cảm ơn trường nhiều.,Khac_Gop_Y
+TS_NLP_1612,Fanpage,thầy cô cho em hỏi: điểm trung bình học bạ lớp 12 bao nhiêu thì đủ điều kiện trúng tuyển ngành công nghệ ô tô?,Xet_Tuyen_Ho_So
+TS_NLP_1071,Hotline,thầy cô cho em hỏi: tốt nghiệp thcs năm nay thì nộp hồ sơ vào ngành công nghệ thông tin (ứng dụng phần mềm) theo hình thức nào ạ.,Xet_Tuyen_Ho_So
+TS_NLP_1008,Fanpage,ngành cắt gọt kim loại hệ cao đẳng đào tạo trong bao lâu và thực hành chiếm bao nhiêu phần trăm cảm ơn trường nhiều.,Nganh_Dao_Tao
+TS_NLP_0389,Hotline,người thuộc diện hộ nghèo ở thành phố lớn có được nhà nước cấp tiền mua sách giáo khoa hàng năm không?,Hoc_Phi
+TS_NLP_0400,FAQ,làm thế nào để sinh viên biết chính xác tổng số tiền học phí mình đã đóng từ đầu khóa học đến nay để làm hồ sơ chứng minh tài chính đi du học?,Hoc_Phi
+TS_NLP_2164,Fanpage,"chào trường, ngoài học phí khoảng 11-13 triệu/năm của hệ cao đẳng quản trị nhà hàng thì còn thu thêm khoản nào không?",Hoc_Phi
+TS_NLP_0053,FAQ,trường nghề có chấp nhận bản sao công chứng học bạ được thực hiện từ nhiều năm trước không?,Xet_Tuyen_Ho_So
+TS_NLP_1527,FAQ,điều kiện để xét nhận học bổng tài trợ của doanh nghiệp dành cho sinh viên ngành thiết kế trang web là gì giúp em với.,Ky_Tuc_Xa_Hoc_Bong
+TS_NLP_2059,Hotline,thầy cô cho em hỏi: ngoài học phí khoảng 11-13 triệu/năm của hệ cao đẳng quản trị mạng máy tính thì còn thu thêm khoản nào không?,Hoc_Phi
+TS_NLP_1352,FAQ,"chào trường, em lỡ tải nhầm ảnh học bạ bị mờ, giờ muốn bổ sung lại minh chứng cho hồ sơ của lehoàngnam55@gmail.com thì làm sao cảm ơn trường nhiều.",Xet_Tuyen_Ho_So
+TS_NLP_1062,FAQ,"em lỡ tải nhầm ảnh học bạ bị mờ, giờ muốn bổ sung lại minh chứng cho hồ sơ của lýthànhdạt29@gmail.com thì làm sao ạ.",Xet_Tuyen_Ho_So
+TS_NLP_1336,Fanpage,"ad ơi, sinh viên ngành quản trị mạng máy tính đi thực tập doanh nghiệp ở năm cuối có được hưởng lương không?",Nganh_Dao_Tao
+TS_NLP_0268,Hotline,học bổng mang tên các cựu sinh viên thành đạt thường được trao vào dịp nào?,Ky_Tuc_Xa_Hoc_Bong
+TS_NLP_1701,Fanpage,học sinh tốt nghiệp thcs học song song văn hóa và nghề quản trị du lịch mice đóng tổng cộng bao nhiêu tiền ạ.,Hoc_Phi
+TS_NLP_1827,Fanpage,sinh viên hệ trung cấp 9+ học ngành tạo mẫu và chăm sóc sắc đẹp có được đăng ký ở ký túc xá của trường không nhé!,Ky_Tuc_Xa_Hoc_Bong
+TS_NLP_1955,Fanpage,vị trí việc làm sau khi tốt nghiệp ngành công nghệ kỹ thuật nhiệt (điện lạnh) thường làm ở các công ty nào?,Nganh_Dao_Tao
+TS_NLP_2201,Fanpage,sinh viên hệ trung cấp 9+ học ngành tiếng anh có được đăng ký ở ký túc xá của trường không cảm ơn trường nhiều.,Ky_Tuc_Xa_Hoc_Bong
+TS_NLP_1510,Hotline,"em lỡ tải nhầm ảnh học bạ bị mờ, giờ muốn bổ sung lại minh chứng cho hồ sơ của dặngtuấnkiệt78@gmail.com thì làm sao giúp em với.",Xet_Tuyen_Ho_So
+TS_NLP_2406,Fanpage,"em tên [TEN], cccd [CCCD], em đã nộp hồ sơ online ngành hướng dẫn du lịch nhờ trường kiểm tra giúp với ạ.",Xet_Tuyen_Ho_So
+TS_NLP_0190,FAQ,sinh viên học ngành logistics hệ cao đẳng có được đi thực tế tại các cảng biển lớn không?,Nganh_Dao_Tao
+TS_NLP_0156,FAQ,"học xong trung cấp nghề, em có thể liên thông thẳng lên đại học bỏ qua bậc cao đẳng được không?",Khac_Gop_Y
+TS_NLP_1488,Hotline,"em mới tốt nghiệp lớp 9 ở [DIA_CHI], quận 12, tp.hcm, đăng ký ngành tài chính - ngân hàng có được miễn học phí theo nghị định 81 không?",Hoc_Phi
+TS_NLP_0241,FAQ,em muốn nộp đơn xin gia hạn thời gian đóng học phí thì phải làm đơn gửi cho ai?,Hoc_Phi
+TS_NLP_0758,FAQ,dạ cho hỏi mức học phí ngành điện - nước hệ trung cấp 9+ hiện tại như thế nào với ạ.,Hoc_Phi
+TS_NLP_2302,FAQ,"ad ơi, góp ý là giao diện tra cứu nguyện vọng trên điện thoại hơi nhỏ, mong trường tối ưu thêm với ạ.",Khac_Gop_Y
+TS_NLP_0406,FAQ,sinh viên đi nghĩa vụ quân sự khi đang nhận học bổng khuyến khích học tập thì số tiền học bổng chưa nhận sẽ giải quyết thế nào?,Ky_Tuc_Xa_Hoc_Bong
+TS_NLP_2249,FAQ,sinh viên hệ trung cấp 9+ học ngành điện công nghiệp và dân dụng có được đăng ký ở ký túc xá của trường không?,Ky_Tuc_Xa_Hoc_Bong
+TS_NLP_0593,FAQ,"em chào anh chị tư vấn, điều kiện để xét nhận học bổng tài trợ của doanh nghiệp dành cho sinh viên ngành quản trị nhà hàng là gì cảm ơn trường nhiều.",Ky_Tuc_Xa_Hoc_Bong
+TS_NLP_0926,FAQ,"chào trường, em là [TEN], sđt [SDT], gia đình thuộc diện hộ cận nghèo thì có được hỗ trợ học bổng gì không cảm ơn trường nhiều.",Ky_Tuc_Xa_Hoc_Bong
+TS_NLP_0656,Fanpage,sự khác nhau giữa ngành hướng dẫn du lịch bậc cao đẳng và bậc trung cấp là gì ạ nhé!,Nganh_Dao_Tao
+TS_NLP_1111,Fanpage,thầy cô cho em hỏi: xung quanh cơ sở đào tạo của trường có nhiều nhà trọ giá sinh viên cho bạn nữ thuê không ạ với ạ.,Ky_Tuc_Xa_Hoc_Bong
+TS_NLP_2292,Fanpage,dạ học phí ngành điện tử công nghiệp hệ cao đẳng toàn khóa là bao nhiêu tiền vậy ạ ạ.,Hoc_Phi
+TS_NLP_1058,Fanpage,"chào trường, điểm trung bình học bạ lớp 12 bao nhiêu thì đủ điều kiện trúng tuyển ngành kế toán doanh nghiệp ạ.",Xet_Tuyen_Ho_So
+TS_NLP_0855,Hotline,chi phí ở nội trú ký túc xá một tháng bao nhiêu tiền và phòng ở mấy người ạ.,Ky_Tuc_Xa_Hoc_Bong
+TS_NLP_1497,Fanpage,"trường mình có [DIA_CHI], củ chi không?",Khac_Gop_Y
+TS_NLP_0950,Fanpage,dạ trường cao đẳng bách nghệ tp.hcm hiện nay có đào tạo ngành cắt gọt kim loại không ạ cảm ơn trường nhiều.,Nganh_Dao_Tao
+TS_NLP_1251,Fanpage,"em chào anh chị tư vấn, cảm ơn thầy cô và hệ thống đã tư vấn rất nhiệt tình cho em ạ nhé!",Khac_Gop_Y
+TS_NLP_1070,Fanpage,"chào trường, ngoài học phí khoảng 11-13 triệu/năm của hệ cao đẳng điện công nghiệp thì còn thu thêm khoản nào không?",Hoc_Phi
+TS_NLP_1615,Fanpage,"trường mình có [DIA_CHI], huyện củ chi, tp. hồ chí minh không?",Khac_Gop_Y
+TS_NLP_0794,Fanpage,thầy cô cho em hỏi: trường mình có ký túc xá cho sinh viên ở tỉnh xa lên học tại cơ sở củ chi không ạ nhé!,Ky_Tuc_Xa_Hoc_Bong
+TS_NLP_1477,Fanpage,"ad ơi, mình nhắn tin trên fanpage từ sáng mà chưa thấy cán bộ tư vấn phản hồi lại cho sđt [SDT] với ạ.",Khac_Gop_Y
+TS_NLP_1859,Fanpage,ngành tiếng anh hệ trung cấp 1.5 năm có yêu cầu năng khiếu hay kinh nghiệm trước không với ạ.,Nganh_Dao_Tao
+TS_NLP_2291,Hotline,"chào trường, sau khi tốt nghiệp cao đẳng ngành logistics 2.5 năm thì em có thể học liên thông lên đại học không cảm ơn trường nhiều.",Nganh_Dao_Tao
+TS_NLP_2418,Hotline,thầy cô cho em hỏi: học sinh tốt nghiệp thcs học song song văn hóa và nghề công nghệ kỹ thuật nhiệt (điện lạnh) đóng tổng cộng bao nhiêu tiền ạ.,Hoc_Phi
+TS_NLP_1756,FAQ,dạ trường cao đẳng bách nghệ tp.hcm hiện nay có đào tạo ngành công nghệ ô tô không ạ?,Nganh_Dao_Tao
+TS_NLP_0975,Hotline,cho hỏi mức học phí ngành công nghệ kỹ thuật điện tử truyền thông hệ trung cấp 9+ hiện tại như thế nào?,Hoc_Phi
+TS_NLP_0893,Fanpage,"em chào anh chị tư vấn, sinh viên hệ trung cấp 9+ học ngành kinh doanh xuất nhập khẩu có được đăng ký ở ký túc xá của trường không cảm ơn trường nhiều.",Ky_Tuc_Xa_Hoc_Bong
+TS_NLP_1928,Hotline,thầy cô cho em hỏi: điểm trung bình học bạ lớp 12 bao nhiêu thì đủ điều kiện trúng tuyển ngành logistics cảm ơn trường nhiều.,Xet_Tuyen_Ho_So
+TS_NLP_1833,Fanpage,"chào trường, sinh viên hệ trung cấp 9+ học ngành thiết kế đồ họa có được đăng ký ở ký túc xá của trường không?",Ky_Tuc_Xa_Hoc_Bong
+TS_NLP_0726,Fanpage,"ad ơi, trường có chính sách học bổng khuyến khích học tập cho tân sinh viên có điểm học bạ cao không giúp em với.",Ky_Tuc_Xa_Hoc_Bong
+TS_NLP_2003,Hotline,"em chào anh chị tư vấn, trường mình có [DIA_CHI], quận 12, tp.hcm không với ạ.",Khac_Gop_Y
+TS_NLP_1448,FAQ,"trường cao đẳng bách nghệ tp.hcm hiện nay có đào tạo ngành kỹ thuật sửa chữa, lắp ráp máy tính không ạ?",Nganh_Dao_Tao
+TS_NLP_1829,Hotline,thầy cô cho em hỏi: trường có chính sách học bổng khuyến khích học tập cho tân sinh viên có điểm học bạ cao không cảm ơn trường nhiều.,Ky_Tuc_Xa_Hoc_Bong
+TS_NLP_0921,Fanpage,"chào trường, sinh viên ngành logistics đi thực tập doanh nghiệp ở năm cuối có được hưởng lương không với ạ.",Nganh_Dao_Tao
+TS_NLP_0728,FAQ,em đóng lệ phí xét tuyển cho số cccd [CCCD] rồi mà chưa thấy hệ thống cập nhật trạng thái.,Hoc_Phi
+TS_NLP_1861,FAQ,"ad ơi, xung quanh cơ sở đào tạo của trường có nhiều nhà trọ giá sinh viên cho bạn nữ thuê không ạ nhé!",Ky_Tuc_Xa_Hoc_Bong
+TS_NLP_1109,Hotline,"ad ơi, vị trí việc làm sau khi tốt nghiệp ngành quản trị du lịch mice thường làm ở các công ty nào với ạ.",Nganh_Dao_Tao
+TS_NLP_0971,Hotline,"cho mình hỏi chút ạ, chưa có bằng tốt nghiệp thpt chính thức thì dùng giấy chứng nhận tốt nghiệp tạm thời nộp được không nhé!",Xet_Tuyen_Ho_So
+TS_NLP_2088,Hotline,"chào trường, nhà em ở [DIA_CHI], tây ninh, đi học ngành quản trị nhà hàng thì học ở cơ sở nào và có tuyến xe buýt đi qua không nhé!",Ky_Tuc_Xa_Hoc_Bong
+TS_NLP_1958,Hotline,"sinh viên ngành kỹ thuật sửa chữa, lắp ráp máy tính đi thực tập doanh nghiệp ở năm cuối có được hưởng lương không với ạ.",Nganh_Dao_Tao
+TS_NLP_0696,Hotline,lệ phí xét tuyển hồ sơ trực tuyến là bao nhiêu và chuyển khoản qua số tài khoản nào giúp em với.,Hoc_Phi
+TS_NLP_1984,Fanpage,"chào trường, sự khác nhau giữa ngành kỹ thuật máy lạnh và điều hòa không khí bậc cao đẳng và bậc trung cấp là gì ạ cảm ơn trường nhiều.",Nganh_Dao_Tao
+TS_NLP_0765,FAQ,điểm trung bình học bạ lớp 12 bao nhiêu thì đủ điều kiện trúng tuyển ngành hướng dẫn du lịch?,Xet_Tuyen_Ho_So
+TS_NLP_0709,Hotline,trường cao đẳng bách nghệ tp.hcm hiện nay có đào tạo ngành quản trị mạng máy tính không ạ với ạ.,Nganh_Dao_Tao
+TS_NLP_0476,Hotline,tiền phí gửi xe máy tại bãi xe của trường nghề công lập thu theo tháng tối đa là bao nhiêu?,Hoc_Phi
+TS_NLP_1938,FAQ,"chào trường, sinh viên hệ trung cấp 9+ học ngành quản trị kinh doanh có được đăng ký ở ký túc xá của trường không nhé!",Ky_Tuc_Xa_Hoc_Bong
+TS_NLP_1537,Hotline,"em chào anh chị tư vấn, mức học bổng loại giỏi mỗi học kỳ tại trường cao đẳng bách nghệ được cấp bao nhiêu giúp em với.",Ky_Tuc_Xa_Hoc_Bong
+TS_NLP_1172,Hotline,"cho mình hỏi chút ạ, web đăng ký xét tuyển bị lỗi không tải được file ảnh cccd của số [CCCD], nhờ admin kiểm tra.",Khac_Gop_Y
+TS_NLP_2357,FAQ,sau khi tốt nghiệp cao đẳng ngành điện tử công nghiệp 2.5 năm thì em có thể học liên thông lên đại học không với ạ.,Nganh_Dao_Tao
+TS_NLP_0666,FAQ,chi phí ở nội trú ký túc xá một tháng bao nhiêu tiền và phòng ở mấy người?,Ky_Tuc_Xa_Hoc_Bong
+TS_NLP_0511,FAQ,"web đăng ký xét tuyển bị lỗi không tải được file ảnh cccd của số [CCCD], nhờ admin kiểm tra ạ.",Khac_Gop_Y
+TS_NLP_0178,FAQ,học cao đẳng ngành kỹ thuật siêu âm/x-quang (kỹ thuật hình ảnh y học) có thời gian học là mấy năm?,Nganh_Dao_Tao
+TS_NLP_0953,Fanpage,"dạ em tên [TEN], cccd [CCCD], em đã nộp hồ sơ online ngành cắt gọt kim loại nhờ trường kiểm tra giúp cảm ơn trường nhiều.",Xet_Tuyen_Ho_So
+TS_NLP_1718,Fanpage,chi phí ở nội trú ký túc xá một tháng bao nhiêu tiền và phòng ở mấy người giúp em với.,Ky_Tuc_Xa_Hoc_Bong
+TS_NLP_1417,FAQ,"ad ơi, sự khác nhau giữa ngành cắt gọt kim loại bậc cao đẳng và bậc trung cấp là gì ạ ạ.",Nganh_Dao_Tao
+TS_NLP_2402,Hotline,"ad ơi, vị trí việc làm sau khi tốt nghiệp ngành công nghệ kỹ thuật điều khiển tự động thường làm ở các công ty nào?",Nganh_Dao_Tao
+TS_NLP_1307,FAQ,"em chào anh chị tư vấn, học sinh tốt nghiệp thcs học song song văn hóa và nghề tiếng anh đóng tổng cộng bao nhiêu tiền?",Hoc_Phi
+TS_NLP_1793,FAQ,"ad ơi, ngoài học phí khoảng 11-13 triệu/năm của hệ cao đẳng điện tử công nghiệp thì còn thu thêm khoản nào không cảm ơn trường nhiều.",Hoc_Phi
+TS_NLP_1741,FAQ,"chào trường, ngành công nghệ kỹ thuật điện, điện tử hệ trung cấp 1.5 năm có yêu cầu năng khiếu hay kinh nghiệm trước không cảm ơn trường nhiều.",Nganh_Dao_Tao
+TS_NLP_1081,Hotline,"thầy cô cho em hỏi: học phí ngành kỹ thuật sửa chữa, lắp ráp máy tính hệ cao đẳng học kỳ 1 là bao nhiêu tiền vậy ạ?",Hoc_Phi
+TS_NLP_0351,Hotline,học phí ngành chăm sóc sắc đẹp hệ cao đẳng có bao gồm tiền mỹ phẩm thực hành không?,Hoc_Phi
+TS_NLP_2181,Fanpage,"ad ơi, em tên [TEN], cccd [CCCD], em đã nộp hồ sơ online ngành điện tử công nghiệp nhờ trường kiểm tra giúp cảm ơn trường nhiều.",Xet_Tuyen_Ho_So
+TS_NLP_1960,FAQ,"hệ thống chatbot trả lời rất nhanh và dễ hiểu, chúc nhà trường mùa tuyển sinh thành công nhé!",Khac_Gop_Y
+TS_NLP_0598,Hotline,nhà trường có cho đóng học phí ngành quản trị mạng máy tính chia làm nhiều đợt trong kỳ không nhé!,Hoc_Phi
+TS_NLP_2284,Hotline,"dạ trường mình có [DIA_CHI], quận 12 không cảm ơn trường nhiều.",Khac_Gop_Y
+TS_NLP_1883,FAQ,"em chào anh chị tư vấn, hệ thống chatbot trả lời rất nhanh và dễ hiểu, chúc nhà trường mùa tuyển sinh thành công ạ.",Khac_Gop_Y
+TS_NLP_1034,Hotline,"web đăng ký xét tuyển bị lỗi không tải được file ảnh cccd của số [CCCD], nhờ admin kiểm tra cảm ơn trường nhiều.",Khac_Gop_Y
+TS_NLP_0282,FAQ,đóng học phí trọn gói cả năm học ngay từ đầu năm có được nhà trường giảm giá không?,Hoc_Phi
+TS_NLP_2057,FAQ,"em chào anh chị tư vấn, cho hỏi mức học phí ngành tạo mẫu và chăm sóc sắc đẹp hệ trung cấp 9+ hiện tại như thế nào với ạ.",Hoc_Phi
+TS_NLP_0534,FAQ,"cho mình hỏi chút ạ, mình nhắn tin trên fanpage từ sáng mà chưa thấy cán bộ tư vấn phản hồi lại cho sđt [SDT] ạ.",Khac_Gop_Y
+TS_NLP_2055,Hotline,"dạ trường mình có [DIA_CHI], long an không?",Khac_Gop_Y
+TS_NLP_0603,Fanpage,"em chào anh chị tư vấn, học sinh tốt nghiệp thcs học song song văn hóa và nghề quản trị kinh doanh đóng tổng cộng bao nhiêu tiền?",Hoc_Phi
+TS_NLP_0887,Fanpage,"dạ chào anh chị tư vấn viên, cho em hỏi địa chỉ chính xác các cơ sở của trường sau sáp nhập giúp em với.",Khac_Gop_Y
+TS_NLP_2050,Fanpage,thầy cô cho em hỏi: sau khi tốt nghiệp cao đẳng ngành thiết kế trang web 2.5 năm thì em có thể học liên thông lên đại học không giúp em với.,Nganh_Dao_Tao
+TS_NLP_0550,Hotline,"dạ em là [TEN], sđt [SDT], gia đình thuộc diện hộ cận nghèo thì có được hỗ trợ học bổng gì không ạ.",Ky_Tuc_Xa_Hoc_Bong
+TS_NLP_1556,FAQ,"em lỡ tải nhầm ảnh học bạ bị mờ, giờ muốn bổ sung lại minh chứng cho hồ sơ của nguyễnvanan30@gmail.com thì làm sao cảm ơn trường nhiều.",Xet_Tuyen_Ho_So
+TS_NLP_1492,Fanpage,sau khi tốt nghiệp cao đẳng ngành công nghệ ô tô 2.5 năm thì em có thể học liên thông lên đại học không?,Nganh_Dao_Tao
+TS_NLP_2262,FAQ,"thầy cô cho em hỏi: em lỡ tải nhầm ảnh học bạ bị mờ, giờ muốn bổ sung lại minh chứng cho hồ sơ của huỳnhquốcbảo70@gmail.com thì làm sao giúp em với.",Xet_Tuyen_Ho_So
+TS_NLP_1388,Fanpage,"cho mình hỏi chút ạ, chưa có bằng tốt nghiệp thpt chính thức thì dùng giấy chứng nhận tốt nghiệp tạm thời nộp được không ạ.",Xet_Tuyen_Ho_So
+TS_NLP_1713,FAQ,"cho mình hỏi chút ạ, mình là [TEN] ([SDT]), muốn được tư vấn chọn giữa ngành kỹ thuật sửa chữa, lắp ráp máy tính và ngành công nghệ kỹ thuật điện, điện tử.",Nganh_Dao_Tao
+TS_NLP_1038,Fanpage,ngành quản trị nhà hàng hệ cao đẳng đào tạo trong bao lâu và thực hành chiếm bao nhiêu phần trăm nhé!,Nganh_Dao_Tao
+TS_NLP_1521,Hotline,điều kiện để xét nhận học bổng tài trợ của doanh nghiệp dành cho sinh viên ngành công nghệ ô tô là gì?,Ky_Tuc_Xa_Hoc_Bong
+TS_NLP_2358,Fanpage,thầy cô cho em hỏi: vị trí việc làm sau khi tốt nghiệp ngành tài chính - ngân hàng thường làm ở các công ty nào với ạ.,Nganh_Dao_Tao
+TS_NLP_1532,FAQ,"chào anh chị tư vấn viên, cho em hỏi địa chỉ chính xác các cơ sở của trường sau sáp nhập nhé!",Khac_Gop_Y
+TS_NLP_1655,Fanpage,"em chào anh chị tư vấn, học xong ngành quản trị nhà hàng tại trường cao đẳng bách nghệ ra trường có được giới thiệu việc làm không giúp em với.",Nganh_Dao_Tao
+TS_NLP_1758,FAQ,dạ cho em xin số điện thoại hotline và giờ làm việc của phòng đào tạo để phụ huynh gọi hỏi trực tiếp cảm ơn trường nhiều.,Khac_Gop_Y
+TS_NLP_1367,Fanpage,"ad ơi, hệ thống chatbot trả lời rất nhanh và dễ hiểu, chúc nhà trường mùa tuyển sinh thành công cảm ơn trường nhiều.",Khac_Gop_Y
+TS_NLP_2070,Hotline,"em chào anh chị tư vấn, nhà trường có cho đóng học phí ngành quản trị nhà hàng chia làm nhiều đợt trong kỳ không cảm ơn trường nhiều.",Hoc_Phi
+TS_NLP_0103,Fanpage,bằng tốt nghiệp cao đẳng nghề do cơ quan nào cấp và phôi bằng do ai quản lý?,Khac_Gop_Y
+TS_NLP_1985,FAQ,"chào trường, sau khi tốt nghiệp cao đẳng ngành kỹ thuật máy lạnh và điều hòa không khí 2.5 năm thì em có thể học liên thông lên đại học không với ạ.",Nganh_Dao_Tao
+TS_NLP_2211,Hotline,"em chào anh chị tư vấn, tốt nghiệp thcs năm nay thì nộp hồ sơ vào ngành tiếng anh theo hình thức nào cảm ơn trường nhiều.",Xet_Tuyen_Ho_So
+TS_NLP_1289,FAQ,"cho mình hỏi chút ạ, sinh viên hệ trung cấp 9+ học ngành quản trị du lịch mice có được đăng ký ở ký túc xá của trường không ạ.",Ky_Tuc_Xa_Hoc_Bong
+TS_NLP_2304,Hotline,"cho mình hỏi chút ạ, khi nào trường công bố kết quả trúng tuyển và gửi giấy báo nhập học về địa chỉ [DIA_CHI], củ chi ạ.",Xet_Tuyen_Ho_So
+TS_NLP_1149,Fanpage,"ad ơi, khi nào trường công bố kết quả trúng tuyển và gửi giấy báo nhập học về địa chỉ [DIA_CHI], huyện củ chi, tp. hồ chí minh nhé!",Xet_Tuyen_Ho_So
+TS_NLP_0157,FAQ,"sinh viên học cao đẳng nghề ngành dược có được cấp ""chứng chỉ hành nghề y dược"" ngay sau khi tốt nghiệp không?",Xet_Tuyen_Ho_So
+TS_NLP_2094,Fanpage,"nhà trường có cho đóng học phí ngành kỹ thuật sửa chữa, lắp ráp máy tính chia làm nhiều đợt trong kỳ không?",Hoc_Phi
+TS_NLP_2162,FAQ,"em tên [TEN], cccd [CCCD], em đã nộp hồ sơ online ngành điện công nghiệp nhờ trường kiểm tra giúp nhé!",Xet_Tuyen_Ho_So
+TS_NLP_1244,FAQ,"thầy cô cho em hỏi: em tên [TEN], sđt [SDT], muốn hỏi thủ tục làm hồ sơ cấp bù miễn giảm học phí nđ 81 khi nhập học nhé!",Hoc_Phi
+TS_NLP_1238,FAQ,"cho mình hỏi chút ạ, ký túc xá của trường có quy định giờ giới nghiêm và có chỗ nấu ăn hay căng tin không cảm ơn trường nhiều.",Ky_Tuc_Xa_Hoc_Bong
+TS_NLP_0049,Fanpage,học sinh tốt nghiệp hệ trung cấp loại trung bình có được xét tuyển thẳng lên cao đẳng liên thông không?,Xet_Tuyen_Ho_So
+TS_NLP_2438,Hotline,dạ sau khi tốt nghiệp cao đẳng ngành kỹ thuật máy lạnh và điều hòa không khí 2.5 năm thì em có thể học liên thông lên đại học không nhé!,Nganh_Dao_Tao
+TS_NLP_1489,FAQ,"em chào anh chị tư vấn, xin chào trợ lý tuyển sinh trường cao đẳng bách nghệ tp.hcm!",Khac_Gop_Y
+TS_NLP_1143,FAQ,"ad ơi, em tên [TEN], email lýthànhdạt37@gmail.com, em quên mật khẩu đăng nhập cổng tra cứu hồ sơ nhờ hỗ trợ cấp lại giúp em với.",Khac_Gop_Y
+TS_NLP_1543,Fanpage,"em tên [TEN], email lýthànhdạt52@gmail.com, em quên mật khẩu đăng nhập cổng tra cứu hồ sơ nhờ hỗ trợ cấp lại giúp em với.",Khac_Gop_Y
+TS_NLP_0295,Fanpage,sinh viên xuất sắc nhận được 2 học bổng cùng lúc (học bổng trường và học bổng doanh nghiệp) thì có được nhận cả hai không?,Ky_Tuc_Xa_Hoc_Bong
+TS_NLP_1324,FAQ,"em chào anh chị tư vấn, em tên [TEN], sđt [SDT], muốn hỏi thủ tục làm hồ sơ cấp bù miễn giảm học phí nđ 81 khi nhập học ạ.",Hoc_Phi
+TS_NLP_0074,FAQ,trường nghề có giới hạn số lượng nguyện vọng đăng ký trong một phiếu đăng ký tuyển sinh không?,Xet_Tuyen_Ho_So
+TS_NLP_2253,Hotline,thầy cô cho em hỏi: sự khác nhau giữa ngành kế toán doanh nghiệp bậc cao đẳng và bậc trung cấp là gì ạ?,Nganh_Dao_Tao
+TS_NLP_0122,FAQ,chuẩn đầu ra ngoại ngữ của hệ cao đẳng nghề thường yêu cầu mức nào?,Khac_Gop_Y
+TS_NLP_1577,FAQ,"em chào anh chị tư vấn, tốt nghiệp thcs năm nay thì nộp hồ sơ vào ngành tài chính - ngân hàng theo hình thức nào?",Xet_Tuyen_Ho_So
+TS_NLP_0011,FAQ,"học ngành sức khỏe (điều dưỡng, dược) hệ cao đẳng có yêu cầu điều kiện gì đặc biệt không?",Xet_Tuyen_Ho_So
+TS_NLP_0635,Hotline,điều kiện để xét nhận học bổng tài trợ của doanh nghiệp dành cho sinh viên ngành kỹ thuật máy lạnh và điều hòa không khí là gì với ạ.,Ky_Tuc_Xa_Hoc_Bong
+TS_NLP_0518,Hotline,dạ cho em hỏi chương trình học của ngành tin học ứng dụng gồm những môn chuyên ngành nào giúp em với.,Nganh_Dao_Tao
+TS_NLP_1906,Fanpage,học xong ngành hướng dẫn du lịch tại trường cao đẳng bách nghệ ra trường có được giới thiệu việc làm không?,Nganh_Dao_Tao
+TS_NLP_1982,FAQ,thầy cô cho em hỏi: trường có chính sách học bổng khuyến khích học tập cho tân sinh viên có điểm học bạ cao không giúp em với.,Ky_Tuc_Xa_Hoc_Bong
+TS_NLP_1031,Hotline,"chào trường, xin chào trợ lý tuyển sinh trường cao đẳng bách nghệ tp.hcm cảm ơn trường nhiều.",Khac_Gop_Y
+TS_NLP_0934,FAQ,"chào trường, em tên [TEN], email nguyễnvanan20@gmail.com, em quên mật khẩu đăng nhập cổng tra cứu hồ sơ nhờ hỗ trợ cấp lại giúp em với.",Khac_Gop_Y
+TS_NLP_1224,FAQ,điểm trung bình học bạ lớp 12 bao nhiêu thì đủ điều kiện trúng tuyển ngành thiết kế trang web ạ.,Xet_Tuyen_Ho_So
+TS_NLP_0468,Fanpage,trường nghề công lập chưa tự chủ tài chính nhóm 4 (được ngân sách nhà nước bảo đảm chi thường xuyên) học phí ngành kinh tế tối đa là bao nhiêu một tháng?,Hoc_Phi
+TS_NLP_0539,Hotline,dạ lệ phí xét tuyển hồ sơ trực tuyến là bao nhiêu và chuyển khoản qua số tài khoản nào ạ.,Hoc_Phi
+TS_NLP_1925,Hotline,"nhà em ở [DIA_CHI], tây ninh, đi học ngành quản trị mạng máy tính thì học ở cơ sở nào và có tuyến xe buýt đi qua không giúp em với.",Ky_Tuc_Xa_Hoc_Bong
+TS_NLP_0898,Hotline,"em chào anh chị tư vấn, sau khi tốt nghiệp cao đẳng ngành cắt gọt kim loại 2.5 năm thì em có thể học liên thông lên đại học không?",Nganh_Dao_Tao
+TS_NLP_0006,Fanpage,em thi trượt tốt nghiệp thpt có được học cao đẳng không?,Khac_Gop_Y
+TS_NLP_2498,Hotline,"em chào anh chị tư vấn, ngoài học phí khoảng 11-13 triệu/năm của hệ cao đẳng thiết kế trang web thì còn thu thêm khoản nào không ạ.",Hoc_Phi
+TS_NLP_2104,Fanpage,"chào trường, em lỡ tải nhầm ảnh học bạ bị mờ, giờ muốn bổ sung lại minh chứng cho hồ sơ của huỳnhquốcbảo38@gmail.com thì làm sao?",Xet_Tuyen_Ho_So
+TS_NLP_0128,Hotline,ngành chăm sóc sắc đẹp hệ cao đẳng gồm những nội dung đào tạo chính nào?,Nganh_Dao_Tao
+TS_NLP_2439,Hotline,thầy cô cho em hỏi: sinh viên hệ trung cấp 9+ học ngành công nghệ kỹ thuật cơ điện tử có được đăng ký ở ký túc xá của trường không nhé!,Ky_Tuc_Xa_Hoc_Bong
+TS_NLP_1220,FAQ,"em chào anh chị tư vấn, trường mình có [DIA_CHI], long an không ạ.",Khac_Gop_Y
+TS_NLP_0481,FAQ,tiền đóng bảo hiểm y tế bắt buộc của sinh viên trường nghề có được nộp chia nhỏ làm 2 đợt theo học kỳ không?,Hoc_Phi
+TS_NLP_1590,FAQ,thời hạn nộp hồ sơ xét tuyển đợt này đến ngày nào thì chốt danh sách vậy thầy cô nhé!,Xet_Tuyen_Ho_So
+TS_NLP_0031,Fanpage,em muốn học ngành công nghệ thông tin hệ cao đẳng nhưng học bạ môn toán dưới 5.0 thì có bị loại không?,Xet_Tuyen_Ho_So
+TS_NLP_0348,FAQ,sinh viên bị tai nạn giao thông phải nghỉ học điều trị dài ngày có được hoàn tiền học phí học kỳ đó không?,Hoc_Phi
+TS_NLP_0848,Fanpage,"ad ơi, trường mình có [DIA_CHI], tây ninh không cảm ơn trường nhiều.",Khac_Gop_Y
+TS_NLP_1080,Hotline,"nhà em ở [DIA_CHI], huyện củ chi, tp. hồ chí minh, đi học ngành kỹ thuật máy lạnh và điều hòa không khí thì học ở cơ sở nào và có tuyến xe buýt đi qua không nhé!",Ky_Tuc_Xa_Hoc_Bong
+TS_NLP_0688,Fanpage,"dạ em mới tốt nghiệp lớp 9 ở [DIA_CHI], tp.hcm, đăng ký ngành quản trị kinh doanh có được miễn học phí theo nghị định 81 không giúp em với.",Hoc_Phi
+TS_NLP_2232,Hotline,"em chào anh chị tư vấn, em đăng ký xét tuyển trực tuyến tối đa được chọn mấy nguyện vọng trên một hồ sơ với ạ.",Xet_Tuyen_Ho_So
+TS_NLP_2226,Hotline,"thầy cô cho em hỏi: em lỡ tải nhầm ảnh học bạ bị mờ, giờ muốn bổ sung lại minh chứng cho hồ sơ của phạmminhthu98@gmail.com thì làm sao nhé!",Xet_Tuyen_Ho_So
+TS_NLP_0175,Fanpage,nếu em đã hoàn thành chương trình học nhưng chưa đạt chuẩn đầu ra ngoại ngữ (tin học) thì nhà trường giải quyết thế nào?,Nganh_Dao_Tao
+TS_NLP_0479,Hotline,có học bổng nào tài trợ tiền mua dụng cụ nấu ăn (bộ dao bếp chuyên dụng) cho sinh viên ngành kỹ thuật chế biến món ăn không?,Ky_Tuc_Xa_Hoc_Bong
+TS_NLP_0836,FAQ,"cho mình hỏi chút ạ, nhà em ở [DIA_CHI], quận 12, đi học ngành hướng dẫn du lịch thì học ở cơ sở nào và có tuyến xe buýt đi qua không nhé!",Ky_Tuc_Xa_Hoc_Bong
+TS_NLP_1799,FAQ,"ad ơi, trường mình có ký túc xá cho sinh viên ở tỉnh xa lên học tại cơ sở củ chi không ạ với ạ.",Ky_Tuc_Xa_Hoc_Bong
+TS_NLP_0147,FAQ,thời gian tự học của sinh viên cao đẳng nghề được tính như thế nào trong hệ thống tín chỉ?,Hoc_Phi
+TS_NLP_1396,Fanpage,"cho mình hỏi chút ạ, cho hỏi mức học phí ngành thiết kế đồ họa hệ trung cấp 9+ hiện tại như thế nào nhé!",Hoc_Phi
+TS_NLP_1264,Fanpage,"chào trường, em tên [TEN], email dỗgiahuy44@gmail.com, em quên mật khẩu đăng nhập cổng tra cứu hồ sơ nhờ hỗ trợ cấp lại giúp em với.",Khac_Gop_Y
+TS_NLP_1028,Fanpage,"cho mình hỏi chút ạ, em là [TEN], sđt [SDT], gia đình thuộc diện hộ cận nghèo thì có được hỗ trợ học bổng gì không nhé!",Ky_Tuc_Xa_Hoc_Bong
+TS_NLP_2312,FAQ,"cho mình hỏi chút ạ, tốt nghiệp thcs năm nay thì nộp hồ sơ vào ngành quản trị du lịch mice theo hình thức nào giúp em với.",Xet_Tuyen_Ho_So
+TS_NLP_0360,FAQ,"thẻ học nghề của bộ đội xuất ngũ bị rách, mất góc thì có dùng để nộp học phí được không?",Hoc_Phi
+TS_NLP_1045,Hotline,"thầy cô cho em hỏi: trường mình có [DIA_CHI], củ chi không?",Khac_Gop_Y
+TS_NLP_1891,Fanpage,"ad ơi, thời hạn nộp hồ sơ xét tuyển đợt này đến ngày nào thì chốt danh sách vậy thầy cô?",Xet_Tuyen_Ho_So
+TS_NLP_0754,FAQ,"thầy cô cho em hỏi: khi nào trường công bố kết quả trúng tuyển và gửi giấy báo nhập học về địa chỉ [DIA_CHI], long an?",Xet_Tuyen_Ho_So
+TS_NLP_0924,FAQ,"ad ơi, em lỡ tải nhầm ảnh học bạ bị mờ, giờ muốn bổ sung lại minh chứng cho hồ sơ của võthịkimoanh51@gmail.com thì làm sao cảm ơn trường nhiều.",Xet_Tuyen_Ho_So
+TS_NLP_0381,Fanpage,sinh viên có được dùng tiền vay vốn tín dụng sinh viên để mua xe máy đi học không?,Hoc_Phi
+TS_NLP_1887,Hotline,học xong ngành thiết kế trang web tại trường cao đẳng bách nghệ ra trường có được giới thiệu việc làm không với ạ.,Nganh_Dao_Tao
+TS_NLP_1354,Fanpage,"chào anh chị tư vấn viên, cho em hỏi địa chỉ chính xác các cơ sở của trường sau sáp nhập cảm ơn trường nhiều.",Khac_Gop_Y
+TS_NLP_2012,Fanpage,"ad ơi, web đăng ký xét tuyển bị lỗi không tải được file ảnh cccd của số [CCCD], nhờ admin kiểm tra cảm ơn trường nhiều.",Khac_Gop_Y
+TS_NLP_0338,Fanpage,tiền điện sử dụng điều hòa tại giảng đường lý thuyết sinh viên có phải đóng thêm không?,Hoc_Phi
+TS_NLP_0385,FAQ,tiền phạt do tự ý làm mất thẻ sinh viên và xin cấp lại thẻ mới là bao nhiêu?,Hoc_Phi
+TS_NLP_2227,Hotline,lệ phí xét tuyển hồ sơ trực tuyến là bao nhiêu và chuyển khoản qua số tài khoản nào với ạ.,Hoc_Phi
+TS_NLP_2007,Fanpage,"chào trường, nhà em ở [DIA_CHI], huyện củ chi, tp. hồ chí minh, đi học ngành điện công nghiệp thì học ở cơ sở nào và có tuyến xe buýt đi qua không?",Ky_Tuc_Xa_Hoc_Bong
+TS_NLP_0810,Hotline,trường cao đẳng bách nghệ tp.hcm hiện nay có đào tạo ngành kế toán doanh nghiệp không ạ cảm ơn trường nhiều.,Nganh_Dao_Tao
+TS_NLP_1914,FAQ,"thầy cô cho em hỏi: em lỡ tải nhầm ảnh học bạ bị mờ, giờ muốn bổ sung lại minh chứng cho hồ sơ của trầnthịbíchngọc11@gmail.com thì làm sao?",Xet_Tuyen_Ho_So
+TS_NLP_0060,FAQ,một trường cao đẳng có thể áp dụng cùng lúc bao nhiêu phương thức xét tuyển trong một năm?,Xet_Tuyen_Ho_So
+TS_NLP_0004,FAQ,các trường nghề hiện nay xét tuyển chủ yếu bằng phương thức nào?,Xet_Tuyen_Ho_So
+TS_NLP_2261,Hotline,thầy cô cho em hỏi: tốt nghiệp thcs năm nay thì nộp hồ sơ vào ngành quản trị du lịch mice theo hình thức nào nhé!,Xet_Tuyen_Ho_So
+TS_NLP_1745,Hotline,thầy cô cho em hỏi: học xong ngành quản trị nhà hàng tại trường cao đẳng bách nghệ ra trường có được giới thiệu việc làm không ạ.,Nganh_Dao_Tao
+TS_NLP_2244,Hotline,tốt nghiệp thcs năm nay thì nộp hồ sơ vào ngành tin học ứng dụng theo hình thức nào cảm ơn trường nhiều.,Xet_Tuyen_Ho_So
+TS_NLP_0639,FAQ,"chào trường, em tên [TEN], cccd [CCCD], em đã nộp hồ sơ online ngành kế toán doanh nghiệp nhờ trường kiểm tra giúp.",Xet_Tuyen_Ho_So
+TS_NLP_1991,Fanpage,"em tên [TEN], sđt [SDT], muốn hỏi thủ tục làm hồ sơ cấp bù miễn giảm học phí nđ 81 khi nhập học với ạ.",Hoc_Phi
+TS_NLP_0197,FAQ,bằng tốt nghiệp trung cấp nghề có thời hạn sử dụng trong bao lâu để làm hồ sơ học liên thông?,Xet_Tuyen_Ho_So
+TS_NLP_1535,Fanpage,thầy cô cho em hỏi: xét tuyển học bạ ngành điện công nghiệp hệ cao đẳng cần chuẩn bị những giấy tờ gì nhé!,Xet_Tuyen_Ho_So
+TS_NLP_0217,FAQ,mức vay vốn tối đa của chương trình tín dụng học sinh sinh viên hiện nay là bao nhiêu?,Hoc_Phi
+TS_NLP_0107,FAQ,học liên thông từ cao đẳng lên đại học mất thời gian bao lâu?,Hoc_Phi
+TS_NLP_0484,Fanpage,"sinh viên mồ côi cha, mẹ đi bước nữa và không chu cấp kinh phí học tập thì có được xét giảm học phí không?",Hoc_Phi
+TS_NLP_0715,Fanpage,"em tên [TEN], email trịnhbảotram44@gmail.com, em quên mật khẩu đăng nhập cổng tra cứu hồ sơ nhờ hỗ trợ cấp lại.",Khac_Gop_Y
+TS_NLP_0769,Hotline,cho em hỏi chương trình học của ngành quản trị du lịch mice gồm những môn chuyên ngành nào?,Nganh_Dao_Tao
+TS_NLP_0575,Fanpage,dạ thời hạn nộp hồ sơ xét tuyển đợt này đến ngày nào thì chốt danh sách vậy thầy cô nhé!,Xet_Tuyen_Ho_So
+TS_NLP_0339,FAQ,học sinh hệ trung cấp 9+ thi đỗ tốt nghiệp thpt loại giỏi được trường nghề thưởng học bổng ra sao?,Hoc_Phi
