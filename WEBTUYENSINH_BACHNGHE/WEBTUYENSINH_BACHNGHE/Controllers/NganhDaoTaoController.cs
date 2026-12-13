@@ -53,6 +53,25 @@ namespace WEBTUYENSINH_BACHNGHE.Controllers
                 TempData["ThongBaoYeuCauDangNhap"] = "Vui lòng Đăng ký tài khoản hoặc Đăng nhập để thực hiện Nộp hồ sơ";
                 return RedirectToAction("Index", "Home");
             }
+            //Bảo vệ thêm trên nút "Đăng ký xét tuyển ngành này"
+            if (Session["ThiSinhID"] != null)
+            {
+                int thiSinhId = System.Convert.ToInt32(Session["ThiSinhID"]);
+                var hoSoDaNop = db.Set<HoSoTuyenSinh>()
+                    .Where(h => h.ThiSinhID == thiSinhId
+                             && h.TrangThaiHoSo.TenTrangThai != "Từ chối"
+                             && h.TrangThaiHoSo.TenTrangThai != "Hủy")
+                    .Select(h => new { h.HoSoID, h.MaHoSo, TenDot = h.DotTuyenSinh.TenDot, TenTrangThai = h.TrangThaiHoSo.TenTrangThai })
+                    .FirstOrDefault();
+
+                if (hoSoDaNop != null)
+                {
+                    TempData["ThongBaoTrungHoSo"] = $"Bạn đã nộp hồ sơ mã [{hoSoDaNop.MaHoSo}] tại [{hoSoDaNop.TenDot}] (Trạng thái: {hoSoDaNop.TenTrangThai}). Mỗi thí sinh chỉ được nộp 01 bộ hồ sơ duy nhất.";
+                    TempData["HoSoDaNopID"] = hoSoDaNop.HoSoID;
+                    TempData["TrangThaiHoSoDaNop"] = hoSoDaNop.TenTrangThai;
+                    return RedirectToAction("HoSoCuaToi", "HoSoTuyenSinh");
+                }
+            }
 
             // Đã đăng nhập -> Chuyển hướng sang trang NopHoSo.cshtml (kèm nganhId để chọn sẵn ngành nếu hỗ trợ)
             if (id.HasValue)

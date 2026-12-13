@@ -2,86 +2,154 @@
 @{
     ViewBag.Title = "Hồ sơ Tuyển sinh của tôi";
     Layout = "~/Views/Shared/_LayoutAdmin.cshtml";
+    bool daCoHoSo = ViewBag.DaCoHoSo ?? false;
+    var hoSoHienCo = ViewBag.HoSoHienCo as WEBTUYENSINH_BACHNGHE.Models.HoSoTuyenSinh;
 }
 
 <div class="container py-4">
-    <div class="d-flex justify-content-between align-items-center mb-3">
-        <h4 class="fw-bold text-primary mb-0">HỒ SƠ TUYỂN SINH CỦA THÍ SINH: @Session["HoTen"]</h4>
-        <a href="@Url.Action("NopHoSo")" class="btn btn-primary">+ Nộp hồ sơ đợt mới</a>
+    <!-- Thanh tiêu đề và nút Nộp hồ sơ (tự động khóa nếu đã nộp 1 đợt)-->
+    @*<div class="d-flex justify-content-between align-items-center mb-3 gap-2">
+            <h4 class="fw-bold text-primary mb-0">HỒ SƠ TUYỂN SINH CỦA THÍ SINH: @Session["HoTen"]</h4>
+            <a href="@Url.Action("NopHoSo")" class="btn btn-primary">+ Nộp hồ sơ đợt mới</a>
+        </div>*@
+
+    <div class="d-flex flex-wrap justify-content-between align-items-center mb-3 gap-2">
+        <div>
+            <h4 class="fw-bold text-primary mb-0">HỒ SƠ ĐĂNG KÝ XÉT TUYỂN CỦA TÔI</h4>
+            <small class="text-muted">Mỗi thí sinh được nộp 01 bộ hồ sơ trực tuyến (tối đa 03 nguyện vọng)</small>
+        </div>
+
+        @if (!daCoHoSo)
+        {
+            <a href="@Url.Action("NopHoSo", "HoSoTuyenSinh")" class="btn btn-primary fw-bold shadow-sm">
+                + Nộp hồ sơ xét tuyển mới
+            </a>
+        }
+        else
+        {
+            <span class="d-inline-block" tabindex="0" title="Bạn đã có hồ sơ đang hiệu lực, không thể nộp thêm đợt mới">
+                <button type="button" class="btn btn-secondary fw-semibold" disabled>
+                    🔒 Đã nộp hồ sơ (Khóa nộp đợt mới)
+                </button>
+            </span>
+        }
     </div>
+
+    <!-- Thông báo chặn khi thí sinh cố gắng truy cập trang NopHoSo cho đợt mới -->
+    @if (TempData["ThongBaoTrungHoSo"] != null)
+    {
+        int? hoSoCuId = TempData["HoSoDaNopID"] as int?;
+        string trangThaiCu = TempData["TrangThaiHoSoDaNop"] as string ?? "";
+
+        <div class="alert alert-warning border-warning shadow-sm mb-4" role="alert">
+            <div class="d-flex flex-wrap justify-content-between align-items-center gap-3">
+                <div>
+                    <h6 class="alert-heading fw-bold text-danger mb-1">⚠️ Không thể đăng ký nộp hồ sơ đợt mới</h6>
+                    <p class="mb-0 text-dark">@TempData["ThongBaoTrungHoSo"]</p>
+                </div>
+                <div class="d-flex gap-2">
+                    @if (hoSoCuId.HasValue && (trangThaiCu == "Mới đăng ký" || trangThaiCu == "Cần bổ sung"))
+                    {
+                        <a href="@Url.Action("BoSungHoSo", "HoSoTuyenSinh", new { id = hoSoCuId.Value })" class="btn btn-warning btn-sm fw-bold">
+                            ✏️ Chỉnh sửa / Bổ sung hồ sơ đã nộp
+                        </a>
+                    }
+                    <a href="#danh-sach-ho-so" class="btn btn-outline-dark btn-sm fw-semibold">
+                        Xem chi tiết bên dưới ↓
+                    </a>
+                </div>
+            </div>
+        </div>
+    }
 
     @if (TempData["Success"] != null)
     {
         <div class="alert alert-success">@TempData["Success"]</div>
     }
 
-    @if (!Model.Any())
+    @if (TempData["Error"] != null)
     {
-        <div class="alert alert-info">Bạn chưa có bộ hồ sơ nào trên hệ thống. Hãy bấm <strong>Nộp hồ sơ đợt mới</strong> để đăng ký.</div>
+        <div class="alert alert-danger">@TempData["Error"]</div>
     }
-    else
-    {
-        foreach (var hs in Model)
+
+    <!-- Danh sách hồ sơ hiện có của thí sinh -->
+    <div id="danh-sach-ho-so">
+        @if (Model == null || !Model.Any())
         {
-            var lePhi = hs.LePhiTuyenSinhs.FirstOrDefault();
-            <div class="card shadow-sm mb-4">
-                <div class="card-header d-flex justify-content-between align-items-center bg-light">
-                    <div>
-                        <strong>Mã hồ sơ: <span class="text-primary">@hs.MaHoSo</span></strong> — @hs.DotTuyenSinh.TenDot
-                        <span class="text-muted small ms-2">(Nộp ngày: @hs.NgayNopHoSo.ToString("dd/MM/yyyy HH:mm"))</span>
-                    </div>
-                    <span class="badge bg-@hs.TrangThaiHoSo.MauHienThi fs-6">@hs.TrangThaiHoSo.TenTrangThai</span>
-                </div>
-                <div class="card-body">
-                    @if (!string.IsNullOrEmpty(hs.NoiDungPhanHoi))
-                    {
-                        <div class="alert alert-warning py-2">
-                            <strong>Phản hồi từ Hội đồng tuyển sinh:</strong> @hs.NoiDungPhanHoi
-                        </div>
-                    }
-
-                    <table class="table table-bordered table-sm align-middle mb-2">
-                        <thead class="table-secondary">
-                            <tr>
-                                <th style="width:90px">Thứ tự</th>
-                                <th>Ngành đào tạo</th>
-                                <th>Trình độ</th>
-                                <th>Tổ hợp xét tuyển</th>
-                                <th>Trạng thái nguyện vọng</th>
-                            </tr>
-                        </thead>
-                        <tbody>
-                            @foreach (var nv in hs.NguyenVongDangKies.OrderBy(x => x.ThuTuNguyenVong))
-                            {
-                                <tr>
-                                    <td class="text-center fw-bold">NV @nv.ThuTuNguyenVong</td>
-                                    <td>@nv.NganhDaoTao.MaNganh - @nv.NganhDaoTao.TenNganh</td>
-                                    <td>@nv.NganhDaoTao.TrinhDoDaoTao</td>
-                                    <td>@nv.ToHopXetTuyen.MaToHop</td>
-                                    <td><span class="fw-semibold">@nv.TrangThaiNguyenVong</span></td>
-                                </tr>
-                            }
-                        </tbody>
-                    </table>
-
-                    <div class="small text-muted">
-                        <strong>Lệ phí xét tuyển:</strong>
-                        @(lePhi != null ? $"{lePhi.SoTien:N0} VNĐ - Trạng thái: {lePhi.TrangThaiThanhToan} (Mã GD: {lePhi.MaGiaoDich})" : "Chưa khởi tạo")
-                    </div>
-                    <div class="mt-3 d-flex gap-2">
-                        @if (hs.TrangThaiHoSo.TenTrangThai == "Mới đăng ký" || hs.TrangThaiHoSo.TenTrangThai == "Cần bổ sung")
-                        {
-                            <a href="@Url.Action("BoSungHoSo", "HoSoTuyenSinh", new { id = hs.HoSoID })" class="btn btn-sm btn-warning fw-semibold">
-                                ✏️ Bổ sung minh chứng / Sửa điểm
-                            </a>
-                        }
-                        <a href="@Url.Action("ThanhToanMoPhong", "LePhi", new { hoSoId = hs.HoSoID })" class="btn btn-sm btn-outline-primary fw-semibold">
-                            💳 Chi tiết & Thanh toán lệ phí
-                        </a>
-                    </div>
-
+            <div class="card shadow-sm border-0 p-4 text-center bg-light">
+                <p class="text-muted mb-3">Bạn chưa nộp hồ sơ xét tuyển nào trên hệ thống.</p>
+                <div>
+                    <a href="@Url.Action("NopHoSo", "HoSoTuyenSinh")" class="btn btn-primary fw-bold">
+                        Bắt đầu nộp hồ sơ ngay
+                    </a>
                 </div>
             </div>
         }
-    }
+        else
+        {
+            foreach (var hs in Model)
+            {
+                var bangCap = hs.BangCapDiemSoes.FirstOrDefault();
+                var lePhi = hs.LePhiTuyenSinhs.FirstOrDefault();
+
+                <div class="card shadow-sm mb-4 border-primary">
+                    <div class="card-header bg-primary text-white d-flex flex-wrap justify-content-between align-items-center">
+                        <span class="fw-bold">Mã hồ sơ: @hs.MaHoSo — @hs.DotTuyenSinh.TenDot</span>
+                        <span class="badge bg-@hs.TrangThaiHoSo.MauHienThi fs-6">@hs.TrangThaiHoSo.TenTrangThai</span>
+                    </div>
+                    <div class="card-body">
+                        <div class="row g-3 mb-3">
+                            <div class="col-md-4">
+                                <small class="text-muted d-block">Ngày nộp hồ sơ</small>
+                                <strong>@hs.NgayNopHoSo.ToString("dd/MM/yyyy HH:mm")</strong>
+                            </div>
+                            <div class="col-md-4">
+                                <small class="text-muted d-block">Điểm trung bình xét tuyển</small>
+                                <strong class="text-danger fs-5">@(bangCap?.DiemTrungBinhCong?.ToString("0.00") ?? "Chưa cập nhật")</strong>
+                            </div>
+                            <div class="col-md-4">
+                                <small class="text-muted d-block">Lệ phí xét tuyển (30.000 VNĐ)</small>
+                                <span class="badge @(lePhi?.TrangThaiThanhToan == "Đã thanh toán" ? "bg-success" : "bg-warning text-dark")">
+                                    @(lePhi?.TrangThaiThanhToan ?? "Chờ xác nhận")
+                                </span>
+                            </div>
+                        </div>
+
+                        @if (!string.IsNullOrEmpty(hs.NoiDungPhanHoi))
+                        {
+                            <div class="alert alert-info py-2 small mb-3">
+                                <strong>Phản hồi từ Hội đồng Tuyển sinh:</strong> @hs.NoiDungPhanHoi
+                            </div>
+                        }
+
+                        <h6 class="fw-bold text-secondary">Danh sách Nguyện vọng đã đăng ký:</h6>
+                        <ul class="list-group list-group-flush mb-3">
+                            @foreach (var nv in hs.NguyenVongDangKies.OrderBy(x => x.ThuTuNguyenVong))
+                            {
+                                <li class="list-group-item d-flex justify-content-between align-items-center px-0">
+                                    <span>
+                                        <span class="badge bg-dark me-2">NV @nv.ThuTuNguyenVong</span>
+                                        <strong>@nv.NganhDaoTao.TenNganh</strong> (@nv.NganhDaoTao.TrinhDoDaoTao) — Tổ hợp: <code>@nv.ToHopXetTuyen.MaToHop</code>
+                                    </span>
+                                    <span class="badge bg-light text-dark border">@nv.TrangThaiNguyenVong</span>
+                                </li>
+                            }
+                        </ul>
+
+                        <div class="d-flex flex-wrap gap-2">
+                            @if (hs.TrangThaiHoSo.TenTrangThai == "Mới đăng ký" || hs.TrangThaiHoSo.TenTrangThai == "Cần bổ sung")
+                            {
+                                <a href="@Url.Action("BoSungHoSo", "HoSoTuyenSinh", new { id = hs.HoSoID })" class="btn btn-sm btn-warning fw-semibold">
+                                    ✏️ Bổ sung minh chứng / Sửa điểm
+                                </a>
+                            }
+                            <a href="@Url.Action("ThanhToanMoPhong", "LePhi", new { hoSoId = hs.HoSoID })" class="btn btn-sm btn-outline-primary fw-semibold">
+                                💳 Chi tiết &amp; Thanh toán lệ phí
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            }
+        }
+    </div>
 </div>

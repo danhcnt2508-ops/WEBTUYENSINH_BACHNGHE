@@ -254,6 +254,8 @@
     <Content Include="Content\bootstrap.min.css" />
     <Content Include="Content\bootstrap.rtl.css" />
     <Content Include="Content\bootstrap.rtl.min.css" />
+    <Content Include="Content\Images\LoiThe\loithe_01.jpg" />
+    <Content Include="Content\Images\LoiThe\loithe_3.jpg" />
     <Content Include="Content\Images\Nganh\bao_tri_va_sua_chua_o_to_tc.jpg" />
     <Content Include="Content\Images\Nganh\cat_got_kim_loai_cd.jpg" />
     <Content Include="Content\Images\Nganh\cat_got_kim_loai_tc.jpg" />

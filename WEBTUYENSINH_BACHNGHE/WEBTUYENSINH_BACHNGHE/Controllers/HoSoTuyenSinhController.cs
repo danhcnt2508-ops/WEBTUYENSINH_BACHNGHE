@@ -16,67 +16,160 @@ namespace WEBTUYENSINH_BACHNGHE.Controllers
         private readonly WEBTUYENSINH_BACHNGHEEntities db = new WEBTUYENSINH_BACHNGHEEntities();
 
         // =========================================================================
+        // HÀM HỖ TRỢ: KIỂM TRA THÍ SINH ĐÃ NỘP HỒ SƠ Ở ĐỢT NÀO CHƯA (13.12.26)
+        // =========================================================================
+        private HoSoTuyenSinh LayHoSoHienCoCuaThiSinh(int thiSinhId)
+        {
+            return db.Set<HoSoTuyenSinh>()
+                     .Include(h => h.DotTuyenSinh)
+                     .Include(h => h.TrangThaiHoSo)
+                     .Where(h => h.ThiSinhID == thiSinhId
+                              && h.TrangThaiHoSo.TenTrangThai != "Từ chối"
+                              && h.TrangThaiHoSo.TenTrangThai != "Hủy")
+                     .OrderByDescending(h => h.NgayNopHoSo)
+                     .FirstOrDefault();
+        }
+
+        // =========================================================================
         // LUỒNG A: DÀNH CHO THÍ SINH (NỘP HỒ SƠ 1-3 NGUYỆN VỌNG & XEM TIẾN ĐỘ)
         // =========================================================================
+        //bỏ đoạn sau (13.12.26)
+        //[HttpGet]
+        //[RbacAuthorize("DangKy_HoSo_NguyenVong", PermissionAction.View)]
+        //public ActionResult HoSoCuaToi()
+        //{
+        //    if (Session["ThiSinhID"] == null)
+        //    {
+        //        return RedirectToAction("DanhSachDuyet");
+        //    }
 
+        //    int thiSinhId = Convert.ToInt32(Session["ThiSinhID"]);
+        //    var dsHoSo = db.Set<HoSoTuyenSinh>()
+        //                   .Include(h => h.DotTuyenSinh)
+        //                   .Include(h => h.TrangThaiHoSo)
+        //                   .Include(h => h.NguyenVongDangKies.Select(nv => nv.NganhDaoTao))
+        //                   .Include(h => h.NguyenVongDangKies.Select(nv => nv.ToHopXetTuyen))
+        //                   .Include(h => h.BangCapDiemSoes)
+        //                   .Include(h => h.LePhiTuyenSinhs)
+        //                   .Where(h => h.ThiSinhID == thiSinhId)
+        //                   .OrderByDescending(h => h.NgayNopHoSo)
+        //                   .ToList();
+
+        //    return View(dsHoSo);
+        //}
+
+        // =========================================================================
+        // TRANG QUẢN LÝ HỒ SƠ CỦA TÔI (TRUYỀN CỜ KHÓA NÚT NỘP MỚI NẾU ĐÃ CÓ HỒ SƠ)
+        // =========================================================================
         [HttpGet]
         [RbacAuthorize("DangKy_HoSo_NguyenVong", PermissionAction.View)]
         public ActionResult HoSoCuaToi()
         {
             if (Session["ThiSinhID"] == null)
             {
-                return RedirectToAction("DanhSachDuyet");
+                return RedirectToAction("Login", "Account");
             }
 
             int thiSinhId = Convert.ToInt32(Session["ThiSinhID"]);
-            var dsHoSo = db.Set<HoSoTuyenSinh>()
-                           .Include(h => h.DotTuyenSinh)
-                           .Include(h => h.TrangThaiHoSo)
-                           .Include(h => h.NguyenVongDangKies.Select(nv => nv.NganhDaoTao))
-                           .Include(h => h.NguyenVongDangKies.Select(nv => nv.ToHopXetTuyen))
-                           .Include(h => h.BangCapDiemSoes)
-                           .Include(h => h.LePhiTuyenSinhs)
-                           .Where(h => h.ThiSinhID == thiSinhId)
-                           .OrderByDescending(h => h.NgayNopHoSo)
-                           .ToList();
+            var danhSachHoSo = db.Set<HoSoTuyenSinh>()
+                                 .Include(h => h.DotTuyenSinh)
+                                 .Include(h => h.TrangThaiHoSo)
+                                 .Include(h => h.BangCapDiemSoes)
+                                 .Include(h => h.NguyenVongDangKies.Select(nv => nv.NganhDaoTao))
+                                 .Include(h => h.NguyenVongDangKies.Select(nv => nv.ToHopXetTuyen))
+                                 .Include(h => h.LePhiTuyenSinhs)
+                                 .Where(h => h.ThiSinhID == thiSinhId)
+                                 .OrderByDescending(h => h.NgayNopHoSo)
+                                 .ToList();
 
-            return View(dsHoSo);
+            var hoSoHienCo = LayHoSoHienCoCuaThiSinh(thiSinhId);
+            ViewBag.DaCoHoSo = (hoSoHienCo != null);
+            ViewBag.HoSoHienCo = hoSoHienCo;
+
+            return View(danhSachHoSo);
         }
 
+        //bỏ đoạn sau (13.12.26)
+        //[HttpGet]
+        //[RbacAuthorize("DangKy_HoSo_NguyenVong", PermissionAction.Create)]
+        //public ActionResult NopHoSo(int? nganhId)
+        //{
+
+        //    if (Session["ThiSinhID"] == null)
+        //    {
+        //        TempData["Error"] = "Chỉ tài khoản Thí sinh mới được thực hiện nộp hồ sơ trực tuyến tại màn hình này.";
+        //        return RedirectToAction("DanhSachDuyet");
+        //    }
+
+        //    LoadDropdownDanhMuc();
+        //    //bỏ code này chèn vào đoạn dưới trước return View để thử nghiệm tự động chọn ds ngành khi bấm Đăng ký xét tuyển ngành này từ trang thông tin chi tiết ngành
+        //    // Lấy danh sách ngành đang tuyển sinh
+        //    var dsNganh = db.NganhDaoTaos
+        //        .Where(n => n.TrangThai == "Đang tuyển sinh")
+        //        .OrderBy(n => n.TenNganh)
+        //        .Select(n => new
+        //        {
+        //            n.NganhID,
+        //            TenHienThi = n.TenNganh + " (" + n.TrinhDoDaoTao + ")"
+        //        })
+        //        .ToList();
+
+        //    // Lưu lại nganhId được truyền từ trang ChiTiet để View sử dụng
+        //    ViewBag.SelectedNganhId = nganhId;
+
+        //    // Truyền selectedValue = nganhId trực tiếp vào SelectList cho Nguyện vọng 1
+        //    ViewBag.NganhID_NV1 = new SelectList(dsNganh, "NganhID", "TenHienThi", nganhId);
+        //    //ViewBag.NganhID_NV2 = new SelectList(dsNganh, "NganhID", "TenHienThi");
+        //    //ViewBag.NganhID_NV3 = new SelectList(dsNganh, "NganhID", "TenHienThi");
+
+        //    return View();
+        //}
+
+        // =========================================================================
+        // GET: /HoSoTuyenSinh/NopHoSo - CHẶN MỞ FORM NẾU ĐÃ NỘP HỒ SƠ 1 ĐỢT
+        // =========================================================================
         [HttpGet]
         [RbacAuthorize("DangKy_HoSo_NguyenVong", PermissionAction.Create)]
         public ActionResult NopHoSo(int? nganhId)
         {
-            
             if (Session["ThiSinhID"] == null)
             {
-                TempData["Error"] = "Chỉ tài khoản Thí sinh mới được thực hiện nộp hồ sơ trực tuyến tại màn hình này.";
-                return RedirectToAction("DanhSachDuyet");
+                TempData["ThongBaoYeuCauDangNhap"] = "Vui lòng Đăng ký tài khoản hoặc Đăng nhập để thực hiện Nộp hồ sơ";
+                return RedirectToAction("Index", "Home");
             }
 
-            LoadDropdownDanhMuc();
-            //bỏ code này chèn vào đoạn dưới trước return View để thử nghiệm tự động chọn ds ngành khi bấm Đăng ký xét tuyển ngành này từ trang thông tin chi tiết ngành
-            // Lấy danh sách ngành đang tuyển sinh
-            var dsNganh = db.NganhDaoTaos
-                .Where(n => n.TrangThai == "Đang tuyển sinh")
-                .OrderBy(n => n.TenNganh)
-                .Select(n => new
-                {
-                    n.NganhID,
-                    TenHienThi = n.TenNganh + " (" + n.TrinhDoDaoTao + ")"
-                })
-                .ToList();
+            int thiSinhId = Convert.ToInt32(Session["ThiSinhID"]);
 
-            // Lưu lại nganhId được truyền từ trang ChiTiet để View sử dụng
-            ViewBag.SelectedNganhId = nganhId;
+            // Kiểm tra quy tắc 1 thí sinh chỉ nộp tối đa 1 bộ hồ sơ
+            var hoSoDaNop = LayHoSoHienCoCuaThiSinh(thiSinhId);
+            if (hoSoDaNop != null)
+            {
+                TempData["ThongBaoTrungHoSo"] = $"Bạn đã nộp hồ sơ mã [{hoSoDaNop.MaHoSo}] tại [{hoSoDaNop.DotTuyenSinh.TenDot}] (Trạng thái: {hoSoDaNop.TrangThaiHoSo.TenTrangThai}). Theo quy chế tuyển sinh, mỗi thí sinh chỉ được nộp 01 bộ hồ sơ và không được đăng ký thêm ở đợt tuyển sinh mới.";
+                TempData["HoSoDaNopID"] = hoSoDaNop.HoSoID;
+                TempData["MaHoSoDaNop"] = hoSoDaNop.MaHoSo;
+                TempData["TrangThaiHoSoDaNop"] = hoSoDaNop.TrangThaiHoSo.TenTrangThai;
+                return RedirectToAction("HoSoCuaToi");
+            }
 
-            // Truyền selectedValue = nganhId trực tiếp vào SelectList cho Nguyện vọng 1
-            ViewBag.NganhID_NV1 = new SelectList(dsNganh, "NganhID", "TenHienThi", nganhId);
-            //ViewBag.NganhID_NV2 = new SelectList(dsNganh, "NganhID", "TenHienThi");
-            //ViewBag.NganhID_NV3 = new SelectList(dsNganh, "NganhID", "TenHienThi");
+            // Nạp danh mục cho form nộp hồ sơ mới
+            ViewBag.DotTuyenSinhList = new SelectList(
+                db.Set<DotTuyenSinh>().Where(d => d.TrangThai == "Đang mở").ToList(),
+                "DotTuyenSinhID", "TenDot");
+
+            ViewBag.NganhList = new SelectList(
+                db.Set<NganhDaoTao>().Where(n => n.TrangThai == "Đang tuyển sinh")
+                  .OrderBy(n => n.TrinhDoDaoTao).ThenBy(n => n.TenNganh)
+                  .Select(n => new { n.NganhID, TenHienThi = n.MaNganh + " - " + n.TenNganh + " (" + n.TrinhDoDaoTao + ")" })
+                  .ToList(),
+                "NganhID", "TenHienThi", nganhId);
+
+            ViewBag.ToHopList = new SelectList(
+                db.Set<ToHopXetTuyen>().ToList(),
+                "ToHopID", "MaToHop");
 
             return View();
         }
+
 
         [HttpPost]
         [ValidateAntiForgeryToken]
@@ -94,8 +187,26 @@ namespace WEBTUYENSINH_BACHNGHE.Controllers
             HttpPostedFileBase FileCCCDSau,
             HttpPostedFileBase FileBangTotNghiep)
         {
-            int thiSinhId = Convert.ToInt32(Session["ThiSinhID"]);
             int taiKhoanId = Convert.ToInt32(Session["TaiKhoanID"]);
+            //cập nhật 13.12.26
+            if (Session["ThiSinhID"] == null)
+            {
+                return RedirectToAction("Login", "Account");
+            }
+
+            int thiSinhId = Convert.ToInt32(Session["ThiSinhID"]);
+
+            // Chặn tuyệt đối trường hợp thí sinh gửi request POST trực tiếp để tạo hồ sơ thứ 2
+            var hoSoDaNop = LayHoSoHienCoCuaThiSinh(thiSinhId);
+            if (hoSoDaNop != null)
+            {
+                TempData["ThongBaoTrungHoSo"] = $"Không thể lưu hồ sơ mới! Bạn đã có hồ sơ mã [{hoSoDaNop.MaHoSo}] nộp tại [{hoSoDaNop.DotTuyenSinh.TenDot}] (Trạng thái: {hoSoDaNop.TrangThaiHoSo.TenTrangThai}).";
+                TempData["HoSoDaNopID"] = hoSoDaNop.HoSoID;
+                TempData["MaHoSoDaNop"] = hoSoDaNop.MaHoSo;
+                TempData["TrangThaiHoSoDaNop"] = hoSoDaNop.TrangThaiHoSo.TenTrangThai;
+                return RedirectToAction("HoSoCuaToi");
+            }
+
 
             // 1. Kiểm tra ràng buộc tối đa 1 hồ sơ / 1 đợt tuyển sinh
             bool daNopDotNay = db.Set<HoSoTuyenSinh>()
