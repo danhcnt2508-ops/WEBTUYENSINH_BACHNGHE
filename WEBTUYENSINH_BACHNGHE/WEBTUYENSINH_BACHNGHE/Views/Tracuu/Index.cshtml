@@ -1,130 +1,181 @@
-﻿@model IEnumerable<WEBTUYENSINH_BACHNGHE.Models.HoSoTuyenSinh>
+﻿@model WEBTUYENSINH_BACHNGHE.Controllers.TraCuuKetQuaViewModel
+
 @{
-    ViewBag.Title = "Tra cứu Kết quả & Tiến độ Hồ sơ Tuyển sinh";
+    ViewBag.Title = "Tra cứu Hồ sơ & Kết quả Xét tuyển";
     Layout = "~/Views/Shared/_LayoutAdmin.cshtml";
 }
 
 <div class="container py-5">
-    <div class="row justify-content-center mb-4">
-        <div class="col-lg-8">
-            <div class="card shadow border-0">
-                <div class="card-header bg-primary text-white text-center py-3">
-                    <h4 class="mb-1 fw-bold">TRA CỨU HỒ SƠ & KẾT QUẢ XÉT TUYỂN</h4>
-                    <small>Nhập Mã hồ sơ (VD: HS20260001) hoặc Số CCCD (VD: 079208001234) để kiểm tra trực tuyến</small>
+    <div class="row justify-content-center">
+        <div class="col-lg-9">
+            <!-- Card Form Tra cứu Khóa kép (BR-07) -->
+            <div class="card shadow-sm border-0 rounded-4 mb-4">
+                <div class="card-header bg-primary text-white rounded-top-4 py-3 px-4">
+                    <h4 class="fw-bold mb-1">TRA CỨU HỒ SƠ &amp; KẾT QUẢ XÉT TUYỂN</h4>
+                    <small class="opacity-75">
+                        Bảo mật tra cứu khóa kép: Vui lòng cung cấp chính xác đồng thời Mã hồ sơ và Số CCCD.
+                    </small>
                 </div>
                 <div class="card-body p-4">
-                    @using (Html.BeginForm("Index", "TraCuu", FormMethod.Get, new { @class = "row g-2" }))
+                    @using (Html.BeginForm("Index", "TraCuu", FormMethod.Post, new { autocomplete = "off" }))
                     {
-                        <div class="col-md-9">
-                            <input type="text" name="tuKhoa" value="@ViewBag.TuKhoa" class="form-control form-control-lg"
-                                   placeholder="Nhập Mã hồ sơ hoặc Số CCCD 12 số..." required />
-                        </div>
-                        <div class="col-md-3">
-                            <button type="submit" class="btn btn-primary btn-lg w-100 fw-bold">🔍 Tra cứu</button>
+                        @Html.AntiForgeryToken()
+
+                        <div class="row g-3 align-items-end">
+                            <div class="col-md-5">
+                                <label for="maHoSo" class="form-label fw-semibold">
+                                    Mã hồ sơ <span class="text-danger">*</span>
+                                </label>
+                                <input type="text"
+                                       id="maHoSo"
+                                       name="maHoSo"
+                                       value="@ViewBag.MaHoSo"
+                                       class="form-control form-control-lg"
+                                       placeholder="Ví dụ: HS2026TEST01"
+                                       required />
+                            </div>
+
+                            <div class="col-md-5">
+                                <label for="soCCCD" class="form-label fw-semibold">
+                                    Số CCCD (12 chữ số) <span class="text-danger">*</span>
+                                </label>
+                                <input type="text"
+                                       id="soCCCD"
+                                       name="soCCCD"
+                                       value="@ViewBag.SoCCCD"
+                                       class="form-control form-control-lg"
+                                       placeholder="Ví dụ: 079207900001"
+                                       pattern="\d{12}"
+                                       maxlength="12"
+                                       title="Số CCCD phải gồm đúng 12 chữ số"
+                                       required />
+                            </div>
+
+                            <div class="col-md-2 d-grid">
+                                <button type="submit" class="btn btn-primary btn-lg fw-bold">
+                                    Tra cứu
+                                </button>
+                            </div>
                         </div>
                     }
-
-                    <div class="mt-2 small text-muted">
-                        Gợi ý mã kiểm thử nhanh: <code>HS20260001</code> (Đã trúng tuyển NV1) | <code>HS20260002</code> (Trúng tuyển NV2) | <code>HS20260004</code> (Cần bổ sung)
-                    </div>
                 </div>
             </div>
+
+            <!-- Alert cảnh báo khi thiếu/sai định dạng hoặc không khớp khóa kép -->
+            @if (ViewBag.ErrorMessage != null)
+            {
+                <div class="alert alert-danger border-danger shadow-sm d-flex align-items-center gap-2 mb-4" role="alert">
+                    <span class="fs-5">⚠️</span>
+                    <div>
+                        <strong>Không thể tra cứu:</strong> @ViewBag.ErrorMessage
+                    </div>
+                </div>
+            }
+
+            <!-- Card hiển thị kết quả tra cứu khi khớp cả 2 khóa -->
+            @if (Model != null)
+            {
+                <div class="card shadow-sm border-primary rounded-4 overflow-hidden">
+                    <div class="card-header bg-light border-bottom d-flex flex-wrap justify-content-between align-items-center gap-2 py-3 px-4">
+                        <div>
+                            <h5 class="fw-bold text-primary mb-0">MÃ HỒ SƠ: @Model.MaHoSo</h5>
+                            <small class="text-muted">@Model.TenDot</small>
+                        </div>
+                        <span class="badge bg-@Model.MauHienThi fs-6 px-3 py-2">
+                            @Model.TenTrangThai
+                        </span>
+                    </div>
+
+                    <div class="card-body p-4">
+                        <!-- Thông tin thí sinh (đã che PII nhạy cảm) -->
+                        <h6 class="fw-bold text-uppercase text-secondary mb-3">1. Thông tin thí sinh</h6>
+                        <div class="row g-3 mb-4">
+                            <div class="col-md-4">
+                                <small class="text-muted d-block">Họ và tên</small>
+                                <strong class="fs-6">@Model.HoTen</strong>
+                            </div>
+                            <div class="col-md-4">
+                                <small class="text-muted d-block">Ngày sinh</small>
+                                <strong>@(Model.NgaySinh.HasValue ? Model.NgaySinh.Value.ToString("dd/MM/yyyy") : "Chưa cập nhật")</strong>
+                            </div>
+                            <div class="col-md-4">
+                                <small class="text-muted d-block">Ngày nộp hồ sơ</small>
+                                <strong>@Model.NgayNopHoSo.HasValue ? Model.NgayNopHoSo.Value.ToString("dd/MM/yyyy HH:mm")</strong>
+                            </div>
+                            <div class="col-md-4">
+                                <small class="text-muted d-block">Số CCCD (đã bảo mật)</small>
+                                <code class="fs-6 text-dark">@Model.SoCCCDDaChe</code>
+                            </div>
+                            <div class="col-md-4">
+                                <small class="text-muted d-block">Số điện thoại (đã bảo mật)</small>
+                                <code class="fs-6 text-dark">@Model.SoDienThoaiDaChe</code>
+                            </div>
+                            <div class="col-md-4">
+                                <small class="text-muted d-block">Điểm trung bình xét tuyển</small>
+                                <strong class="text-danger fs-5">
+                                    @(Model.DiemTrungBinhCong.HasValue ? Model.DiemTrungBinhCong.Value.ToString("0.00") : "Chưa cập nhật")
+                                </strong>
+                            </div>
+                        </div>
+
+                        <!-- Tình trạng lệ phí -->
+                        <h6 class="fw-bold text-uppercase text-secondary mb-2">2. Tình trạng lệ phí xét tuyển</h6>
+                        <div class="d-flex flex-wrap align-items-center gap-3 p-3 bg-light rounded-3 mb-4">
+                            <span>
+                                Mức lệ phí: <strong>@string.Format("{0:N0}", Model.SoTienLePhi) VNĐ</strong>
+                            </span>
+                            <span class="badge @(Model.TrangThaiThanhToan == "Đã thanh toán" ? "bg-success" : (Model.TrangThaiThanhToan == "Chờ xác nhận" ? "bg-warning text-dark" : "bg-secondary"))">
+                                @Model.TrangThaiThanhToan
+                            </span>
+                        </div>
+
+                        <!-- Phản hồi từ Hội đồng Tuyển sinh (nếu có) -->
+                        @if (!string.IsNullOrWhiteSpace(Model.NoiDungPhanHoi))
+                        {
+                            <div class="alert alert-info py-2 px-3 mb-4">
+                                <strong>Phản hồi từ Hội đồng Tuyển sinh:</strong> @Model.NoiDungPhanHoi
+                            </div>
+                        }
+
+                        <!-- Danh sách nguyện vọng & kết quả xét tuyển -->
+                        <h6 class="fw-bold text-uppercase text-secondary mb-3">3. Danh sách nguyện vọng &amp; kết quả xét tuyển</h6>
+                        <div class="table-responsive">
+                            <table class="table table-bordered table-hover align-middle mb-0">
+                                <thead class="table-primary">
+                                    <tr>
+                                        <th class="text-center" style="width: 90px;">Ưu tiên</th>
+                                        <th style="width: 120px;">Mã ngành</th>
+                                        <th>Tên ngành đào tạo</th>
+                                        <th style="width: 120px;">Trình độ</th>
+                                        <th class="text-center" style="width: 90px;">Tổ hợp</th>
+                                        <th class="text-center" style="width: 180px;">Kết quả</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    @foreach (var nv in Model.DanhSachNguyenVong)
+                                    {
+                                        string nvBadgeClass = nv.TrangThaiNguyenVong == "Trúng tuyển"
+                                            ? "bg-success"
+                                            : (nv.TrangThaiNguyenVong == "Không đạt điều kiện" ? "bg-danger" : "bg-light text-dark border");
+                                        <tr>
+                                            <td class="text-center">
+                                                <span class="badge bg-dark">NV @nv.ThuTuNguyenVong</span>
+                                            </td>
+                                            <td><code>@nv.MaNganh</code></td>
+                                            <td class="fw-semibold">@nv.TenNganh</td>
+                                            <td>@nv.TrinhDoDaoTao</td>
+                                            <td class="text-center"><code>@nv.MaToHop</code></td>
+                                            <td class="text-center">
+                                                <span class="badge @nvBadgeClass">@nv.TrangThaiNguyenVong</span>
+                                            </td>
+                                        </tr>
+                                    }
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            }
         </div>
     </div>
-
-    @if (ViewBag.ThongBao != null)
-    {
-        <div class="alert alert-warning text-center col-lg-8 mx-auto">@ViewBag.ThongBao</div>
-    }
-
-    @if (Model != null && Model.Any())
-    {
-        foreach (var hs in Model)
-        {
-            var lePhi = hs.LePhiTuyenSinhs.FirstOrDefault();
-            var diemSo = hs.BangCapDiemSoes.FirstOrDefault();
-
-            <div class="card shadow-sm mb-4 col-lg-10 mx-auto border-primary">
-                <div class="card-header bg-light d-flex justify-content-between align-items-center">
-                    <div>
-                        <span class="fw-bold fs-5 text-primary">Mã hồ sơ: @hs.MaHoSo</span>
-                        <span class="ms-2 text-muted">(@hs.DotTuyenSinh.TenDot)</span>
-                    </div>
-                    <span class="badge bg-@hs.TrangThaiHoSo.MauHienThi fs-6 px-3 py-2">@hs.TrangThaiHoSo.TenTrangThai</span>
-                </div>
-                <div class="card-body">
-                    <div class="row mb-3">
-                        <div class="col-md-6">
-                            <p class="mb-1"><strong>Họ tên thí sinh:</strong> @hs.ThiSinh.HoTen</p>
-                            <p class="mb-1"><strong>Ngày sinh:</strong> @hs.ThiSinh.NgaySinh.ToString("dd/MM/yyyy") | <strong>Giới tính:</strong> @hs.ThiSinh.GioiTinh</p>
-                            <p class="mb-0"><strong>Ngày nộp hồ sơ:</strong> @hs.NgayNopHoSo.ToString("dd/MM/yyyy HH:mm") (@hs.KieuNopHoSo)</p>
-                        </div>
-                        <div class="col-md-6">
-                            <p class="mb-1">
-                                <strong>Điểm xét tuyển:</strong>
-                                @(diemSo != null ? $"{diemSo.DiemTrungBinhCong} điểm ({diemSo.LoaiBangCap})" : "Đang cập nhật")
-                            </p>
-                            <p class="mb-0">
-                                <strong>Lệ phí xét tuyển:</strong>
-                                @if (lePhi != null)
-                                {
-                                    <span class="badge @(lePhi.TrangThaiThanhToan == "Đã thanh toán" ? "bg-success" : "bg-warning text-dark")">
-                                        @lePhi.TrangThaiThanhToan (@lePhi.SoTien.ToString("N0") VNĐ)
-                                    </span>
-                                }
-                                else
-                                {
-                                    <span class="text-muted">Chưa có giao dịch</span>
-                                }
-                            </p>
-                        </div>
-                    </div>
-
-                    @if (!string.IsNullOrEmpty(hs.NoiDungPhanHoi))
-                    {
-                        <div class="alert alert-info py-2">
-                            <strong>Thông báo từ Hội đồng Tuyển sinh:</strong> @hs.NoiDungPhanHoi
-                        </div>
-                    }
-
-                    <h6 class="fw-bold text-dark mt-3">Chi tiết Kết quả Nguyện vọng Đăng ký:</h6>
-                    <table class="table table-bordered table-sm align-middle mb-0">
-                        <thead class="table-primary">
-                            <tr>
-                                <th class="text-center" style="width:90px">Thứ tự</th>
-                                <th>Mã ngành</th>
-                                <th>Tên ngành đào tạo</th>
-                                <th>Trình độ</th>
-                                <th>Tổ hợp</th>
-                                <th>Trạng thái xét tuyển</th>
-                            </tr>
-                        </thead>
-                        <tbody>
-                            @foreach (var nv in hs.NguyenVongDangKies.OrderBy(x => x.ThuTuNguyenVong))
-                            {
-                                bool isTrungTuyen = nv.TrangThaiNguyenVong == "Trúng tuyển";
-                                <tr class="@(isTrungTuyen ? "table-success fw-bold" : "")">
-                                    <td class="text-center">NV @nv.ThuTuNguyenVong</td>
-                                    <td>@nv.NganhDaoTao.MaNganh</td>
-                                    <td>@nv.NganhDaoTao.TenNganh</td>
-                                    <td>@nv.NganhDaoTao.TrinhDoDaoTao</td>
-                                    <td>@nv.ToHopXetTuyen.MaToHop</td>
-                                    <td>
-                                        @if (isTrungTuyen)
-                                        {
-                                            <span class="badge bg-success">🎉 Trúng tuyển</span>
-                                        }
-                                        else
-                                        {
-                                            <span>@nv.TrangThaiNguyenVong</span>
-                                        }
-                                    </td>
-                                </tr>
-                            }
-                        </tbody>
-                    </table>
-                </div>
-            </div>
-        }
-    }
 </div>
