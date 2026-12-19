@@ -1,128 +1,202 @@
-# WEBTUYENSINH_BACHNGHE
-Lưu trữ mã nguồn đề tài WEBTUYENSINH_BACHNGHE - môn học Thực tập ngành
-# HỆ THỐNG SỐ HÓA QUY TRÌNH TIẾP NHẬN HỒ SƠ TUYỂN SINH, TRỢ LÝ TƯ VẤN VÀ PHÂN LOẠI PHẢN HỒI THÍ SINH (MỨC 1 - THỰC TẬP NGÀNH)
+# HỆ THỐNG SỐ HÓA QUY TRÌNH TIẾP NHẬN HỒ SƠ TUYỂN SINH, XÂY DỰNG TRỢ LÝ TƯ VẤN VÀ PHÂN LOẠI PHẢN HỒI THÍ SINH BẰNG NLP KẾT HỢP ONTOLOGY VÀ RAG TẠI TRƯỜNG CAO ĐẲNG BÁCH NGHỆ TP. HỒ CHÍ MINH
 
-**Đơn vị áp dụng:** Trường Cao đẳng Bách Nghệ TP. Hồ Chí Minh  
-**Người thực hiện:** Trần Mộng Danh (MSSV: 25TH2534)  
-**Giảng viên hướng dẫn:** TS. Phạm Thị Thu Thúy – Khoa Công nghệ Thông tin, Trường Đại học Nha Trang  
-
----
-
-## 1. Tổng quan & Mục tiêu Giai đoạn Mức 1
-
-Dự án giải quyết bài toán số hóa quy trình tiếp nhận hồ sơ trực tuyến (**1 bộ hồ sơ – tối đa 03 nguyện vọng**) thay thế quy trình thủ công trên giấy/Excel, đồng thời tích hợp dịch vụ **NLP Baseline** tự động phân loại thắc mắc của thí sinh để giảm tải cho cán bộ tuyển sinh.
-
-Tuân thủ nguyên tắc **"Kế thừa tối thượng" (Single Source of Truth & Loose Coupling)** từ Giảng viên hướng dẫn:
-* **Phạm vi Mức 1:** Hoàn thiện 100% hệ thống Web nghiệp vụ chạy thực tế, chuẩn hóa/ẩn danh hóa dữ liệu PII và huấn luyện mô hình NLP Baseline có đánh giá thực nghiệm.
-* **Sẵn sàng cho Mức 2:** Thiết kế kiến trúc module/API tách biệt và tạo sẵn 3 bảng khung chờ trong CSDL (`TriThucOntology`, `TaiLieuRAG_VectorMeta`, `LichSuDanhGiaAI`) để nâng cấp lên **PhoBERT + Admissions Ontology + RAG** ở Chuyên đề tốt nghiệp mà không phải viết lại hệ thống từ đầu.
+> **Đề tài Thực tập ngành – Mức 1 (Nền tảng lõi & Tích hợp NLP Microservice)**  
+> **Đơn vị áp dụng:** Trường Cao đẳng Bách Nghệ TP.HCM  
+> **Sinh viên thực hiện:** Trần Mộng Danh (`25TH2534`)  
+> **Giảng viên hướng dẫn:** TS. Phạm Thị Thu Thúy  
+> **Thời gian thực hiện:** 09/2026 – 12/2026
 
 ---
 
-## 2. Kiến trúc Hệ thống & Cấu trúc Thư mục
+## 1. Tổng quan bài toán & Phạm vi
 
-Hệ thống được tổ chức theo kiến trúc **Loose Coupling** gồm 2 module chạy độc lập và giao tiếp qua RESTful API:
+Trong mùa cao điểm tuyển sinh, bộ phận tư vấn thường xuyên quá tải trước lượng lớn câu hỏi lặp lại từ thí sinh qua nhiều kênh (FAQ website, Fanpage, Hotline), đồng thời việc quản lý hồ sơ thủ công dễ phát sinh sai sót, nộp trùng hồ sơ và khó theo dõi trạng thái xử lý theo thời gian thực.
+
+Đề tài xây dựng **Hệ thống Quản lý Tuyển sinh Trực tuyến tích hợp AI** theo hướng **kết nối lỏng (Loose Coupling)** giữa cổng nghiệp vụ web và dịch vụ suy luận NLP:
+
+* **Phạm vi Mức 1 (Đã hoàn thành):**
+  * Cổng tuyển sinh trực tuyến cho thí sinh (xem ngành đào tạo, nộp hồ sơ trực tuyến, thanh toán lệ phí mô phỏng, tra cứu trạng thái bằng khóa kép, gửi câu hỏi tư vấn).
+  * Phân hệ quản trị & xét tuyển cho cán bộ (phân quyền RBAC, duyệt hồ sơ, lưu vết kiểm toán Audit Log, Dashboard KPI, đánh giá phản hồi AI theo cơ chế *Human-in-the-loop*).
+  * Microservice AI/NLP sử dụng **TF-IDF + Linear SVM** để phân loại tự động 5 nhóm ý định câu hỏi, ẩn danh PII trước khi xử lý và kích hoạt cơ chế **Fallback** khi độ tin cậy thấp.
+* **Định hướng mở rộng Mức 2 (Kế thừa nguyên vẹn CSDL):**
+  * Nâng cấp sang mô hình ngôn ngữ chuyên sâu tiếng Việt (`PhoBERT-base-v2`), tích hợp **Admissions Ontology**, **RAG + ChromaDB** và trích dẫn căn cứ quy chế (`DieuKhoanQuyCheRef`) mà không làm phá vỡ cấu trúc CSDL và luồng nghiệp vụ lõi của Mức 1.
+
+---
+
+## 2. Kiến trúc hệ thống & Cấu trúc thư mục
+
+### 2.1. Công nghệ sử dụng
+
+| Tầng | Công nghệ | Vai trò chính |
+| :--- | :--- | :--- |
+| **Web Portal** | ASP.NET MVC 5 (.NET Framework 4.8) | Xử lý nghiệp vụ tuyển sinh, giao diện thí sinh & cán bộ |
+| **ORM** | Entity Framework 6 (Database-First / Code mapping) | Ánh xạ và thao tác an toàn với SQL Server |
+| **Cơ sở dữ liệu** | SQL Server 2019 / 2022 | Lưu trữ 21 bảng chuẩn 3NF, ràng buộc cứng, Trigger, Stored Procedure |
+| **AI/NLP Microservice** | Python FastAPI + scikit-learn + joblib | Tiền xử lý ẩn danh PII, trích xuất TF-IDF, suy luận Linear SVM qua REST API |
+| **Giao tiếp liên dịch vụ** | HTTP REST/JSON (`POST /predict`, `GET /health`) | Đảm bảo kiến trúc Loose Coupling giữa .NET và Python |
+
+### 2.2. Cấu trúc thư mục dự án
 
 ```text
-DoAn_TuyenSinh_BachNghe/
-│
-├── WEBTUYENSINH_BACHNGHE/              # [Module 1] Web Portal (ASP.NET MVC 5 / .NET 4.8)
-│   ├── WEBTUYENSINH_BACHNGHE.slnx
-│   └── WEBTUYENSINH_BACHNGHE/
-│       ├── Controllers/                # Account, HoSoTuyenSinh, TuVan, Dashboard
-│       ├── Models/                     # Entity Framework 6 ánh xạ 21 bảng SQL Server
-│       ├── Views/                      # Giao diện Razor & Dashboard KPI
-│       └── Web.config                  # Cấu hình kết nối SQL Server & FastAPI BaseUrl
-│
-├── AI_Microservice_FastAPI/            # [Module 2] AI NLP Microservice (Python 3.10+ / FastAPI)
-│   ├── artifacts/                      # Mô hình đóng gói từ Notebook 03
-│   │   ├── vectorizer.joblib           # TfidfVectorizer (n-gram 1-2)
-│   │   └── model_baseline.joblib       # Mô hình chiến thắng: Linear SVM (Calibrated)
-│   ├── text_preprocessor.py            # Chuẩn hóa Unicode NFC & Ẩn danh 5 thẻ PII
-│   ├── main.py                         # Endpoints: GET /health, POST /predict
-│   ├── requirements.txt                # Danh sách thư viện cố định phiên bản
-│   └── .env.example                    # Cấu hình ngưỡng tin cậy (CONFIDENCE_THRESHOLD=0.60)
-│
-├── NLP_Pipeline_Notebooks/             # [Module 3] Quy trình Khoa học Dữ liệu & Huấn luyện ML
-│   ├── 01_data_audit.ipynb             # Kiểm toán dữ liệu thô (2.500 mẫu)
-│   ├── 02_preprocess_anonymize.ipynb   # Ẩn danh PII, khử trùng lặp & chia Stratified 70/15/15
-│   ├── 03_train_baseline.ipynb         # Huấn luyện & so sánh Logistic Regression vs Linear SVM
-│   └── 04_evaluate.ipynb               # Đánh giá tập Test, Confusion Matrix & Error Analysis
-│
-└── Database_Docs/                      # [Module 4] Cơ sở dữ liệu & Tài liệu Thiết kế
-    ├── schema_21_tables.sql            # Script khởi tạo 21 bảng SQL Server chuẩn 3NF
-    └── SRS_BFD_UseCase_DFD_ERD.pdf     # Bộ tài liệu phân tích thiết kế & Data Dictionary
+TuyenSinhAI_Muc1/
+├── TuyenSinhWeb/                        # Ứng dụng Web ASP.NET MVC 5 (.NET 4.8)
+│   ├── Controllers/                     # Đầy đủ 10 Controllers nghiệp vụ & quản trị
+│   │   ├── HomeController.cs            # Trang chủ, thông tin chung & thống kê truy cập
+│   │   ├── AccountController.cs         # Đăng nhập, đăng xuất, quản lý phiên RBAC
+│   │   ├── NganhDaoTaoController.cs     # Danh mục ngành nghề, chỉ tiêu, tổ hợp xét tuyển
+│   │   ├── HoSoTuyenSinhController.cs   # Nộp hồ sơ trực tuyến, kiểm tra ràng buộc trùng
+│   │   ├── LePhiController.cs           # Xác nhận/thanh toán lệ phí mô phỏng (30.000 VNĐ)
+│   │   ├── XetTuyenController.cs        # Tiếp nhận, rà soát và duyệt kết quả xét tuyển
+│   │   ├── TraCuuController.cs          # Tra cứu hồ sơ bằng khóa kép (MaHoSo + SoCCCD)
+│   │   ├── QuanTriController.cs         # Quản lý tài khoản, vai trò, đợt tuyển sinh, Audit Log
+│   │   ├── DashboardController.cs       # Báo cáo KPI tuyển sinh & thống kê phân loại AI
+│   │   └── TuVanController.cs           # Giao tiếp FastAPI /predict, Fallback & đánh giá AI
+│   ├── Filters/
+│   │   └── RbacAuthorizeAttribute.cs    # Bộ lọc kiểm soát phân quyền theo vai trò
+│   ├── Helpers/
+│   │   └── SecurityHelper.cs            # Hỗ trợ bảo mật, kiểm soát truy cập & băm mật khẩu
+│   ├── Models/                          # Thực thể EF6 ánh xạ từ SQL Server (21 bảng)
+│   └── Views/                           # Giao diện Razor cho Thí sinh & Cán bộ
+├── NLP_Service/                         # Microservice AI/NLP (Python FastAPI)
+│   ├── main.py                          # Khởi tạo FastAPI, endpoints /health, /predict, /docs
+│   ├── pii_sanitizer.py                 # Ẩn danh PII (5 thẻ) & bảo toàn Whitelist địa danh
+│   ├── models/                          # File mô hình đã huấn luyện (.joblib)
+│   └── requirements.txt                 # Thư viện Python phụ thuộc
+└── Database/
+    └── schema_sqlserver.sql             # Kịch bản tạo 21 bảng, Constraint, Trigger, SP
 ```
 
 ---
 
-## 3. Các Kết quả Trọng tâm Đã Hoàn Thành
+## 3. Kết quả trọng tâm đã hoàn thành
 
-### A. Phân tích Thiết kế Hệ thống (SRS, RBAC, BFD, Use Case, DFD)
-* **Đặc tả SRS & Ma trận RBAC:** Hoàn thiện yêu cầu chức năng (`FR-01` đến `FR-08`), phi chức năng (`NFR-01` đến `NFR-04`) và phân quyền CRUD chi tiết cho **5 nhóm vai trò**: `Thí sinh`, `Cán bộ Số hóa`, `Cán bộ Duyệt xét tuyển`, `Cán bộ Tư vấn`, và `Quản trị viên (Admin)`.
-* **Mô hình hóa bằng PowerDesigner 16.7:**
-  * **Sơ đồ Phân cấp Chức năng (BFD):** Phân rã 6 phân hệ chính (Quản trị & RBAC, Hồ sơ & Nguyện vọng, Duyệt & Xét tuyển, Lệ phí mô phỏng, Tra cứu & Thống kê, Trợ lý AI & NLP).
-  * **Sơ đồ Use Case:** Mô hình hóa 6 tác nhân (gồm `<<system>> FastAPI_Microservice`), thiết lập đầy đủ quan hệ `<<include>>` (kiểm tra chỉ tiêu, gọi `/predict`, ghi Audit Log) và `<<extend>>` (bổ sung minh chứng khi trạng thái là *Cần bổ sung*).
-  * **Sơ đồ Luồng dữ liệu (DFD):** Đầy đủ DFD Mức Ngữ cảnh, Mức 0 (5 kho dữ liệu `D1–D5`) và Mức 1 chi tiết cho từng tiến trình nghiệp vụ.
+### 3.1. Phân tích & Thiết kế hệ thống (SRS ISO/IEC/IEEE 29148)
+* Đặc tả đầy đủ yêu cầu hệ thống gồm:
+  * **Yêu cầu chức năng:** `FR-01` đến `FR-08`.
+  * **Yêu cầu phi chức năng:** `NFR-01` đến `NFR-04`.
+  * **Quy tắc nghiệp vụ:** `BR-01` đến `BR-12`.
+  * **Ràng buộc kỹ thuật & nghiệp vụ:** `CON-01` đến `CON-06`.
+  * **Giả định & phụ thuộc:** `ASM-01` đến `ASM-06`.
+* Hoàn thiện bộ mô hình phân tích thiết kế: **BFD** (sơ đồ phân cấp chức năng), **Use Case**, **DFD** (Mức Ngữ cảnh, Mức 0 và Mức 1).
 
-### B. Cơ sở Dữ liệu Quan hệ SQL Server (21 Bảng - Chuẩn 3NF)
-Triển khai thành công script `schema_21_tables.sql` chia làm 3 phân hệ rõ ràng, kiểm tra toàn vẹn bằng `DBCC CHECKCONSTRAINTS` đạt **0 lỗi**:
-1. **Nghiệp vụ Tuyển sinh Cốt lõi (9 bảng):** `ThiSinh`, `DotTuyenSinh`, `NganhDaoTao` (49 ngành/nghề thực tế), `ToHopXetTuyen`, `TrangThaiHoSo`, `HoSoTuyenSinh`, `NguyenVongDangKy`, `BangCapDiemSo`, `LePhiTuyenSinh`.
-2. **Quản trị Hệ thống & Audit Log (6 bảng):** `PhongBan`, `CanBo`, `VaiTro`, `TaiKhoan` (mô hình polymorphic tách biệt Cán bộ/Thí sinh), `PhanQuyenChucNang`, `NhatKyHeThong`.
-3. **Hỗ trợ AI, NLP & Bảng chờ Mức 2 (6 bảng):** `HoiThoaiChat`, `TinNhanChiTiet`, `NhanPhanLoaiNLP` (nạp cố định 5 nhãn chuẩn) và **3 bảng khung chờ Mức 2** (`TriThucOntology`, `TaiLieuRAG_VectorMeta`, `LichSuDanhGiaAI`).
-* **Ràng buộc & Tối ưu:** Cài đặt `UNIQUE` (`MaHoSo`, `MaNganh`, `TenDangNhap`, `SoCCCD`, `(HoSoID, ThuTuNguyenVong)`), `CHECK (ThuTuNguyenVong IN (1,2,3))` và đánh `Non-Clustered Index` trên các khóa truy vấn chính (`MaHoSo`, `ThiSinhID`, `DotTuyenSinhID`, `NganhID`).
+### 3.2. Cơ sở dữ liệu SQL Server (21 bảng chuẩn 3NF)
+Thiết kế chia làm 3 nhóm rõ ràng, sẵn sàng mở rộng lên Mức 2 mà không phải tái cấu trúc:
+* **9 bảng nghiệp vụ lõi** (đợt tuyển sinh, ngành đào tạo, thí sinh, hồ sơ, nguyện vọng, lệ phí, kết quả xét tuyển...).
+* **6 bảng quản trị, RBAC & Audit Log** (người dùng, vai trò, phân quyền, nhật ký thay đổi dạng JSON...).
+* **6 bảng AI/NLP & 3 bảng chờ Mức 2** (lịch sử hội thoại/tư vấn, đánh giá AI `LichSuDanhGiaAI`, nhãn ý định và cấu trúc dự phòng cho Ontology/RAG).
 
-### C. Quản trị An toàn Dữ liệu PII & Pipeline Huấn luyện ML Baseline
-* **Bộ Hướng dẫn Gán nhãn (Label Guideline):** Xây dựng quy tắc bao gồm/loại trừ, ví dụ mẫu và quy tắc phân xử ranh giới (Boundary Rules) cho **5 nhãn mục tiêu**: `Hoc_Phi`, `Xet_Tuyen_Ho_So`, `Nganh_Dao_Tao`, `Ky_Tuc_Xa_Hoc_Bong`, `Khac_Gop_Y`.
-* **Quy trình Xử lý & Ẩn danh PII (`01_data_audit` & `02_preprocess_anonymize`):**
-  * Thu thập **2.500 mẫu** câu hỏi thực tế từ FAQ, Fanpage và Hotline.
-  * Áp dụng Regex ẩn danh **778 mẫu** chứa thông tin nhạy cảm sang 5 thẻ chuẩn: `[TEN]`, `[SDT]`, `[CCCD]`, `[EMAIL]`, `[DIA_CHI]`, lưu tách biệt hoàn toàn với CSDL nghiệp vụ.
-  * Khử trùng lặp (loại bỏ 312 mẫu trùng) còn lại **2.188 mẫu sạch duy nhất**, chia tập **Stratified Split 70/15/15** (`Train`: 1.531 | `Val`: 328 | `Test`: 329) đảm bảo không rò rỉ dữ liệu.
-* **Kết quả Thực nghiệm Mô hình Baseline (`03_train_baseline` & `04_evaluate`):**
-  * Trích xuất đặc trưng **TF-IDF (`ngram_range=(1, 2)`, 2.614 đặc trưng)** chỉ fit trên tập Train.
-  * So sánh trên tập Validation: **Linear SVM** đạt **Macro-F1 = 0.9458** (nhỉnh hơn Logistic Regression với Macro-F1 = 0.9429) nên được chọn làm mô hình chính thức.
-  * Đánh giá độc lập trên tập **Test (329 mẫu chưa từng thấy)**:
+**Các cơ chế & ràng buộc nổi bật ở tầng CSDL:**
+* **Khóa toàn vẹn cứng:** Kết hợp `UNIQUE`, `CHECK` và Trigger `trg_ChongNopTrungHoSoTheoDot` để đảm bảo nguyên tắc **1 thí sinh – 1 hồ sơ hiệu lực** trong mỗi đợt tuyển sinh.
+* **Tra cứu khóa kép:** Thí sinh chỉ được xem chi tiết hồ sơ khi cung cấp đồng thời `MaHoSo` + `SoCCCD`.
+* **Thanh toán lệ phí mô phỏng:** Chuẩn hóa mức lệ phí `30.000 VNĐ` phục vụ kiểm thử trọn vẹn luồng nghiệp vụ.
+* **Bộ đếm truy cập thực tế:** Quản lý qua bảng `ThongKeTruyCap` và Stored Procedure `sp_CapNhatVaLayThongKeTruyCap`.
+* **Audit Log JSON:** Ghi vết chi tiết các thao tác thay đổi dữ liệu quan trọng phục vụ truy vết và kiểm toán.
 
-| Chỉ số Đánh giá (Test Set) | Kết quả đạt được |
+### 3.3. Pipeline dữ liệu NLP & Kết quả thực nghiệm
+
+#### Làm sạch dữ liệu & Chia tập (Stratified Split 70/15/15, `random_state=42`)
+
+| Chỉ số | Giá trị | Ghi chú |
+| :--- | :---: | :--- |
+| **Tổng mẫu thô ban đầu** | `2.500` | FAQ: `973` \| Fanpage: `768` \| Hotline: `759` |
+| **Số mẫu được ẩn danh PII** | `661 / 2.500` | Chuẩn hóa sang 5 thẻ `[TEN]`, `[SDT]`, `[CCCD]`, `[EMAIL]`, `[DIA_CHI]` |
+| **Số mẫu trùng lặp bị loại bỏ** | `270` | Lọc trùng sau khi làm sạch và ẩn danh |
+| **Tổng mẫu sạch duy nhất** | `2.230` | Dùng để huấn luyện và đánh giá |
+| **Tập Train / Validation / Test** | `1.561 / 334 / 335` | Tỷ lệ 70% / 15% / 15% (Stratified) |
+| **Số đặc trưng TF-IDF** | `2.635` | Cấu hình `ngram_range=(1, 2)` |
+
+**5 nhãn ý định chuẩn hóa:** `Hoc_Phi`, `Xet_Tuyen_Ho_So`, `Nganh_Dao_Tao`, `Ky_Tuc_Xa_Hoc_Bong`, `Khac_Gop_Y`.
+
+#### So sánh mô hình trên tập Validation (334 mẫu)
+
+| Mô hình | Validation Accuracy | Validation Macro-F1 | Trạng thái |
+| :--- | :---: | :---: | :--- |
+| **Linear SVM** | **`0.9371`** | **`0.9372`** | **Được chọn triển khai** |
+| Logistic Regression | `0.9192` | `0.9177` | Đối chứng |
+
+#### Kết quả đánh giá độc lập của Linear SVM trên tập Test (335 mẫu)
+
+| Chỉ số đánh giá | Kết quả |
 | :--- | :---: |
-| **Accuracy** | **93.31%** |
-| **Macro Precision** | **0.9338** |
-| **Macro Recall** | **0.9338** |
-| **Macro F1-Score** | **0.9332** |
-| **Weighted F1-Score** | **0.9332** |
+| **Accuracy** | **`95.52%` (`0.9552`)** |
+| **Macro Precision** | `0.9554` |
+| **Macro Recall** | `0.9570` |
+| **Macro F1-Score** | **`0.9560`** |
+| **Weighted F1** | `0.9551` |
 
-### D. Tích hợp Web ASP.NET MVC 5, FastAPI Microservice & Dashboard KPI
-* **FastAPI Microservice (`POST /predict`):** Nạp sẵn `vectorizer.joblib` và `model_baseline.joblib`, tiền xử lý đồng bộ Unicode NFC + ẩn danh PII, trả về nhãn dự đoán và điểm tin cậy (`do_tin_cai`) trong thời gian **< 1.5 giây**. Áp dụng ngưỡng tin cậy `0.60` để kích hoạt cờ chuyển cán bộ (`can_chuyen_can_bo = true`) nhằm kiểm soát sai sót.
-* **Tích hợp chịu lỗi (Graceful Degradation) trên ASP.NET MVC 5:** Sử dụng `static readonly HttpClient` kèm cơ chế `try-catch` fallback an toàn về nhãn `Khac_Gop_Y` nếu dịch vụ AI tạm ngắt; tra cứu động `NhanNLPID` theo chuỗi `MaNhan` trước khi lưu vào bảng `TinNhanChiTiet`.
-* **Dashboard KPI:** Hiển thị trực quan tổng số hồ sơ tiếp nhận, tỷ lệ duyệt/trúng tuyển theo ngành (NV1–NV3), tỷ lệ hồ sơ cần bổ sung, thống kê số lượng câu hỏi theo 5 nhãn NLP và tỷ lệ phân loại đúng/sai.
+### 3.4. Tích hợp FastAPI, Bảo mật PII & Human-in-the-loop
+* Cổng Web MVC gửi yêu cầu tới endpoint `POST /predict` kèm văn bản câu hỏi.
+* **Ẩn danh PII thông minh:** Tự động phát hiện và thay thế thông tin cá nhân bằng 5 thẻ chuẩn `[TEN]`, `[SDT]`, `[CCCD]`, `[EMAIL]`, `[DIA_CHI]`, đồng thời **giữ lại Whitelist địa danh** cần thiết cho ngữ cảnh tư vấn.
+* **Ngưỡng Fallback `< 0.60`:** Khi độ tin cậy dự đoán thấp hơn `0.60`, hệ thống tự động gắn cờ chuyển tiếp cho cán bộ tư vấn thay vì trả lời tự động thiếu chắc chắn.
+* **Human-in-the-loop:** Cán bộ kiểm duyệt và hiệu chỉnh nhãn trực tiếp trên bảng `LichSuDanhGiaAI`, tạo nguồn dữ liệu chất lượng cho các vòng huấn luyện lại.
+* **Dashboard KPI:** Trực quan hóa tiến độ hồ sơ, lệ phí, phân bố nhóm câu hỏi và tỷ lệ kích hoạt Fallback theo thời gian thực.
 
 ---
 
-## 4. Hướng dẫn Cài đặt & Khởi chạy Nhanh
+## 4. Tổng hợp kiểm thử (RTM) & Hiệu năng thực tế
 
-### Bước 1: Khởi tạo Cơ sở Dữ liệu SQL Server
-1. Mở SQL Server Management Studio (SSMS 2019/2022).
-2. Mở và thực thi tệp `Database_Docs/schema_21_tables.sql` để tạo CSDL cùng 21 bảng, ràng buộc và dữ liệu danh mục chuẩn.
+### 4.1. Ma trận truy vết yêu cầu & Kịch bản kiểm thử (38 Test Cases)
 
-### Bước 2: Khởi chạy Python FastAPI Microservice (Cổng 8000)
+| Nhóm kiểm thử | Tổng số TC | Trạng thái | Ghi chú |
+| :--- | :---: | :---: | :--- |
+| **Các chức năng Mức 1** | `36` | **36 Pass** | Đạt toàn bộ nghiệp vụ lõi, bảo mật RBAC, ràng buộc DB và tích hợp AI |
+| **Định hướng mở rộng Mức 2** | `02` | **Planned** | `TC-27` và `TC-34` (dành cho PhoBERT/RAG/Ontology ở giai đoạn tiếp theo) |
+| **Tổng cộng** | **`38`** | **36 Pass / 2 Planned** | Không còn lỗi nghiêm trọng mở ở phạm vi Mức 1 |
+
+### 4.2. Chỉ số hiệu năng & độ tin cậy đo thực tế
+
+| Chỉ số | Kết quả đo thực tế | Ngưỡng mục tiêu | Đánh giá |
+| :--- | :---: | :---: | :---: |
+| **Độ trễ API `POST /predict`** | `0.08 – 0.14 giây` | `< 1.50 giây` | Đạt |
+| **Độ trễ Web Portal** | `0.35 – 0.72 giây` | `< 2.00 giây` | Đạt |
+| **Tỷ lệ kích hoạt Fallback đúng** | `94.0%` | Cao & ổn định | Đạt |
+| **Tỷ lệ làm sạch PII** | `100%` | `100%` | Đạt |
+
+---
+
+## 5. Hướng dẫn cài đặt & Khởi chạy nhanh
+
+### 5.1. Thiết lập Cơ sở dữ liệu
+1. Mở SQL Server Management Studio (SSMS) kết nối tới SQL Server 2019/2022.
+2. Chạy script khởi tạo CSDL tại `Database/schema_sqlserver.sql` để tạo đủ 21 bảng, Constraint, Trigger `trg_ChongNopTrungHoSoTheoDot` và Stored Procedure `sp_CapNhatVaLayThongKeTruyCap`.
+
+### 5.2. Khởi chạy Python FastAPI Microservice
 ```bash
-cd AI_Microservice_FastAPI
-python -m venv venv
-venv\Scripts\activate
+cd NLP_Service
 pip install -r requirements.txt
 uvicorn main:app --host 0.0.0.0 --port 8000 --reload
 ```
-* Kiểm tra trạng thái dịch vụ tại: `http://localhost:8000/health`
-* Giao diện kiểm thử Swagger UI tại: `http://localhost:8000/docs`
+* **Swagger UI (tài liệu tương tác):** `http://localhost:8000/docs`
 
-### Bước 3: Khởi chạy Web Portal ASP.NET MVC 5
-1. Mở tệp `WEBTUYENSINH_BACHNGHE/WEBTUYENSINH_BACHNGHE.slnx` bằng **Visual Studio 2022**.
-2. Cập nhật chuỗi kết nối `DefaultConnection` trong `Web.config` trỏ tới instance SQL Server của máy bạn và đảm bảo `FastApiBaseUrl` là `http://localhost:8000`.
-3. Nhấn **F5** (hoặc `Ctrl + F5`) để chạy ứng dụng Web trên IIS Express.
+### 5.3. Kiểm thử nhanh API bằng `curl`
+
+**1. Kiểm tra trạng thái dịch vụ (`GET /health`):**
+```bash
+curl -X GET "http://localhost:8000/health"
+```
+
+**2. Kiểm thử phân loại ý định & ẩn danh PII (`POST /predict`):**
+```bash
+curl -X POST "http://localhost:8000/predict" \
+  -H "Content-Type: application/json" \
+  -d '{"text": "Em là Nguyễn Văn A, SĐT 0901234567 muốn hỏi học phí ngành CNTT tại TP.HCM"}'
+```
+
+### 5.4. Khởi chạy Web Portal ASP.NET MVC 5
+1. Mở solution bằng Visual Studio (hỗ trợ .NET Framework 4.8).
+2. Cập nhật chuỗi kết nối SQL Server và địa chỉ `FastAPI` (`http://localhost:8000`) trong `Web.config`.
+3. Nhấn **F5** để chạy cổng tuyển sinh.
 
 ---
 
-## 5. Lộ trình Kế thừa Lên Mức 2 (Chuyên đề Tốt nghiệp)
-Toàn bộ hạ tầng Mức 1 sẽ được giữ nguyên để mở rộng sang Mức 2 với các đóng góp kỹ thuật chuyên sâu:
-1. Xây dựng **Admissions Ontology (`.owl`)** trên Protégé (10–15 Competency Questions, kiểm thử nhất quán bằng HermiT và truy vấn SPARQL qua RDFLib).
-2. Nâng cấp mô hình phân loại ý định lên **PhoBERT-base-v2 (Fine-tuned)** trên cùng bộ chia `train/val/test` cố định để đối sánh thực nghiệm.
-3. Triển khai **RAG kết hợp Ontology (ChromaDB + LangChain)** trích dẫn điều khoản quy chế (`DieuKhoanQuyCheRef`), cơ chế từ chối chống ảo giác và thực hiện **Ablation Study** 5 thí nghiệm định lượng.
+## 6. Hạn chế hiện tại & Lộ trình nâng cấp Mức 2
+
+### Hạn chế ở Mức 1
+* Mô hình tuyến tính dựa trên **TF-IDF (n-gram)** còn gặp khó khăn với các câu hỏi có nhiều ý định chồng lấn, câu viết tắt tự do hoặc phụ thuộc sâu vào ngữ cảnh quy chế.
+* Cơ chế phản hồi hiện tại dừng ở mức **phân loại ý định + gợi ý câu trả lời mẫu**, chưa tự động sinh câu trả lời có dẫn chiếu điều khoản quy chế.
+
+### Lộ trình nâng cấp Mức 2
+1. Xây dựng **Admissions Ontology** để chuẩn hóa tri thức tuyển sinh (ngành học, điều kiện xét tuyển, tổ hợp, học bổng).
+2. Thay thế hoặc song song hóa bộ phân loại bằng **`PhoBERT-base-v2`** nhằm nắm bắt sâu ngữ nghĩa tiếng Việt.
+3. Tích hợp kiến trúc **RAG (Retrieval-Augmented Generation) + ChromaDB** để truy xuất ngữ cảnh chính xác từ văn bản quy chế.
+4. Bổ sung trường trích dẫn pháp lý/quy chế **`DieuKhoanQuyCheRef`** trong phản hồi tư vấn giúp tăng tính minh bạch và tin cậy.
