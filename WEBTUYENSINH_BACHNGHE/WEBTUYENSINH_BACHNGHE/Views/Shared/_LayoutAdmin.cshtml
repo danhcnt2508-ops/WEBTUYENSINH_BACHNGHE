@@ -236,7 +236,7 @@
         </div>
 
         <!-- Cột 4: Thống kê truy cập -->
-        <div class="footer-group statistic">
+        @*<div class="footer-group statistic">
             <h6>THỐNG KÊ TRUY CẬP</h6>
             <table>
                 <tbody>
@@ -258,7 +258,41 @@
                     </tr>
                 </tbody>
             </table>
+        </div>*@
+        @{ 
+            var appState = HttpContext.Current.Application;
+            int dangOnline = appState["DangOnline"] != null ? Convert.ToInt32(appState["DangOnline"]) : 1;
+            if (dangOnline < 1) { dangOnline = 1; } //đảm bảo luôn >=1 khi chính người dùng đang xem trang
+
+            long homNay = appState["HomNay"] != null ? Convert.ToInt64(appState["HomNay"]) : 0;
+            long homQua = appState["HomQua"] != null ? Convert.ToInt64(appState["HomQua"]) : 0;
+            long tongCong = appState["TongCong"] != null ? Convert.ToInt64(appState["TongCong"]) : 0;
+        }
+        <div class="footer-group statistic">
+            <h6>THỐNG KÊ TRUY CẬP</h6>
+            <table>
+                <tbody>
+                    <tr>
+                        <td class="statistic-1" style="border:none;">Đang online:</td>
+                        <td class="statistic-2" style="border:none; color: #ffeb3b;">@dangOnline</td>
+                    </tr>
+                    <tr>
+                        <td class="statistic-1" style="border:none;">Hôm nay:</td>
+                        <td class="statistic-2" style="border:none; color: #ffeb3b;">@homNay.ToString("N0")</td>
+                    </tr>
+                    <tr>
+                        <td class="statistic-1" style="border:none;">Hôm qua:</td>
+                        <td class="statistic-2" style="border:none; color: #ffeb3b;">@homQua.ToString("N0")</td>
+                    </tr>
+                    <tr>
+                        <td class="statistic-1" style="border:none;">Tổng cộng:</td>
+                        <td class="statistic-2" style="border:none; color: #ffeb3b;">@tongCong.ToString("N0")</td>
+                    </tr>
+                </tbody>
+            </table>
         </div>
+
+
 
     </div>
 </footer>

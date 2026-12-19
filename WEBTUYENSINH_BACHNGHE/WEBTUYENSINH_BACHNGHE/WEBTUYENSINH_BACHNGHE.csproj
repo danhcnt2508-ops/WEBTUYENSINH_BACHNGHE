@@ -361,12 +361,10 @@
     <Content Include="Views\Home\Contact.cshtml" />
     <Content Include="Views\Home\Index.cshtml" />
     <Content Include="Views\Shared\_LayoutAdmin.cshtml" />
-    <Content Include="Views\Shared\_Header.cshtml" />
     <Content Include="Views\Shared\_Hero.cshtml" />
     <Content Include="Views\Shared\_GioiThieu.cshtml" />
     <Content Include="Views\Shared\_NganhDaoTao.cshtml" />
     <Content Include="Views\Shared\_LoiThe.cshtml" />
-    <Content Include="Views\Shared\_DangKy.cshtml" />
     <Content Include="Views\Account\Login.cshtml" />
     <Content Include="Views\Account\AccessDenied.cshtml" />
     <Content Include="Views\HoSoTuyenSinh\NopHoSo.cshtml" />
