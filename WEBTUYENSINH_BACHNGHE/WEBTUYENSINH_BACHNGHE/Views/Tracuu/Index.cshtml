@@ -100,7 +100,7 @@
                             </div>
                             <div class="col-md-4">
                                 <small class="text-muted d-block">Ngày nộp hồ sơ</small>
-                                <strong>@Model.NgayNopHoSo.HasValue ? Model.NgayNopHoSo.Value.ToString("dd/MM/yyyy HH:mm")</strong>
+                                <strong>@(Model.NgayNopHoSo.HasValue ? Model.NgayNopHoSo.Value.ToString("dd/MM/yyyy") : "Chưa cập nhật")</strong>
                             </div>
                             <div class="col-md-4">
                                 <small class="text-muted d-block">Số CCCD (đã bảo mật)</small>
