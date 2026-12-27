@@ -5,6 +5,7 @@ using System.Web;
 using System.Web.Mvc;
 using System.Data.Entity;
 using System.IO;
+using System.Globalization;
 using WEBTUYENSINH_BACHNGHE.Filters;
 using WEBTUYENSINH_BACHNGHE.Helpers;
 using WEBTUYENSINH_BACHNGHE.Models;
@@ -89,42 +90,6 @@ namespace WEBTUYENSINH_BACHNGHE.Controllers
             return View(danhSachHoSo);
         }
 
-        //bỏ đoạn sau (13.12.26)
-        //[HttpGet]
-        //[RbacAuthorize("DangKy_HoSo_NguyenVong", PermissionAction.Create)]
-        //public ActionResult NopHoSo(int? nganhId)
-        //{
-
-        //    if (Session["ThiSinhID"] == null)
-        //    {
-        //        TempData["Error"] = "Chỉ tài khoản Thí sinh mới được thực hiện nộp hồ sơ trực tuyến tại màn hình này.";
-        //        return RedirectToAction("DanhSachDuyet");
-        //    }
-
-        //    LoadDropdownDanhMuc();
-        //    //bỏ code này chèn vào đoạn dưới trước return View để thử nghiệm tự động chọn ds ngành khi bấm Đăng ký xét tuyển ngành này từ trang thông tin chi tiết ngành
-        //    // Lấy danh sách ngành đang tuyển sinh
-        //    var dsNganh = db.NganhDaoTaos
-        //        .Where(n => n.TrangThai == "Đang tuyển sinh")
-        //        .OrderBy(n => n.TenNganh)
-        //        .Select(n => new
-        //        {
-        //            n.NganhID,
-        //            TenHienThi = n.TenNganh + " (" + n.TrinhDoDaoTao + ")"
-        //        })
-        //        .ToList();
-
-        //    // Lưu lại nganhId được truyền từ trang ChiTiet để View sử dụng
-        //    ViewBag.SelectedNganhId = nganhId;
-
-        //    // Truyền selectedValue = nganhId trực tiếp vào SelectList cho Nguyện vọng 1
-        //    ViewBag.NganhID_NV1 = new SelectList(dsNganh, "NganhID", "TenHienThi", nganhId);
-        //    //ViewBag.NganhID_NV2 = new SelectList(dsNganh, "NganhID", "TenHienThi");
-        //    //ViewBag.NganhID_NV3 = new SelectList(dsNganh, "NganhID", "TenHienThi");
-
-        //    return View();
-        //}
-
         // =========================================================================
         // GET: /HoSoTuyenSinh/NopHoSo - CHẶN MỞ FORM NẾU ĐÃ NỘP HỒ SƠ 1 ĐỢT
         // =========================================================================
@@ -179,9 +144,9 @@ namespace WEBTUYENSINH_BACHNGHE.Controllers
             int[] NganhID,
             int[] ToHopID,
             string LoaiBangCap,
-            decimal? DiemTBMMon1,
-            decimal? DiemTBMMon2,
-            decimal? DiemTBMMon3,
+            string DiemTBMMon1,
+            string DiemTBMMon2,
+            string DiemTBMMon3,
             HttpPostedFileBase FileHocBa,
             HttpPostedFileBase FileCCCDTruoc,
             HttpPostedFileBase FileCCCDSau,
@@ -283,23 +248,42 @@ namespace WEBTUYENSINH_BACHNGHE.Controllers
                     }
 
                     // 5. Tính điểm trung bình & Upload file minh chứng vào ~/Uploads/MinhChung/
-                    decimal dtb = 0;
-                    if (LoaiBangCap == "Tốt nghiệp THCS")
+                    //decimal dtb = 0;
+                    //if (LoaiBangCap == "Tốt nghiệp THCS")
+                    //{
+                    //    dtb = Math.Round(((DiemTBMMon1 ?? 0) + (DiemTBMMon2 ?? 0)) / 2m, 2);
+                    //}
+                    //else
+                    //{
+                    //    dtb = Math.Round(((DiemTBMMon1 ?? 0) + (DiemTBMMon2 ?? 0) + (DiemTBMMon3 ?? 0)) / 3m, 2);
+                    //}
+                    //cập nhật cách nhập và tính điểm TB code 261-274
+                    decimal? d1 = ParseDiem(DiemTBMMon1);
+                    decimal? d2 = ParseDiem(DiemTBMMon2);
+                    decimal? d3 = LoaiBangCap == "Tốt nghiệp THCS" ? null : ParseDiem(DiemTBMMon3);
+
+                    if (!d1.HasValue || !d2.HasValue || (LoaiBangCap != "Tốt nghiệp THCS" && !d3.HasValue))
                     {
-                        dtb = Math.Round(((DiemTBMMon1 ?? 0) + (DiemTBMMon2 ?? 0)) / 2m, 2);
+                        ModelState.AddModelError("", "Vui lòng nhập đầy đủ điểm xét tuyển hợp lệ (từ 0 đến 10).");
+                        LoadDropdownDanhMuc();
+                        return View();
                     }
-                    else
-                    {
-                        dtb = Math.Round(((DiemTBMMon1 ?? 0) + (DiemTBMMon2 ?? 0) + (DiemTBMMon3 ?? 0)) / 3m, 2);
-                    }
+
+                    decimal dtb = LoaiBangCap == "Tốt nghiệp THCS"
+                        ? Math.Round((d1.Value + d2.Value) / 2m, 2)
+                        : Math.Round((d1.Value + d2.Value + d3.Value) / 3m, 2);
 
                     var bangCap = new BangCapDiemSo
                     {
                         HoSoID = hoSo.HoSoID,
                         LoaiBangCap = LoaiBangCap,
-                        DiemTBMMon1 = DiemTBMMon1,
-                        DiemTBMMon2 = DiemTBMMon2,
-                        DiemTBMMon3 = LoaiBangCap == "Tốt nghiệp THCS" ? null : DiemTBMMon3,
+                        //DiemTBMMon1 = DiemTBMMon1,
+                        //DiemTBMMon2 = DiemTBMMon2,
+                        //DiemTBMMon3 = LoaiBangCap == "Tốt nghiệp THCS" ? null : DiemTBMMon3,
+                        //DiemTrungBinhCong = dtb,
+                        DiemTBMMon1 = d1,
+                        DiemTBMMon2 = d2,
+                        DiemTBMMon3 = d3,
                         DiemTrungBinhCong = dtb,
                         FileHocBaURL = SaveUploadedFile(FileHocBa, maHoSoMoi + "_hocba"),
                         FileCCCDMatTruocURL = SaveUploadedFile(FileCCCDTruoc, maHoSoMoi + "_cccd_truoc"),
@@ -397,9 +381,9 @@ namespace WEBTUYENSINH_BACHNGHE.Controllers
         public ActionResult BoSungHoSo(
             int hoSoId,
             string LoaiBangCap,
-            decimal? DiemTBMMon1,
-            decimal? DiemTBMMon2,
-            decimal? DiemTBMMon3,
+            string DiemTBMMon1,
+            string DiemTBMMon2,
+            string DiemTBMMon3,
             HttpPostedFileBase FileHocBa,
             HttpPostedFileBase FileCCCDTruoc,
             HttpPostedFileBase FileCCCDSau,
@@ -445,26 +429,42 @@ namespace WEBTUYENSINH_BACHNGHE.Controllers
 
             // 2. Tính lại Điểm trung bình cộng theo bậc bằng cấp
             decimal dtb = 0;
-            if (LoaiBangCap == "Tốt nghiệp THCS")
+            //if (LoaiBangCap == "Tốt nghiệp THCS")
+            //{
+            //    dtb = Math.Round(((DiemTBMMon1 ?? 0) + (DiemTBMMon2 ?? 0)) / 2m, 2);
+            //}
+            //else
+            //{
+            //    dtb = Math.Round(((DiemTBMMon1 ?? 0) + (DiemTBMMon2 ?? 0) + (DiemTBMMon3 ?? 0)) / 3m, 2);
+            //}
+
+            //if (bangCap == null)
+            //{
+            //    bangCap = new BangCapDiemSo { HoSoID = hoSo.HoSoID };
+            //    db.Set<BangCapDiemSo>().Add(bangCap);
+            //}
+
+            decimal? d1 = ParseDiem(DiemTBMMon1);
+            decimal? d2 = ParseDiem(DiemTBMMon2);
+            decimal? d3 = LoaiBangCap == "Tốt nghiệp THCS" ? null : ParseDiem(DiemTBMMon3);
+
+            if (!d1.HasValue || !d2.HasValue || (LoaiBangCap != "Tốt nghiệp THCS" && !d3.HasValue))
             {
-                dtb = Math.Round(((DiemTBMMon1 ?? 0) + (DiemTBMMon2 ?? 0)) / 2m, 2);
-            }
-            else
-            {
-                dtb = Math.Round(((DiemTBMMon1 ?? 0) + (DiemTBMMon2 ?? 0) + (DiemTBMMon3 ?? 0)) / 3m, 2);
+                ModelState.AddModelError("", "Vui lòng nhập đầy đủ điểm xét tuyển hợp lệ (từ 0 đến 10).");
+                LoadDropdownDanhMuc();
+                return View();
             }
 
-            if (bangCap == null)
-            {
-                bangCap = new BangCapDiemSo { HoSoID = hoSo.HoSoID };
-                db.Set<BangCapDiemSo>().Add(bangCap);
-            }
+            dtb = LoaiBangCap == "Tốt nghiệp THCS"
+                ? Math.Round((d1.Value + d2.Value) / 2m, 2)
+                : Math.Round((d1.Value + d2.Value + d3.Value) / 3m, 2);
 
             bangCap.LoaiBangCap = LoaiBangCap;
-            bangCap.DiemTBMMon1 = DiemTBMMon1;
-            bangCap.DiemTBMMon2 = DiemTBMMon2;
-            bangCap.DiemTBMMon3 = LoaiBangCap == "Tốt nghiệp THCS" ? null : DiemTBMMon3;
+            bangCap.DiemTBMMon1 = d1;
+            bangCap.DiemTBMMon2 = d2;
+            bangCap.DiemTBMMon3 = d3;
             bangCap.DiemTrungBinhCong = dtb;
+
 
             // Chỉ ghi đè đường dẫn file nếu thí sinh có tải tệp mới lên
             string newHocBa = SaveUploadedFile(FileHocBa, hoSo.MaHoSo + "_hocba_bs");
@@ -762,6 +762,21 @@ namespace WEBTUYENSINH_BACHNGHE.Controllers
 
             TempData["Success"] = $"Đã cập nhật hồ sơ {hoSo.MaHoSo} từ [{tenTrangThaiCu}] sang [{tenTrangThaiMoi}] và ghi nhận vào Nhật ký hệ thống.";
             return RedirectToAction("ChiTietDuyet", new { id = hoSoId });
+        }
+
+        private decimal? ParseDiem(string raw)
+        {
+            if (string.IsNullOrWhiteSpace(raw)) return null;
+            string normalized = raw.Trim().Replace(",", ".");
+            if (decimal.TryParse(
+                    normalized,
+                    NumberStyles.AllowDecimalPoint | NumberStyles.AllowLeadingSign,
+                    CultureInfo.InvariantCulture,
+                    out decimal value))
+            {
+                return value;
+            }
+            return null;
         }
 
         // =========================================================================
