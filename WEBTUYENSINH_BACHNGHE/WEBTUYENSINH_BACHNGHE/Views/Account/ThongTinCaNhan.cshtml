@@ -24,9 +24,52 @@
 
             <div class="card shadow-sm">
                 <div class="card-body p-4">
-                    @using (Html.BeginForm("ThongTinCaNhan", "Account", FormMethod.Post))
+                    @using (Html.BeginForm("ThongTinCaNhan", "Account", FormMethod.Post, new { enctype = "multipart/form-data", id = "formThongTinCaNhan" }))
                     {
                         @Html.AntiForgeryToken()
+
+                        <!-- Khu vực Ảnh thẻ thí sinh -->
+                        <div class="row g-3 mb-4 pb-3 border-bottom align-items-center">
+                            <div class="col-auto">
+                                @if (!string.IsNullOrEmpty(Model.AnhThe))
+                                {
+                                    <img id="previewAnhThe"
+                                         src="@Url.Content("~" + Model.AnhThe)"
+                                         alt="Ảnh thẻ thí sinh"
+                                         class="img-thumbnail"
+                                         style="width: 115px; height: 150px; object-fit: cover;" />
+                                    <div id="placeholderAnhThe"
+                                         class="d-none align-items-center justify-content-center text-muted border rounded bg-light text-center p-2"
+                                         style="width: 115px; height: 150px; font-size: 0.85rem;">
+                                        Chưa có<br />ảnh thẻ
+                                    </div>
+                                }
+                                else
+                                {
+                                    <img id="previewAnhThe"
+                                         src="#"
+                                         alt="Ảnh thẻ thí sinh"
+                                         class="img-thumbnail d-none"
+                                         style="width: 115px; height: 150px; object-fit: cover;" />
+                                    <div id="placeholderAnhThe"
+                                         class="d-flex align-items-center justify-content-center text-muted border rounded bg-light text-center p-2"
+                                         style="width: 115px; height: 150px; font-size: 0.85rem;">
+                                        Chưa có<br />ảnh thẻ
+                                    </div>
+                                }
+                            </div>
+                            <div class="col">
+                                <label class="form-label fw-semibold mb-1">Ảnh thẻ thí sinh (3x4)</label>
+                                <input type="file"
+                                       id="AnhTheFile"
+                                       name="AnhTheFile"
+                                       accept=".jpg,.jpeg,.png"
+                                       class="form-control" />
+                                <small class="text-muted d-block mt-1">
+                                    Chỉ chấp nhận tệp ảnh <code>.jpg</code>, <code>.jpeg</code>, <code>.png</code> (dung lượng tối đa 5MB).
+                                </small>
+                            </div>
+                        </div>
 
                         <div class="row g-3">
                             <div class="col-md-6">
@@ -35,12 +78,26 @@
                             </div>
                             <div class="col-md-6">
                                 <label class="form-label fw-semibold">Họ và tên *</label>
-                                <input type="text" name="HoTen" class="form-control" value="@Model.HoTen" required />
+                                <input type="text"
+                                       id="HoTen"
+                                       name="HoTen"
+                                       class="form-control"
+                                       value="@Model.HoTen"
+                                       title="Họ và tên chỉ được nhập chữ cái tiếng Việt và khoảng trắng, không được nhập số."
+                                       required />
                             </div>
 
                             <div class="col-md-4">
                                 <label class="form-label fw-semibold">Ngày sinh *</label>
-                                <input type="date" name="NgaySinh" class="form-control" value="@Model.NgaySinh.ToString("yyyy-MM-dd")" required />
+                                <input type="date"
+                                       id="NgaySinh"
+                                       name="NgaySinh"
+                                       class="form-control"
+                                       value="@Model.NgaySinh.ToString("yyyy-MM-dd")"
+                                       min="1900-01-01"
+                                       max="2011-12-31"
+                                       title="Năm sinh gồm 4 chữ số, từ 1900 đến 2011."
+                                       required />
                             </div>
                             <div class="col-md-4">
                                 <label class="form-label fw-semibold">Giới tính *</label>
@@ -56,7 +113,16 @@
 
                             <div class="col-md-12">
                                 <label class="form-label fw-semibold">Số điện thoại liên hệ *</label>
-                                <input type="tel" name="SoDienThoai" class="form-control" value="@Model.SoDienThoai" required />
+                                <input type="tel"
+                                       id="SoDienThoai"
+                                       name="SoDienThoai"
+                                       class="form-control"
+                                       maxlength="15"
+                                       inputmode="numeric"
+                                       pattern="\d+"
+                                       value="@Model.SoDienThoai"
+                                       title="Số điện thoại chỉ được phép nhập các chữ số (0-9)."
+                                       required />
                             </div>
 
                             <div class="col-md-6">
@@ -87,3 +153,102 @@
         </div>
     </div>
 </div>
+
+<script>(function () {
+        var form = document.getElementById('formThongTinCaNhan');
+        var hoTenInput = document.getElementById('HoTen');
+        var ngaySinhInput = document.getElementById('NgaySinh');
+        var sdtInput = document.getElementById('SoDienThoai');
+        var fileInput = document.getElementById('AnhTheFile');
+        var previewImg = document.getElementById('previewAnhThe');
+        var placeholder = document.getElementById('placeholderAnhThe');
+        var isComposing = false;
+
+        // 1. Họ và tên: loại bỏ chữ số nhưng không làm hỏng bộ gõ tiếng Việt (Telex/VNI)
+        function sanitizeHoTen(el) {
+            var cleaned = el.value.replace(/[0-9]/g, '');
+            if (el.value !== cleaned) {
+                el.value = cleaned;
+            }
+        }
+        hoTenInput.addEventListener('compositionstart', function () { isComposing = true; });
+        hoTenInput.addEventListener('compositionend', function () {
+            isComposing = false;
+            sanitizeHoTen(this);
+        });
+        hoTenInput.addEventListener('input', function () {
+            if (!isComposing) sanitizeHoTen(this);
+        });
+        hoTenInput.addEventListener('blur', function () { sanitizeHoTen(this); });
+
+        // 2. Số điện thoại: chỉ cho phép nhập số tự nhiên (0-9)
+        sdtInput.addEventListener('input', function () {
+            var cleaned = this.value.replace(/\D/g, '');
+            if (this.value !== cleaned) {
+                this.value = cleaned;
+            }
+        });
+
+        // 3. Ngày sinh: kiểm tra năm sinh đúng 4 chữ số (1900 - 2011)
+        function validateNgaySinh() {
+            var val = ngaySinhInput.value;
+            if (!val) return true;
+            var yearStr = val.split('-')[0];
+            var year = parseInt(yearStr, 10);
+            if (yearStr.length !== 4 || isNaN(year) || year < 1900 || year > 2011) {
+                alert('Năm sinh phải gồm đúng 4 chữ số và từ 1900 đến 2011.');
+                ngaySinhInput.focus();
+                return false;
+            }
+            return true;
+        }
+        ngaySinhInput.addEventListener('change', validateNgaySinh);
+
+        // 4. Kiểm tra và xem trước ảnh thẻ
+        fileInput.addEventListener('change', function () {
+            var file = this.files && this.files[0];
+            if (!file) return;
+
+            var allowedExts = /\.(jpg|jpeg|png)$/i;
+            if (!allowedExts.test(file.name)) {
+                alert('Ảnh thẻ chỉ chấp nhận định dạng .jpg, .jpeg hoặc .png.');
+                this.value = '';
+                return;
+            }
+
+            if (file.size > 5 * 1024 * 1024) {
+                alert('Dung lượng ảnh thẻ không được vượt quá 5MB.');
+                this.value = '';
+                return;
+            }
+
+            var reader = new FileReader();
+            reader.onload = function (e) {
+                previewImg.src = e.target.result;
+                previewImg.classList.remove('d-none');
+                placeholder.classList.remove('d-flex');
+                placeholder.classList.add('d-none');
+            };
+            reader.readAsDataURL(file);
+        });
+
+        form.addEventListener('submit', function (e) {
+            sanitizeHoTen(hoTenInput);
+            if (/[0-9]/.test(hoTenInput.value)) {
+                alert('Họ và tên không được chứa chữ số.');
+                hoTenInput.focus();
+                e.preventDefault();
+                return;
+            }
+            if (!validateNgaySinh()) {
+                e.preventDefault();
+                return;
+            }
+            if (!/^\d+$/.test(sdtInput.value.trim())) {
+                alert('Số điện thoại liên hệ chỉ được phép nhập các chữ số tự nhiên (0-9).');
+                sdtInput.focus();
+                e.preventDefault();
+            }
+        });
+    })();
+    </script>

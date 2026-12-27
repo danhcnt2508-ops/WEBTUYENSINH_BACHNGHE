@@ -1,6 +1,8 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.IO;
 using System.Linq;
+using System.Text.RegularExpressions;
 using System.Web;
 using System.Web.Mvc;
 using System.Data.Entity;
@@ -14,6 +16,13 @@ namespace WEBTUYENSINH_BACHNGHE.Controllers
     {
         private readonly WEBTUYENSINH_BACHNGHEEntities db = new WEBTUYENSINH_BACHNGHEEntities();
 
+        // Regex chỉ cho phép chữ cái (bao gồm tiếng Việt có dấu) và khoảng trắng
+        private static readonly Regex HoTenRegex = new Regex(@"^[\p{L}\s]+$", RegexOptions.Compiled);
+        private static readonly string[] AllowedImageExtensions = { ".jpg", ".jpeg", ".png" };
+        private const int MaxImageSizeBytes = 5 * 1024 * 1024; // 5MB
+        private const int MinBirthYear = 1900;
+        private const int MaxBirthYear = 2011; // Tính đến năm 2026 (đủ 15 tuổi trở lên)
+        
         // =========================================================================
         // ĐĂNG NHẬP TÀI KHOẢN
         // =========================================================================
@@ -131,7 +140,7 @@ namespace WEBTUYENSINH_BACHNGHE.Controllers
         [ValidateAntiForgeryToken]
         public ActionResult Register(
             string HoTen,
-            DateTime NgaySinh,
+            DateTime? NgaySinh,
             string GioiTinh,
             string SoCCCD,
             string DanToc,
@@ -154,9 +163,27 @@ namespace WEBTUYENSINH_BACHNGHE.Controllers
                 return View();
             }
 
+            if (cleanHoTen.Any(char.IsDigit) || !HoTenRegex.IsMatch(cleanHoTen))
+            {
+                ViewBag.Error = "Họ và tên chỉ được phép chứa chữ cái (tiếng Việt) và khoảng trắng, không được nhập chữ số hoặc ký tự đặc biệt.";
+                return View();
+            }
+
+            if (!NgaySinh.HasValue || NgaySinh.Value.Year < MinBirthYear || NgaySinh.Value.Year > MaxBirthYear)
+            {
+                ViewBag.Error = $"Ngày sinh không hợp lệ. Năm sinh phải gồm đúng 4 chữ số và nằm trong khoảng từ {MinBirthYear} đến {MaxBirthYear}.";
+                return View();
+            }
+
             if (cleanCCCD.Length != 12 || !cleanCCCD.All(char.IsDigit))
             {
                 ViewBag.Error = "Số CCCD phải gồm đúng 12 chữ số.";
+                return View();
+            }
+
+            if (string.IsNullOrWhiteSpace(cleanSDT) || !cleanSDT.All(char.IsDigit))
+            {
+                ViewBag.Error = "Số điện thoại liên hệ chỉ được phép nhập các chữ số tự nhiên (0-9).";
                 return View();
             }
 
@@ -202,7 +229,7 @@ namespace WEBTUYENSINH_BACHNGHE.Controllers
                     var thiSinhMoi = new ThiSinh
                     {
                         HoTen = cleanHoTen,
-                        NgaySinh = NgaySinh,
+                        NgaySinh = (DateTime)NgaySinh,
                         GioiTinh = string.IsNullOrWhiteSpace(GioiTinh) ? "Nam" : GioiTinh,
                         SoCCCD = cleanCCCD,
                         DanToc = string.IsNullOrWhiteSpace(DanToc) ? "Kinh" : DanToc.Trim(),
@@ -290,14 +317,15 @@ namespace WEBTUYENSINH_BACHNGHE.Controllers
         [RbacAuthorize("QL_TaiKhoan_PII", PermissionAction.Update)]
         public ActionResult ThongTinCaNhan(
             string HoTen,
-            DateTime NgaySinh,
+            DateTime? NgaySinh,
             string GioiTinh,
             string DanToc,
             string SoDienThoai,
             string DiaChiThuongTruXa,
             string DiaChiThuongTruTinh,
             string DiaChiTamTruXa,
-            string DiaChiTamTruTinh)
+            string DiaChiTamTruTinh,
+            HttpPostedFileBase AnhTheFile)
         {
             if (Session["ThiSinhID"] == null) return RedirectToAction("Login");
 
@@ -307,12 +335,72 @@ namespace WEBTUYENSINH_BACHNGHE.Controllers
             var thiSinh = db.Set<ThiSinh>().Find(thiSinhId);
             if (thiSinh == null) return HttpNotFound();
 
+            string cleanHoTen = (HoTen ?? "").Trim();
             string cleanSDT = (SoDienThoai ?? "").Trim();
-            if (!string.IsNullOrWhiteSpace(cleanSDT)
-                && db.Set<ThiSinh>().Any(t => t.SoDienThoai == cleanSDT && t.ThiSinhID != thiSinhId))
+
+            //if (!string.IsNullOrWhiteSpace(cleanSDT)
+            //    && db.Set<ThiSinh>().Any(t => t.SoDienThoai == cleanSDT && t.ThiSinhID != thiSinhId))
+            //{
+            //    ViewBag.Error = $"Số điện thoại {cleanSDT} đã được sử dụng bởi thí sinh khác.";
+            //    return View(thiSinh);
+            //}
+
+            // Kiểm tra Họ và tên
+            if (string.IsNullOrWhiteSpace(cleanHoTen) || cleanHoTen.Any(char.IsDigit) || !HoTenRegex.IsMatch(cleanHoTen))
+            {
+                ViewBag.Error = "Họ và tên chỉ được phép chứa chữ cái (tiếng Việt) và khoảng trắng, không được nhập chữ số hoặc ký tự đặc biệt.";
+                return View(thiSinh);
+            }
+
+            // Kiểm tra Ngày sinh (năm 4 chữ số từ 1900 đến 2011)
+            if (!NgaySinh.HasValue || NgaySinh.Value.Year < MinBirthYear || NgaySinh.Value.Year > MaxBirthYear)
+            {
+                ViewBag.Error = $"Ngày sinh không hợp lệ. Năm sinh phải gồm đúng 4 chữ số và nằm trong khoảng từ {MinBirthYear} đến {MaxBirthYear}.";
+                return View(thiSinh);
+            }
+
+            // Kiểm tra Số điện thoại chỉ gồm chữ số tự nhiên
+            if (string.IsNullOrWhiteSpace(cleanSDT) || !cleanSDT.All(char.IsDigit))
+            {
+                ViewBag.Error = "Số điện thoại liên hệ chỉ được phép nhập các chữ số tự nhiên (0-9).";
+                return View(thiSinh);
+            }
+
+            // Kiểm tra trùng lặp Số điện thoại
+            if (db.Set<ThiSinh>().Any(t => t.SoDienThoai == cleanSDT && t.ThiSinhID != thiSinhId))
             {
                 ViewBag.Error = $"Số điện thoại {cleanSDT} đã được sử dụng bởi thí sinh khác.";
                 return View(thiSinh);
+            }
+
+            // Kiểm tra ảnh thẻ (nếu người dùng có tải lên file mới)
+            string newAnhThePath = thiSinh.AnhThe;
+            if (AnhTheFile != null && AnhTheFile.ContentLength > 0)
+            {
+                string ext = Path.GetExtension(AnhTheFile.FileName)?.ToLowerInvariant();
+                if (string.IsNullOrEmpty(ext) || !AllowedImageExtensions.Contains(ext))
+                {
+                    ViewBag.Error = "Ảnh thẻ chỉ chấp nhận định dạng .jpg, .jpeg hoặc .png.";
+                    return View(thiSinh);
+                }
+
+                if (AnhTheFile.ContentLength > MaxImageSizeBytes)
+                {
+                    ViewBag.Error = "Dung lượng ảnh thẻ không được vượt quá 5MB.";
+                    return View(thiSinh);
+                }
+
+                string uploadDir = Server.MapPath("~/Uploads/AnhThe");
+                if (!Directory.Exists(uploadDir))
+                {
+                    Directory.CreateDirectory(uploadDir);
+                }
+
+                string fileName = $"anhthe_{thiSinh.ThiSinhID}_{Guid.NewGuid():N}{ext}";
+                string fullPath = Path.Combine(uploadDir, fileName);
+                AnhTheFile.SaveAs(fullPath);
+
+                newAnhThePath = "/Uploads/AnhThe/" + fileName;
             }
 
             // 1. Chụp dữ liệu PII cũ trước khi sửa để ghi Audit Log
@@ -326,12 +414,14 @@ namespace WEBTUYENSINH_BACHNGHE.Controllers
                 thiSinh.DiaChiThuongTruXa,
                 thiSinh.DiaChiThuongTruTinh,
                 thiSinh.DiaChiTamTruXa,
-                thiSinh.DiaChiTamTruTinh
+                thiSinh.DiaChiTamTruTinh,
+                thiSinh.AnhThe
             };
 
             // 2. Cập nhật dữ liệu mới (Không cho đổi SoCCCD vì là khóa định danh TenDangNhap)
-            thiSinh.HoTen = (HoTen ?? thiSinh.HoTen).Trim();
-            thiSinh.NgaySinh = NgaySinh;
+            //thiSinh.HoTen = (HoTen ?? thiSinh.HoTen).Trim();
+            thiSinh.HoTen = cleanHoTen;
+            thiSinh.NgaySinh = NgaySinh.Value;
             thiSinh.GioiTinh = GioiTinh;
             thiSinh.DanToc = (DanToc ?? "").Trim();
             thiSinh.SoDienThoai = cleanSDT;
@@ -339,6 +429,7 @@ namespace WEBTUYENSINH_BACHNGHE.Controllers
             thiSinh.DiaChiThuongTruTinh = (DiaChiThuongTruTinh ?? "").Trim();
             thiSinh.DiaChiTamTruXa = string.IsNullOrWhiteSpace(DiaChiTamTruXa) ? null : DiaChiTamTruXa.Trim();
             thiSinh.DiaChiTamTruTinh = string.IsNullOrWhiteSpace(DiaChiTamTruTinh) ? null : DiaChiTamTruTinh.Trim();
+            thiSinh.AnhThe = newAnhThePath;
 
             var giaTriMoi = new
             {
@@ -350,7 +441,8 @@ namespace WEBTUYENSINH_BACHNGHE.Controllers
                 thiSinh.DiaChiThuongTruXa,
                 thiSinh.DiaChiThuongTruTinh,
                 thiSinh.DiaChiTamTruXa,
-                thiSinh.DiaChiTamTruTinh
+                thiSinh.DiaChiTamTruTinh,
+                thiSinh.AnhThe
             };
 
             // 3. Ghi vết vào NhatKyHeThong
