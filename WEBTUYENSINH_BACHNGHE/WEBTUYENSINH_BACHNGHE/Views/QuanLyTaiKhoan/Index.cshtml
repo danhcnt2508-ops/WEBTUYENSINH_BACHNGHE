@@ -1,0 +1,164 @@
+﻿@model IEnumerable<WEBTUYENSINH_BACHNGHE.Controllers.TaiKhoanViewModel>
+@{
+    ViewBag.Title = "Quản lý Tài khoản (Cán bộ & Thí sinh)";
+    Layout = "~/Views/Shared/_LayoutAdmin.cshtml";
+
+    string loai = ViewBag.LoaiTaiKhoan as string ?? "";
+    string keyword = ViewBag.Keyword as string ?? "";
+    int currentTaiKhoanId = ViewBag.CurrentTaiKhoanID != null ? (int)ViewBag.CurrentTaiKhoanID : 0;
+}
+
+<div class="container-fluid py-4">
+    <div class="d-flex flex-wrap justify-content-between align-items-center mb-3 gap-2">
+        <div>
+            <h4 class="fw-bold text-primary mb-0">QUẢN LÝ TÀI KHOẢN (CÁN BỘ &amp; THÍ SINH)</h4>
+            <small class="text-muted">Phân quyền truy cập dành riêng cho Quản trị viên (Admin)</small>
+        </div>
+    </div>
+
+    @if (TempData["Success"] != null)
+    {
+        <div class="alert alert-success alert-dismissible fade show" role="alert">
+            @TempData["Success"]
+            <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+        </div>
+    }
+    @if (TempData["Error"] != null)
+    {
+        <div class="alert alert-danger alert-dismissible fade show" role="alert">
+            @TempData["Error"]
+            <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+        </div>
+    }
+
+    <!-- Tabs lọc loại tài khoản -->
+    <ul class="nav nav-tabs mb-3">
+        <li class="nav-item">
+            <a class="nav-link @(string.IsNullOrEmpty(loai) ? "active fw-bold" : "")"
+               href="@Url.Action("Index", "QuanLyTaiKhoan", new { keyword = keyword })">
+                Tất cả <span class="badge bg-secondary ms-1">@ViewBag.TongTatCa</span>
+            </a>
+        </li>
+        <li class="nav-item">
+            <a class="nav-link @(loai == "CanBo" ? "active fw-bold" : "")"
+               href="@Url.Action("Index", "QuanLyTaiKhoan", new { loaiTaiKhoan = "CanBo", keyword = keyword })">
+                Cán bộ <span class="badge bg-primary ms-1">@ViewBag.TongCanBo</span>
+            </a>
+        </li>
+        <li class="nav-item">
+            <a class="nav-link @(loai == "ThiSinh" ? "active fw-bold" : "")"
+               href="@Url.Action("Index", "QuanLyTaiKhoan", new { loaiTaiKhoan = "ThiSinh", keyword = keyword })">
+                Thí sinh <span class="badge bg-info text-dark ms-1">@ViewBag.TongThiSinh</span>
+            </a>
+        </li>
+    </ul>
+
+    <!-- Thanh tìm kiếm -->
+    <div class="card shadow-sm mb-3">
+        <div class="card-body py-3">
+            @using (Html.BeginForm("Index", "QuanLyTaiKhoan", FormMethod.Get, new { @class = "row g-2 align-items-center" }))
+            {
+                <input type="hidden" name="loaiTaiKhoan" value="@loai" />
+                <div class="col-md-6 col-lg-5">
+                    <input type="text" name="keyword" value="@keyword" class="form-control"
+                           placeholder="Tìm theo Tên đăng nhập (Mã CB / Số CCCD) hoặc Họ tên..." />
+                </div>
+                <div class="col-auto">
+                    <button type="submit" class="btn btn-primary fw-semibold">Tìm kiếm</button>
+                    <a href="@Url.Action("Index", "QuanLyTaiKhoan", new { loaiTaiKhoan = loai })" class="btn btn-outline-secondary">Xóa lọc</a>
+                </div>
+            }
+        </div>
+    </div>
+
+    <!-- Bảng danh sách -->
+    <div class="card shadow-sm">
+        <div class="table-responsive">
+            <table class="table table-hover align-middle mb-0">
+                <thead class="table-light">
+                    <tr>
+                        <th>ID</th>
+                        <th>Tên đăng nhập</th>
+                        <th>Họ tên</th>
+                        <th>Loại</th>
+                        <th>Vai trò</th>
+                        <th>Ngày tạo</th>
+                        <th>Trạng thái</th>
+                        <th class="text-end">Thao tác</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @if (!Model.Any())
+                    {
+                        <tr>
+                            <td colspan="8" class="text-center text-muted py-4">Không có tài khoản nào phù hợp với điều kiện lọc.</td>
+                        </tr>
+                    }
+                    else
+                    {
+                        foreach (var item in Model)
+                        {
+                            bool isSelf = item.TaiKhoanID == currentTaiKhoanId;
+                            <tr>
+                                <td class="text-muted">#@item.TaiKhoanID</td>
+                                <td class="fw-semibold">
+                                    @item.TenDangNhap
+                                    @if (isSelf)
+                                    {
+                                        <span class="badge bg-warning text-dark ms-1">Bạn</span>
+                                    }
+                                </td>
+                                <td>@item.HoTen</td>
+                                <td>
+                                    @if (item.LoaiTaiKhoan == "CanBo")
+                                    {
+                                        <span class="badge bg-primary">Cán bộ</span>
+                                    }
+                                    else
+                                    {
+                                        <span class="badge bg-info text-dark">Thí sinh</span>
+                                    }
+                                </td>
+                                <td>@item.TenVaiTro</td>
+                                <td>@item.NgayTao.ToString("dd/MM/yyyy HH:mm")</td>
+                                <td>
+                                    @if (item.TrangThaiKhoa)
+                                    {
+                                        <span class="badge bg-danger">Đang bị khóa</span>
+                                    }
+                                    else
+                                    {
+                                        <span class="badge bg-success">Đang hoạt động</span>
+                                    }
+                                </td>
+                                <td class="text-end text-nowrap">
+                                    <a href="@Url.Action("Details", "QuanLyTaiKhoan", new { id = item.TaiKhoanID })"
+                                       class="btn btn-outline-secondary btn-sm">Xem</a>
+                                    <a href="@Url.Action("Edit", "QuanLyTaiKhoan", new { id = item.TaiKhoanID })"
+                                       class="btn btn-outline-primary btn-sm">Sửa</a>
+
+                                    @if (!isSelf)
+                                    {
+                                        using (Html.BeginForm("Delete", "QuanLyTaiKhoan", new { id = item.TaiKhoanID }, FormMethod.Post,
+                                               new { @class = "d-inline", onsubmit = "return confirm('Bạn có chắc chắn muốn xóa tài khoản " + item.TenDangNhap + " không?');" }))
+                                        {
+                                            @Html.AntiForgeryToken()
+                                            <button type="submit" class="btn btn-outline-danger btn-sm">Xóa</button>
+                                        }
+                                    }
+                                    else
+                                    {
+                                        <button type="button" class="btn btn-outline-danger btn-sm" disabled
+                                                title="Không thể tự xóa tài khoản Admin đang đăng nhập">
+                                            Xóa
+                                        </button>
+                                    }
+                                </td>
+                            </tr>
+                        }
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>

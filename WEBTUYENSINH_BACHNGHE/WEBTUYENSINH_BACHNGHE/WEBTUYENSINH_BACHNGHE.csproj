@@ -135,6 +135,7 @@
     <Compile Include="Controllers\HoSoTuyenSinhController.cs" />
     <Compile Include="Controllers\LePhiController.cs" />
     <Compile Include="Controllers\NganhDaoTaoController.cs" />
+    <Compile Include="Controllers\QuanLyTaiKhoanController.cs" />
     <Compile Include="Controllers\QuanTriController.cs" />
     <Compile Include="Controllers\TracuuController.cs" />
     <Compile Include="Controllers\TuVanController.cs" />
@@ -387,6 +388,9 @@
     <Content Include="Views\TuVan\QuanLyPhanLoai.cshtml" />
     <Content Include="Views\Dashboard\Index.cshtml" />
     <Content Include="Views\NganhDaoTao\ChiTiet.cshtml" />
+    <Content Include="Views\QuanLyTaiKhoan\Index.cshtml" />
+    <Content Include="Views\QuanLyTaiKhoan\Details.cshtml" />
+    <Content Include="Views\QuanLyTaiKhoan\Edit.cshtml" />
   </ItemGroup>
   <ItemGroup>
     <Folder Include="App_Data\" />

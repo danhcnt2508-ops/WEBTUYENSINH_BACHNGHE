@@ -134,6 +134,15 @@
                                         <li><hr class="dropdown-divider"></li>
                                         <li><a class="dropdown-item" href="@Url.Action("PhanQuyenRBAC", "QuanTri")">Cấu hình Phân quyền RBAC</a></li>
                                         <li><a class="dropdown-item" href="@Url.Action("NhatKyAuditLog", "QuanTri")">Nhật ký Hệ thống (Audit Log)</a></li>
+
+                                        @if (string.Equals(Convert.ToString(Session["TenVaiTro"]), "Admin", StringComparison.OrdinalIgnoreCase))
+                                        {
+                                            <li>
+                                                <a class="dropdown-item" href="@Url.Action("Index", "QuanLyTaiKhoan")">
+                                                    Quản lý Tài khoản (Cán bộ &amp; Thí sinh)
+                                                </a>
+                                            </li>
+                                        }
                                     </ul>
                                 </li>
                             }

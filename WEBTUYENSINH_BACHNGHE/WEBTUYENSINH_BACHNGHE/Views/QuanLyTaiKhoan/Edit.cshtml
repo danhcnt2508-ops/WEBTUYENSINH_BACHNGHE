@@ -1,0 +1,93 @@
+﻿@model WEBTUYENSINH_BACHNGHE.Controllers.TaiKhoanViewModel
+@{
+    ViewBag.Title = "Chỉnh sửa Tài khoản";
+    Layout = "~/Views/Shared/_LayoutAdmin.cshtml";
+    bool isSelf = ViewBag.IsSelf != null && (bool)ViewBag.IsSelf;
+}
+
+<div class="container py-4">
+    <div class="row justify-content-center">
+        <div class="col-lg-8">
+            <div class="d-flex justify-content-between align-items-center mb-3">
+                <h4 class="fw-bold text-primary mb-0">CẬP NHẬT TÀI KHOẢN #@Model.TaiKhoanID</h4>
+                <a href="@Url.Action("Index", "QuanLyTaiKhoan", new { loaiTaiKhoan = Model.LoaiTaiKhoan })"
+                   class="btn btn-outline-secondary btn-sm">← Quay lại danh sách</a>
+            </div>
+
+            @if (ViewBag.Error != null)
+            {
+                <div class="alert alert-danger">@ViewBag.Error</div>
+            }
+
+            @if (isSelf)
+            {
+                <div class="alert alert-warning">
+                    <strong>Lưu ý an toàn:</strong> Bạn đang chỉnh sửa chính tài khoản Admin đang đăng nhập.
+                    Hệ thống không cho phép tự khóa hoặc tự hạ quyền của tài khoản này.
+                </div>
+            }
+
+            <div class="card shadow-sm">
+                <div class="card-body p-4">
+                    @using (Html.BeginForm("Edit", "QuanLyTaiKhoan", new { id = Model.TaiKhoanID }, FormMethod.Post))
+                    {
+                        @Html.AntiForgeryToken()
+
+                        <h6 class="text-secondary fw-bold border-bottom pb-2 mb-3">1. Thông tin định danh (Không thể chỉnh sửa)</h6>
+                        <div class="row g-3 mb-4">
+                            <div class="col-md-4">
+                                <label class="form-label text-muted">Tên đăng nhập</label>
+                                <input type="text" class="form-control bg-light fw-bold" value="@Model.TenDangNhap" readonly />
+                            </div>
+                            <div class="col-md-4">
+                                <label class="form-label text-muted">Họ tên liên kết</label>
+                                <input type="text" class="form-control bg-light" value="@Model.HoTen" readonly />
+                            </div>
+                            <div class="col-md-4">
+                                <label class="form-label text-muted">Loại tài khoản</label>
+                                <input type="text" class="form-control bg-light"
+                                       value="@(Model.LoaiTaiKhoan == "CanBo" ? "Cán bộ" : "Thí sinh")" readonly />
+                            </div>
+                        </div>
+
+                        <h6 class="text-primary fw-bold border-bottom pb-2 mb-3">2. Phân quyền &amp; Trạng thái</h6>
+                        <div class="row g-3 mb-4">
+                            <div class="col-md-6">
+                                <label class="form-label fw-semibold">Vai trò *</label>
+                                @Html.DropDownList("VaiTroID", (SelectList)ViewBag.DanhSachVaiTro, new { @class = "form-select" })
+                            </div>
+                            <div class="col-md-6 d-flex align-items-end">
+                                <div class="form-check form-switch mb-2">
+                                    @Html.CheckBox("TrangThaiKhoa", Model.TrangThaiKhoa, new { @class = "form-check-input", id = "TrangThaiKhoa" })
+                                    <label class="form-check-label fw-semibold text-danger" for="TrangThaiKhoa">
+                                        Khóa tài khoản này (TrangThaiKhoa)
+                                    </label>
+                                </div>
+                            </div>
+                        </div>
+
+                        <h6 class="text-primary fw-bold border-bottom pb-2 mb-3">3. Đặt lại mật khẩu (tùy chọn)</h6>
+                        <p class="small text-muted mb-2">
+                            Để trống hai ô dưới đây nếu bạn muốn giữ nguyên mật khẩu hiện tại.
+                        </p>
+                        <div class="row g-3 mb-4">
+                            <div class="col-md-6">
+                                <label class="form-label">Mật khẩu mới (tối thiểu 6 ký tự)</label>
+                                <input type="password" name="MatKhauMoi" class="form-control" autocomplete="new-password" minlength="6" />
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label">Xác nhận mật khẩu mới</label>
+                                <input type="password" name="XacNhanMatKhauMoi" class="form-control" autocomplete="new-password" minlength="6" />
+                            </div>
+                        </div>
+
+                        <div class="d-flex justify-content-end gap-2">
+                            <a href="@Url.Action("Index", "QuanLyTaiKhoan", new { loaiTaiKhoan = Model.LoaiTaiKhoan })" class="btn btn-outline-secondary">Hủy</a>
+                            <button type="submit" class="btn btn-primary px-4 fw-bold">Lưu thay đổi</button>
+                        </div>
+                    }
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,88 @@
+﻿@model WEBTUYENSINH_BACHNGHE.Controllers.TaiKhoanViewModel
+@{
+    ViewBag.Title = "Chi tiết Tài khoản";
+    Layout = "~/Views/Shared/_LayoutAdmin.cshtml";
+    int currentTaiKhoanId = ViewBag.CurrentTaiKhoanID != null ? (int)ViewBag.CurrentTaiKhoanID : 0;
+    bool isSelf = Model.TaiKhoanID == currentTaiKhoanId;
+}
+
+<div class="container py-4">
+    <div class="row justify-content-center">
+        <div class="col-lg-8">
+            <div class="d-flex justify-content-between align-items-center mb-3">
+                <h4 class="fw-bold text-primary mb-0">CHI TIẾT TÀI KHOẢN #@Model.TaiKhoanID</h4>
+                <a href="@Url.Action("Index", "QuanLyTaiKhoan", new { loaiTaiKhoan = Model.LoaiTaiKhoan })"
+                   class="btn btn-outline-secondary btn-sm">← Quay lại danh sách</a>
+            </div>
+
+            <div class="card shadow-sm">
+                <div class="card-body p-4">
+                    <dl class="row mb-0">
+                        <dt class="col-sm-4 text-muted">Tên đăng nhập</dt>
+                        <dd class="col-sm-8 fw-bold">
+                            @Model.TenDangNhap
+                            @if (isSelf)
+                            {
+                                <span class="badge bg-warning text-dark ms-1">Tài khoản đang đăng nhập</span>
+                            }
+                        </dd>
+
+                        <dt class="col-sm-4 text-muted">Loại tài khoản</dt>
+                        <dd class="col-sm-8">
+                            @if (Model.LoaiTaiKhoan == "CanBo")
+                            {
+                                <span class="badge bg-primary">Cán bộ</span>
+                            }
+                            else
+                            {
+                                <span class="badge bg-info text-dark">Thí sinh</span>
+                            }
+                        </dd>
+
+                        <dt class="col-sm-4 text-muted">Họ tên liên kết</dt>
+                        <dd class="col-sm-8">@Model.HoTen</dd>
+
+                        @if (Model.LoaiTaiKhoan == "CanBo")
+                        {
+                            <dt class="col-sm-4 text-muted">Mã hồ sơ Cán bộ (CanBoID)</dt>
+                            <dd class="col-sm-8">@Model.CanBoID</dd>
+                        }
+                        else
+                        {
+                            <dt class="col-sm-4 text-muted">Mã hồ sơ Thí sinh (ThiSinhID)</dt>
+                            <dd class="col-sm-8">@Model.ThiSinhID</dd>
+                            <dt class="col-sm-4 text-muted">Số CCCD</dt>
+                            <dd class="col-sm-8">@Model.SoCCCD</dd>
+                        }
+
+                        <dt class="col-sm-4 text-muted">Vai trò phân quyền</dt>
+                        <dd class="col-sm-8 fw-semibold">@Model.TenVaiTro</dd>
+
+                        <dt class="col-sm-4 text-muted">Trạng thái</dt>
+                        <dd class="col-sm-8">
+                            @if (Model.TrangThaiKhoa)
+                            {
+                                <span class="badge bg-danger">Đang bị khóa</span>
+                            }
+                            else
+                            {
+                                <span class="badge bg-success">Đang hoạt động</span>
+                            }
+                        </dd>
+
+                        <dt class="col-sm-4 text-muted">Ngày tạo</dt>
+                        <dd class="col-sm-8">@Model.NgayTao.ToString("dd/MM/yyyy HH:mm:ss")</dd>
+
+                        <dt class="col-sm-4 text-muted">Mật khẩu</dt>
+                        <dd class="col-sm-8 text-muted fst-italic">Đã mã hóa an toàn (ẩn khỏi giao diện xem)</dd>
+                    </dl>
+                </div>
+                <div class="card-footer bg-white d-flex justify-content-end gap-2 py-3">
+                    <a href="@Url.Action("Edit", "QuanLyTaiKhoan", new { id = Model.TaiKhoanID })" class="btn btn-primary">
+                        Chỉnh sửa / Đặt lại mật khẩu
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
