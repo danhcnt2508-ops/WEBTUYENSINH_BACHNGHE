@@ -67,7 +67,7 @@ namespace WEBTUYENSINH_BACHNGHE.Controllers
         }
 
         // =========================================================================
-        // 2. ENDPOINT AJAX NHẬN CÂU HỎI -> GỌI FASTAPI /predict -> LƯU SQL SERVER
+        // 2. ENDPOINT AJAX NHẬN CÂU HỎI -> ẨN DANH PII -> GỌI FASTAPI /predict -> LƯU SQL SERVER
         // =========================================================================
         [HttpPost]
         [AllowAnonymous]
@@ -79,6 +79,9 @@ namespace WEBTUYENSINH_BACHNGHE.Controllers
             }
 
             string cleanQuestion = cauHoi.Trim();
+            
+            // Ẩn danh dữ liệu cá nhân (PII) trước khi gửi sang FastAPI, sinh câu trả lời và lưu CSDL
+            string maskedQuestion = PiiMaskingHelper.MaskPii(cleanQuestion);
             var serializer = new JavaScriptSerializer();
 
             // Bước 1: Gọi sang Python FastAPI Microservice (POST /predict)
@@ -87,7 +90,7 @@ namespace WEBTUYENSINH_BACHNGHE.Controllers
 
             try
             {
-                var payloadObj = new { text = cleanQuestion };
+                var payloadObj = new { text = maskedQuestion };
                 string jsonPayload = serializer.Serialize(payloadObj);
                 var content = new StringContent(jsonPayload, Encoding.UTF8, "application/json");
 
@@ -110,8 +113,6 @@ namespace WEBTUYENSINH_BACHNGHE.Controllers
 
             // Bước 2: Ánh xạ động ma_nhan_nlp sang NhanNLPID trong bảng NhanPhanLoaiNLP
             string maNhanDuDoan = apiCallSuccess ? aiResult.ma_nhan_nlp : "Khac_Gop_Y";
-            //decimal doTinCai = apiCallSuccess ? Math.Round((decimal)aiResult.do_tin_cai, 4) : 0.0000m;
-            //bool canChuyenCanBo = !apiCallSuccess || aiResult.can_chuyen_can_bo || doTinCai < 0.60m;
             double doTinCai = apiCallSuccess ? Math.Round(aiResult.do_tin_cai, 4) : 0.0000;
             bool canChuyenCanBo = !apiCallSuccess || aiResult.can_chuyen_can_bo || doTinCai < 0.60;
             
@@ -120,7 +121,7 @@ namespace WEBTUYENSINH_BACHNGHE.Controllers
                              ?? db.Set<NhanPhanLoaiNLP>().FirstOrDefault(n => n.MaNhan == "Khac_Gop_Y");
 
             // Bước 3: Sinh câu trả lời tự động theo nhóm nhãn & dữ liệu thực tế NganhDaoTao
-            string cauTraLoi = SinhCauTraLoiTuDong(cleanQuestion, maNhanDuDoan, canChuyenCanBo);
+            string cauTraLoi = SinhCauTraLoiTuDong(maskedQuestion, maNhanDuDoan, canChuyenCanBo);
 
             // Bước 4: Lưu phiên hội thoại (HoiThoaiChat) và chi tiết tin nhắn (TinNhanChiTiet)
             int? thiSinhId = Session["ThiSinhID"] != null ? (int?)Convert.ToInt32(Session["ThiSinhID"]) : null;
@@ -158,7 +159,7 @@ namespace WEBTUYENSINH_BACHNGHE.Controllers
             {
                 HoiThoaiID = hoiThoai.HoiThoaiID,
                 NguoiGui = "User",
-                NoiDungCauHoi = cleanQuestion,
+                NoiDungCauHoi = maskedQuestion,
                 NoiDungTraLoi = cauTraLoi,
                 ThoiGianGui = thoiGianGui,
                 NhanNLPID = nhanEntity?.NhanNLPID,
@@ -173,7 +174,7 @@ namespace WEBTUYENSINH_BACHNGHE.Controllers
                 success = true,
                 tinNhanId = tinNhan.TinNhanID,
                 maPhien = hoiThoai.MaPhien,
-                cauHoi = cleanQuestion,
+                cauHoi = maskedQuestion,
                 cauTraLoi = cauTraLoi,
                 maNhan = nhanEntity?.MaNhan ?? maNhanDuDoan,
                 tenNhan = nhanEntity?.TenNhan ?? "Khác & Góp ý",
