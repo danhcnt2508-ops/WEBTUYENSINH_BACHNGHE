@@ -4,6 +4,8 @@ using System.Linq;
 using System.Web;
 using System.Web.Mvc;
 using System.Data.Entity;
+using System.Data.Entity.Infrastructure;
+using System.Data.SqlClient;
 using System.IO;
 using System.Globalization;
 using WEBTUYENSINH_BACHNGHE.Filters;
@@ -15,6 +17,9 @@ namespace WEBTUYENSINH_BACHNGHE.Controllers
     public class HoSoTuyenSinhController : Controller
     {
         private readonly WEBTUYENSINH_BACHNGHEEntities db = new WEBTUYENSINH_BACHNGHEEntities();
+
+        private const int MaxMinhChungSizeBytes = 5 * 1024 * 1024; // 5 MB
+        private static readonly string[] AllowedMinhChungExtensions = { ".pdf", ".jpg", ".jpeg", ".png" };
 
         // =========================================================================
         // HÀM HỖ TRỢ: KIỂM TRA THÍ SINH ĐÃ NỘP HỒ SƠ Ở ĐỢT NÀO CHƯA (13.12.26)
@@ -32,32 +37,27 @@ namespace WEBTUYENSINH_BACHNGHE.Controllers
         }
 
         // =========================================================================
-        // LUỒNG A: DÀNH CHO THÍ SINH (NỘP HỒ SƠ 1-3 NGUYỆN VỌNG & XEM TIẾN ĐỘ)
+        // HÀM HỖ TRỢ: KIỂM TRA ĐỊNH DẠNG & DUNG LƯỢNG TỆP MINH CHỨNG (<= 5MB)
         // =========================================================================
-        //bỏ đoạn sau (13.12.26)
-        //[HttpGet]
-        //[RbacAuthorize("DangKy_HoSo_NguyenVong", PermissionAction.View)]
-        //public ActionResult HoSoCuaToi()
-        //{
-        //    if (Session["ThiSinhID"] == null)
-        //    {
-        //        return RedirectToAction("DanhSachDuyet");
-        //    }
+        private bool ValidateUploadedFile(HttpPostedFileBase file, string tenLoaiFile, out string errorMessage)
+        {
+            errorMessage = null;
+            if (file == null || file.ContentLength == 0)
+            {
+                return false;
+            }
+            
+            string ext = Path.GetExtension(file.FileName)?.ToLowerInvariant();
+            bool validExt = !string.IsNullOrEmpty(ext) && AllowedMinhChungExtensions.Contains(ext);
+            bool validSize = file.ContentLength <= MaxMinhChungSizeBytes;
 
-        //    int thiSinhId = Convert.ToInt32(Session["ThiSinhID"]);
-        //    var dsHoSo = db.Set<HoSoTuyenSinh>()
-        //                   .Include(h => h.DotTuyenSinh)
-        //                   .Include(h => h.TrangThaiHoSo)
-        //                   .Include(h => h.NguyenVongDangKies.Select(nv => nv.NganhDaoTao))
-        //                   .Include(h => h.NguyenVongDangKies.Select(nv => nv.ToHopXetTuyen))
-        //                   .Include(h => h.BangCapDiemSoes)
-        //                   .Include(h => h.LePhiTuyenSinhs)
-        //                   .Where(h => h.ThiSinhID == thiSinhId)
-        //                   .OrderByDescending(h => h.NgayNopHoSo)
-        //                   .ToList();
-
-        //    return View(dsHoSo);
-        //}
+            if (!validExt || !validSize)
+            {
+                errorMessage = $"Tệp [{tenLoaiFile}] không hợp lệ. Hệ thống chỉ chấp nhận định dạng .jpg, .png, .pdf và dung lượng tối đa 5MB cho mỗi tệp minh chứng.";
+                return false;
+            }
+            return true;
+        }
 
         // =========================================================================
         // TRANG QUẢN LÝ HỒ SƠ CỦA TÔI (TRUYỀN CỜ KHÓA NÚT NỘP MỚI NẾU ĐÃ CÓ HỒ SƠ)
@@ -183,15 +183,33 @@ namespace WEBTUYENSINH_BACHNGHE.Controllers
                 return View();
             }
 
-            // 2. Kiểm tra 1–3 nguyện vọng và chống trùng ngành
+            // 2a.Kiểm tra biên tối đa 03 nguyện vọng và chống trùng ngành
+            int nganhCount = NganhID != null ? NganhID.Length : 0;
+            int toHopCount = ToHopID != null ? ToHopID.Length : 0;
+            int maxLen = Math.Max(nganhCount, toHopCount);
+
+            if(nganhCount > 3 || toHopCount > 3)
+            {
+                ModelState.AddModelError("", "Chỉ được đăng ký tối đa 03 nguyện vọng xét tuyển.");
+                LoadDropdownDanhMuc();
+                return View();
+            }
+
             var danhSachNVHopLe = new List<(int ThuTu, int NganhId, int ToHopId)>();
             if (NganhID != null && ToHopID != null)
             {
-                for (int i = 0; i < NganhID.Length && i < 3; i++)
+                int pairCount = Math.Min(nganhCount, toHopCount);
+                for (int i = 0; i < pairCount; i++)
                 {
                     if (NganhID[i] > 0 && ToHopID[i] > 0)
                     {
                         danhSachNVHopLe.Add((i + 1, NganhID[i], ToHopID[i]));
+                    }
+                    else if (NganhID[i] > 0 || ToHopID[i] > 0)
+                    {
+                        ModelState.AddModelError("", $"Nguyện vọng thứ {i + 1} chưa chọn đầy đủ cả Ngành đào tạo và Tổ hợp xét tuyển.");
+                        LoadDropdownDanhMuc();
+                        return View();
                     }
                 }
             }
@@ -203,12 +221,54 @@ namespace WEBTUYENSINH_BACHNGHE.Controllers
                 return View();
             }
 
-            if (danhSachNVHopLe.Select(x => x.NganhId).Distinct().Count() != danhSachNVHopLe.Count)
+            if (danhSachNVHopLe.Count > 3 || maxLen > 3)
             {
-                ModelState.AddModelError("", "Các nguyện vọng đăng ký không được trùng cùng một ngành đào tạo.");
+                ModelState.AddModelError("", "Mỗi hồ sơ chỉ được đăng ký tối đa 03 nguyện vọng (ThuTuNguyenVong từ 1 đến 3).");
                 LoadDropdownDanhMuc();
                 return View();
             }
+
+            // 2b.Chặn trùng cặp (NganhID, ToHopID) và trùng NganhID (chỉ rõ số thứ tự NV bị trùng)
+            for (int i = 0; i < danhSachNVHopLe.Count; i++)
+            {
+                for (int j = i + 1; j < danhSachNVHopLe.Count; j++)
+                {
+                    var nvA = danhSachNVHopLe[i];
+                    var nvB = danhSachNVHopLe[j];
+
+                    if (nvA.NganhId == nvB.NganhId && nvA.ToHopId == nvB.ToHopId)
+                    {
+                        ModelState.AddModelError("", $"Nguyện vọng {nvA.ThuTu} và Nguyện vọng {nvB.ThuTu} đang trùng cùng ngành và tổ hợp xét tuyển. Vui lòng chọn lại.");
+                        LoadDropdownDanhMuc();
+                        return View();
+                    }
+
+                    if (nvA.NganhId == nvB.NganhId)
+                    {
+                        ModelState.AddModelError("", $"Nguyện vọng {nvA.ThuTu} và Nguyện vọng {nvB.ThuTu} đang trùng cùng một ngành đào tạo. Vui lòng chọn lại.");
+                        LoadDropdownDanhMuc();
+                        return View();
+                    }
+                }
+            }
+
+            // 2c. Kiểm tra điểm trước khi mở Transaction
+            decimal? d1 = ParseDiem(DiemTBMMon1);
+            decimal? d2 = ParseDiem(DiemTBMMon2);
+            decimal? d3 = LoaiBangCap == "Tốt nghiệp THCS" ? null : ParseDiem(DiemTBMMon3);
+
+            if (!d1.HasValue || !d2.HasValue || (LoaiBangCap != "Tốt nghiệp THCS" && !d3.HasValue)
+                || d1.Value < 0 || d1.Value > 10 || d2.Value < 0 || d2.Value > 10
+                || (d3.HasValue && (d3.Value < 0 || d3.Value > 10)))
+            {
+                ModelState.AddModelError("", "Vui lòng nhập đầy đủ điểm xét tuyển hợp lệ (từ 0 đến 10).");
+                LoadDropdownDanhMuc();
+                return View();
+            }
+
+            decimal dtb = LoaiBangCap == "Tốt nghiệp THCS"
+                ? Math.Round((d1.Value + d2.Value) / 2m, 2)
+                : Math.Round((d1.Value + d2.Value + d3.Value) / 3m, 2);
 
             // 3. Lưu giao dịch toàn vẹn (Transaction)
             using (var transaction = db.Database.BeginTransaction())
@@ -248,39 +308,10 @@ namespace WEBTUYENSINH_BACHNGHE.Controllers
                     }
 
                     // 5. Tính điểm trung bình & Upload file minh chứng vào ~/Uploads/MinhChung/
-                    //decimal dtb = 0;
-                    //if (LoaiBangCap == "Tốt nghiệp THCS")
-                    //{
-                    //    dtb = Math.Round(((DiemTBMMon1 ?? 0) + (DiemTBMMon2 ?? 0)) / 2m, 2);
-                    //}
-                    //else
-                    //{
-                    //    dtb = Math.Round(((DiemTBMMon1 ?? 0) + (DiemTBMMon2 ?? 0) + (DiemTBMMon3 ?? 0)) / 3m, 2);
-                    //}
-                    //cập nhật cách nhập và tính điểm TB code 261-274
-                    decimal? d1 = ParseDiem(DiemTBMMon1);
-                    decimal? d2 = ParseDiem(DiemTBMMon2);
-                    decimal? d3 = LoaiBangCap == "Tốt nghiệp THCS" ? null : ParseDiem(DiemTBMMon3);
-
-                    if (!d1.HasValue || !d2.HasValue || (LoaiBangCap != "Tốt nghiệp THCS" && !d3.HasValue))
-                    {
-                        ModelState.AddModelError("", "Vui lòng nhập đầy đủ điểm xét tuyển hợp lệ (từ 0 đến 10).");
-                        LoadDropdownDanhMuc();
-                        return View();
-                    }
-
-                    decimal dtb = LoaiBangCap == "Tốt nghiệp THCS"
-                        ? Math.Round((d1.Value + d2.Value) / 2m, 2)
-                        : Math.Round((d1.Value + d2.Value + d3.Value) / 3m, 2);
-
                     var bangCap = new BangCapDiemSo
                     {
                         HoSoID = hoSo.HoSoID,
                         LoaiBangCap = LoaiBangCap,
-                        //DiemTBMMon1 = DiemTBMMon1,
-                        //DiemTBMMon2 = DiemTBMMon2,
-                        //DiemTBMMon3 = LoaiBangCap == "Tốt nghiệp THCS" ? null : DiemTBMMon3,
-                        //DiemTrungBinhCong = dtb,
                         DiemTBMMon1 = d1,
                         DiemTBMMon2 = d2,
                         DiemTBMMon3 = d3,
@@ -326,6 +357,21 @@ namespace WEBTUYENSINH_BACHNGHE.Controllers
 
                     TempData["Success"] = $"Nộp hồ sơ thành công! Mã hồ sơ của bạn là {maHoSoMoi}.";
                     return RedirectToAction("HoSoCuaToi");
+                }
+                catch (DbUpdateException dbEx)
+                {
+                    transaction.Rollback();
+                    var sqlEx = dbEx.GetBaseException() as SqlException;
+                    if (sqlEx != null && sqlEx.Number == 547)
+                    {
+                        ModelState.AddModelError("", "Dữ liệu nguyện vọng hoặc thông tin hồ sơ vi phạm ràng buộc hệ thống (CHECK/FOREIGN KEY). Vui lòng kiểm tra lại: chỉ được đăng ký tối đa 03 nguyện vọng (thứ tự 1, 2, 3) và chọn đúng ngành/tổ hợp.");
+                    }
+                    else
+                    {
+                        ModelState.AddModelError("", "Không thể lưu hồ sơ vào cơ sở dữ liệu: " + (sqlEx?.Message ?? dbEx.Message));
+                    }
+                    LoadDropdownDanhMuc();
+                    return View();
                 }
                 catch (Exception ex)
                 {
@@ -409,9 +455,46 @@ namespace WEBTUYENSINH_BACHNGHE.Controllers
                 return RedirectToAction("HoSoCuaToi");
             }
 
+            // Kiểm tra định dạng (.jpg, .jpeg, .png, .pdf) và dung lượng (<= 5MB) cho cả 4 tệp TRƯỚC KHI cập nhật DB
+            var danhSachFileKiemTra = new[]
+            {
+                (File: FileHocBa, Ten: "Học bạ"),
+                (File: FileBangTotNghiep, Ten: "Bằng tốt nghiệp / Giấy CNTN"),
+                (File: FileCCCDTruoc, Ten: "CCCD Mặt trước"),
+                (File: FileCCCDSau, Ten: "CCCD Mặt sau")
+            };
+
+            bool coLoiFile = false;
+            foreach (var item in danhSachFileKiemTra)
+            {
+                if (!ValidateUploadedFile(item.File, item.Ten, out string fileError))
+                {
+                    ModelState.AddModelError("", fileError);
+                    coLoiFile = true;
+                }
+            }
+
+            if (coLoiFile)
+            {
+                return View(hoSo);
+            }
+
+            // Kiểm tra điểm trước khi cập nhật database
+            decimal? d1 = ParseDiem(DiemTBMMon1);
+            decimal? d2 = ParseDiem(DiemTBMMon2);
+            decimal? d3 = LoaiBangCap == "Tốt nghiệp THCS" ? null : ParseDiem(DiemTBMMon3);
+
+            if (!d1.HasValue || !d2.HasValue || (LoaiBangCap != "Tốt nghiệp THCS" && !d3.HasValue)
+                || d1.Value < 0 || d1.Value > 10 || d2.Value < 0 || d2.Value > 10
+                || (d3.HasValue && (d3.Value < 0 || d3.Value > 10)))
+            {
+                ModelState.AddModelError("", "Vui lòng nhập đầy đủ điểm xét tuyển hợp lệ (từ 0 đến 10).");
+                return View(hoSo);
+            }
+
             var bangCap = hoSo.BangCapDiemSoes.FirstOrDefault();
 
-            // 1. Chụp ảnh dữ liệu CŨ trước khi cập nhật để ghi Audit Log
+            // 1. Chụp ảnh dữ liệu cũ trước khi cập nhật để ghi Audit Log
             var giaTriCu = new
             {
                 MaHoSo = hoSo.MaHoSo,
@@ -426,39 +509,18 @@ namespace WEBTUYENSINH_BACHNGHE.Controllers
                 FileCCCDMatSauURL = bangCap?.FileCCCDMatSauURL,
                 FileBangTotNghiepURL = bangCap?.FileBangTotNghiepURL
             };
-
+            
             // 2. Tính lại Điểm trung bình cộng theo bậc bằng cấp
-            decimal dtb = 0;
-            //if (LoaiBangCap == "Tốt nghiệp THCS")
-            //{
-            //    dtb = Math.Round(((DiemTBMMon1 ?? 0) + (DiemTBMMon2 ?? 0)) / 2m, 2);
-            //}
-            //else
-            //{
-            //    dtb = Math.Round(((DiemTBMMon1 ?? 0) + (DiemTBMMon2 ?? 0) + (DiemTBMMon3 ?? 0)) / 3m, 2);
-            //}
-
-            //if (bangCap == null)
-            //{
-            //    bangCap = new BangCapDiemSo { HoSoID = hoSo.HoSoID };
-            //    db.Set<BangCapDiemSo>().Add(bangCap);
-            //}
-
-            decimal? d1 = ParseDiem(DiemTBMMon1);
-            decimal? d2 = ParseDiem(DiemTBMMon2);
-            decimal? d3 = LoaiBangCap == "Tốt nghiệp THCS" ? null : ParseDiem(DiemTBMMon3);
-
-            if (!d1.HasValue || !d2.HasValue || (LoaiBangCap != "Tốt nghiệp THCS" && !d3.HasValue))
-            {
-                ModelState.AddModelError("", "Vui lòng nhập đầy đủ điểm xét tuyển hợp lệ (từ 0 đến 10).");
-                LoadDropdownDanhMuc();
-                return View();
-            }
-
-            dtb = LoaiBangCap == "Tốt nghiệp THCS"
+            decimal dtb = LoaiBangCap == "Tốt nghiệp THCS"
                 ? Math.Round((d1.Value + d2.Value) / 2m, 2)
                 : Math.Round((d1.Value + d2.Value + d3.Value) / 3m, 2);
-
+            
+            if (bangCap == null)
+            {
+                bangCap = new BangCapDiemSo { HoSoID = hoSo.HoSoID };
+                db.Set<BangCapDiemSo>().Add(bangCap);
+            }
+            
             bangCap.LoaiBangCap = LoaiBangCap;
             bangCap.DiemTBMMon1 = d1;
             bangCap.DiemTBMMon2 = d2;
@@ -522,39 +584,6 @@ namespace WEBTUYENSINH_BACHNGHE.Controllers
             return RedirectToAction("HoSoCuaToi");
         }
 
-        // =========================================================================
-        // LUỒNG B: DÀNH CHO CÁN BỘ DUYỆT XÉT TUYỂN (THẨM ĐỊNH & AUDIT LOG JSON)
-        // =========================================================================
-
-        //[HttpGet]
-        //[RbacAuthorize("ThamDinh_Duyet_HoSo", PermissionAction.View)]
-        //public ActionResult DanhSachDuyet(int? dotId, int? trangThaiId, string keyword)
-        //{
-        //    var query = db.Set<HoSoTuyenSinh>()
-        //                  .Include(h => h.ThiSinh)
-        //                  .Include(h => h.DotTuyenSinh)
-        //                  .Include(h => h.TrangThaiHoSo)
-        //                  .Include(h => h.NguyenVongDangKies.Select(nv => nv.NganhDaoTao))
-        //                  .AsQueryable();
-
-        //    if (dotId.HasValue)
-        //        query = query.Where(h => h.DotTuyenSinhID == dotId.Value);
-
-        //    if (trangThaiId.HasValue)
-        //        query = query.Where(h => h.TrangThaiHoSoID == trangThaiId.Value);
-
-        //    if (!string.IsNullOrWhiteSpace(keyword))
-        //    {
-        //        string kw = keyword.Trim();
-        //        query = query.Where(h => h.MaHoSo.Contains(kw) || h.ThiSinh.HoTen.Contains(kw) || h.ThiSinh.SoCCCD.Contains(kw));
-        //    }
-
-        //    ViewBag.DotList = new SelectList(db.Set<DotTuyenSinh>().ToList(), "DotTuyenSinhID", "TenDot", dotId);
-        //    ViewBag.TrangThaiList = new SelectList(db.Set<TrangThaiHoSo>().ToList(), "TrangThaiHoSoID", "TenTrangThai", trangThaiId);
-        //    ViewBag.Keyword = keyword;
-
-        //    return View(query.OrderByDescending(h => h.NgayNopHoSo).ToList());
-        //}
 
         // =========================================================================
         // FR-03.3: CÁN BỘ DUYỆT HỒ SƠ (XEM DANH SÁCH, XEM CHI TIẾT, CẬP NHẬT TRẠNG THÁI) - phân trang
@@ -816,9 +845,9 @@ namespace WEBTUYENSINH_BACHNGHE.Controllers
         {
             if (file == null || file.ContentLength == 0) return null;
 
-            string ext = Path.GetExtension(file.FileName)?.ToLower();
-            string[] allowed = { ".jpg", ".jpeg", ".png", ".pdf" };
-            if (!allowed.Contains(ext)) return null;
+            string ext = Path.GetExtension(file.FileName)?.ToLowerInvariant();
+            if (string.IsNullOrEmpty(ext) || !AllowedMinhChungExtensions.Contains(ext)) return null;
+            if (file.ContentLength > MaxMinhChungSizeBytes) return null;
 
             string folderVirtual = "/Uploads/MinhChung/";
             string folderPhysical = Server.MapPath("~" + folderVirtual);

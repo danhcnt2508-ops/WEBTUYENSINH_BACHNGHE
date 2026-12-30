@@ -16,12 +16,12 @@
         </div>
     }
 
-    @using (Html.BeginForm("NopHoSo", "HoSoTuyenSinh", FormMethod.Post, new { enctype = "multipart/form-data" }))
+    @using (Html.BeginForm("NopHoSo", "HoSoTuyenSinh", FormMethod.Post, new { enctype = "multipart/form-data", id = "formNopHoSo" }))
     {
         @Html.AntiForgeryToken()
 
         <div class="card shadow-sm mb-4">
-            <div class="card-header bg-light fw-bold">1. Chọn Đợt tuyển sinh & Nguyện vọng (NV1 bắt buộc, NV2-NV3 tùy chọn)</div>
+            <div class="card-header bg-light fw-bold">1. Chọn Đợt tuyển sinh &amp; Nguyện vọng (NV1 bắt buộc, NV2-NV3 tùy chọn)</div>
             <div class="card-body">
                 <div class="mb-3">
                     <label class="form-label fw-semibold">Đợt tuyển sinh đang mở *</label>
@@ -37,20 +37,25 @@
                         <div class="col-md-6">
                             <label class="form-label small mb-1">Ngành đào tạo</label>
                             @Html.DropDownList("NganhID", (SelectList)ViewBag.NganhList, "-- Chọn ngành đào tạo --",
-                                i == 1 ? (object)new { @class = "form-select form-select-sm", required = "required" } : new { @class = "form-select form-select-sm" })
+                                i == 1
+                                    ? (object)new { @class = "form-select form-select-sm nv-nganh", data_nv = i, required = "required" }
+                                    : new { @class = "form-select form-select-sm nv-nganh", data_nv = i })
                         </div>
                         <div class="col-md-4">
                             <label class="form-label small mb-1">Tổ hợp xét tuyển</label>
                             @Html.DropDownList("ToHopID", (SelectList)ViewBag.ToHopList, "-- Chọn tổ hợp --",
-                                i == 1 ? (object)new { @class = "form-select form-select-sm", required = "required" } : new { @class = "form-select form-select-sm" })
+                                i == 1
+                                    ? (object)new { @class = "form-select form-select-sm nv-tohop", data_nv = i, required = "required" }
+                                    : new { @class = "form-select form-select-sm nv-tohop", data_nv = i })
                         </div>
                     </div>
                 }
+                <div id="nvValidationAlert" class="alert alert-danger py-2 mt-2 mb-0 d-none" role="alert"></div>
             </div>
         </div>
 
         <div class="card shadow-sm mb-4">
-            <div class="card-header bg-light fw-bold">2. Thông tin Điểm học bạ & Tải tệp Minh chứng (JPG, PNG, PDF &lt; 5MB)</div>
+            <div class="card-header bg-light fw-bold">2. Thông tin Điểm học bạ &amp; Tải tệp Minh chứng (JPG, PNG, PDF &lt; 5MB)</div>
             <div class="card-body">
                 <div class="row g-3 mb-3">
                     <div class="col-md-3">
@@ -61,11 +66,11 @@
                         </select>
                     </div>
                     <div class="col-md-3">
-                        <label class="form-label">Điểm TB Môn 1 (Toán) *</label>
+                        <label class="form-label">Điểm TB Môn 1 *</label>
                         <input type="number" step="0.01" min="0" max="10" name="DiemTBMMon1" class="form-control" required />
                     </div>
                     <div class="col-md-3">
-                        <label class="form-label">Điểm TB Môn 2 (Văn) *</label>
+                        <label class="form-label">Điểm TB Môn 2 *</label>
                         <input type="number" step="0.01" min="0" max="10" name="DiemTBMMon2" class="form-control" required />
                     </div>
                     <div class="col-md-3">
@@ -92,6 +97,8 @@
                         <input type="file" name="FileCCCDSau" class="form-control" accept=".jpg,.jpeg,.png" required />
                     </div>
                 </div>
+
+                <div id="fileValidationAlert" class="alert alert-danger py-2 mt-3 mb-0 d-none" role="alert"></div>
             </div>
         </div>
 
@@ -102,16 +109,119 @@
 <script>
     (function () {
         var maxFileSize = 5 * 1024 * 1024; // 5MB
-        var fileInputs = document.querySelectorAll('input[type="file"]');
+        var allowedExts = /\.(jpg|jpeg|png|pdf)$/i;
+        var invalidFileMsg = 'Chỉ chấp nhận định dạng .jpg, .png, .pdf và dung lượng tối đa cho phép là 5MB cho 1 tệp minh chứng.';
 
-        fileInputs.forEach(function (input) {
-            input.addEventListener('change', function () {
-                var file = this.files && this.files[0];
-                if (file && file.size > maxFileSize) {
-                    alert('Tệp "' + file.name + '" vượt quá dung lượng cho phép (tối đa 5MB). Vui lòng chọn tệp khác.');
-                    this.value = '';
-                }
+        var form = document.getElementById('formNopHoSo') || document.querySelector('form[action*="NopHoSo"]') || document.querySelector('form');
+        var fileInputs = document.querySelectorAll('input[type="file"]');
+        var fileAlertBox = document.getElementById('fileValidationAlert');
+
+        function showFileError(msg) {
+            if (fileAlertBox) {
+                fileAlertBox.innerHTML = msg;
+                fileAlertBox.classList.remove('d-none');
+            }
+        }
+
+        function clearFileError() {
+            if (fileAlertBox) {
+                fileAlertBox.innerHTML = '';
+                fileAlertBox.classList.add('d-none');
+            }
+        }
+
+        function validateFileInput(input) {
+            var file = input.files && input.files[0];
+            if (!file) return true;
+
+            if (!allowedExts.test(file.name) || file.size > maxFileSize) {
+                input.value = '';
+                showFileError('Tệp "<strong>' + file.name + '</strong>" không hợp lệ. ' + invalidFileMsg);
+                alert(invalidFileMsg);
+                return false;
+            }
+            return true;
+        }
+
+        fileInputs.forEach(function(input) {
+            input.addEventListener('change', function() {
+                clearFileError();
+                validateFileInput(this);
             });
         });
+
+        var nganhSelects = document.querySelectorAll('.nv-nganh');
+        var toHopSelects = document.querySelectorAll('.nv-tohop');
+        var alertBox = document.getElementById('nvValidationAlert');
+
+        function validateNguyenVong() {
+            var errors = [];
+            var selected = [];
+
+            for (var i = 0; i < nganhSelects.length; i++) {
+                var nv = i + 1;
+                var nganhVal = nganhSelects[i].value;
+                var toHopVal = toHopSelects[i].value;
+
+                if (nganhVal && toHopVal) {
+                    selected.push({ nv: nv, nganh: nganhVal, toHop: toHopVal });
+                } else if (nganhVal || toHopVal) {
+                    errors.push('Nguyện vọng ' + nv + ' chưa chọn đầy đủ cả Ngành đào tạo và Tổ hợp xét tuyển.');
+                }
+            }
+
+            for (var a = 0; a < selected.length; a++) {
+                for (var b = a + 1; b < selected.length; b++) {
+                    if (selected[a].nganh === selected[b].nganh && selected[a].toHop === selected[b].toHop) {
+                        errors.push(
+                            'Nguyện vọng ' + selected[a].nv + ' và Nguyện vọng ' + selected[b].nv +
+                            ' đang trùng cùng ngành và tổ hợp xét tuyển. Vui lòng chọn lại.'
+                        );
+                    } else if (selected[a].nganh === selected[b].nganh) {
+                        errors.push(
+                            'Nguyện vọng ' + selected[a].nv + ' và Nguyện vọng ' + selected[b].nv +
+                            ' đang trùng cùng một ngành đào tạo. Vui lòng chọn lại.'
+                        );
+                    }
+                }
+            }
+
+            if (alertBox) {
+                if (errors.length > 0) {
+                    alertBox.innerHTML = errors.join('<br />');
+                    alertBox.classList.remove('d-none');
+                } else {
+                    alertBox.innerHTML = '';
+                    alertBox.classList.add('d-none');
+                }
+            }
+
+            return errors;
+        }
+
+        nganhSelects.forEach(function(el) { el.addEventListener('change', validateNguyenVong); });
+        toHopSelects.forEach(function(el) { el.addEventListener('change', validateNguyenVong); });
+
+        if (form) {
+            form.addEventListener('submit', function(e) {
+                clearFileError();
+                var fileValid = true;
+                fileInputs.forEach(function (input) {
+                    if (!validateFileInput(input)) {
+                        fileValid = false;
+                    }
+                }); 
+                if(!fileValid) {
+                    e.preventDefault();
+                    return;
+                }
+
+                var errors = validateNguyenVong();
+                if (errors.length > 0) {
+                    e.preventDefault();
+                    alert(errors.join('\n'));
+                }
+            });
+        }
     })();
 </script>
