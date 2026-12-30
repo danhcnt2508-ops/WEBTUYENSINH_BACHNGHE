@@ -296,7 +296,7 @@ namespace WEBTUYENSINH_BACHNGHE.Controllers
             tk.TrangThaiKhoa = TrangThaiKhoa;
             if (daDatLaiMatKhau)
             {
-                tk.MatKhauHash = SecurityHelper.ComputeSha256Hash(cleanNewPass);
+                tk.MatKhauHash = SecurityHelper.HashPassword(cleanNewPass);
             }
 
             var giaTriMoi = new

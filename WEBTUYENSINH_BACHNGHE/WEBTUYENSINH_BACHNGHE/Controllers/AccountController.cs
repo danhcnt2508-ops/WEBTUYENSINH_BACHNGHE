@@ -44,12 +44,12 @@ namespace WEBTUYENSINH_BACHNGHE.Controllers
             }
 
             string cleanUser = tenDangNhap.Trim();
-            string hashedPassword = SecurityHelper.ComputeSha256Hash(matKhau.Trim());
+            string cleanPass = matKhau.Trim();
 
             var taiKhoan = db.Set<TaiKhoan>()
-                             .FirstOrDefault(t => t.TenDangNhap == cleanUser && t.MatKhauHash == hashedPassword);
+                             .FirstOrDefault(t => t.TenDangNhap == cleanUser);
 
-            if (taiKhoan == null)
+            if (taiKhoan == null || !SecurityHelper.VerifyPassword(cleanPass, taiKhoan.MatKhauHash, out bool needsRehash))
             {
                 ViewBag.Error = "Tên đăng nhập hoặc mật khẩu không chính xác.";
                 return View();
@@ -61,6 +61,12 @@ namespace WEBTUYENSINH_BACHNGHE.Controllers
                 return View();
             }
 
+            // Tự động nâng cấp hash cũ (SHA-256) hoặc iterations thấp sang PBKDF2$100000$
+            if (needsRehash)
+            {
+                taiKhoan.MatKhauHash = SecurityHelper.HashPassword(cleanPass);
+                db.SaveChanges();
+            }
             // Lấy thông tin Vai trò và Họ tên hiển thị (Cán bộ hoặc Thí sinh)
             var vaiTro = db.Set<VaiTro>().Find(taiKhoan.VaiTroID);
             string hoTenHienThi = cleanUser;
@@ -247,7 +253,7 @@ namespace WEBTUYENSINH_BACHNGHE.Controllers
                     var taiKhoanMoi = new TaiKhoan
                     {
                         TenDangNhap = cleanCCCD, // Quy ước chuẩn: TenDangNhap của thí sinh chính là SoCCCD
-                        MatKhauHash = SecurityHelper.ComputeSha256Hash(MatKhau.Trim()),
+                        MatKhauHash = SecurityHelper.HashPassword(MatKhau.Trim()),
                         LoaiTaiKhoan = "ThiSinh",
                         CanBoID = null,
                         ThiSinhID = thiSinhMoi.ThiSinhID,
@@ -256,7 +262,7 @@ namespace WEBTUYENSINH_BACHNGHE.Controllers
                         TrangThaiKhoa = false
                     };
 
-                    db.Set<TaiKhoan>().Add(taiKhoanMoi);
+                        db.Set<TaiKhoan>().Add(taiKhoanMoi);
                     db.SaveChanges(); // Sinh TaiKhoanID
 
                     // Ghi Audit Log khởi tạo tài khoản thí sinh

@@ -3,12 +3,16 @@
   "WorkspaceRootPath": "C:\\Users\\Laptop\\Downloads\\WEBTUYENSINH_BACHNGHE\\WEBTUYENSINH_BACHNGHE\\",
   "Documents": [
     {
-      "AbsoluteMoniker": "D:0:0:{4566243A-882E-44B7-8E30-D935C8C5B7D4}|WEBTUYENSINH_BACHNGHE\\WEBTUYENSINH_BACHNGHE.csproj|c:\\users\\laptop\\downloads\\webtuyensinh_bachnghe\\webtuyensinh_bachnghe\\webtuyensinh_bachnghe\\controllers\\tuvancontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{4566243A-882E-44B7-8E30-D935C8C5B7D4}|WEBTUYENSINH_BACHNGHE\\WEBTUYENSINH_BACHNGHE.csproj|solutionrelative:webtuyensinh_bachnghe\\controllers\\tuvancontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+      "AbsoluteMoniker": "D:0:0:{4566243A-882E-44B7-8E30-D935C8C5B7D4}|WEBTUYENSINH_BACHNGHE\\WEBTUYENSINH_BACHNGHE.csproj|c:\\users\\laptop\\downloads\\webtuyensinh_bachnghe\\webtuyensinh_bachnghe\\webtuyensinh_bachnghe\\controllers\\accountcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{4566243A-882E-44B7-8E30-D935C8C5B7D4}|WEBTUYENSINH_BACHNGHE\\WEBTUYENSINH_BACHNGHE.csproj|solutionrelative:webtuyensinh_bachnghe\\controllers\\accountcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{4566243A-882E-44B7-8E30-D935C8C5B7D4}|WEBTUYENSINH_BACHNGHE\\WEBTUYENSINH_BACHNGHE.csproj|c:\\users\\laptop\\downloads\\webtuyensinh_bachnghe\\webtuyensinh_bachnghe\\webtuyensinh_bachnghe\\helpers\\piimaskinghelper.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{4566243A-882E-44B7-8E30-D935C8C5B7D4}|WEBTUYENSINH_BACHNGHE\\WEBTUYENSINH_BACHNGHE.csproj|solutionrelative:webtuyensinh_bachnghe\\helpers\\piimaskinghelper.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+      "AbsoluteMoniker": "D:0:0:{4566243A-882E-44B7-8E30-D935C8C5B7D4}|WEBTUYENSINH_BACHNGHE\\WEBTUYENSINH_BACHNGHE.csproj|c:\\users\\laptop\\downloads\\webtuyensinh_bachnghe\\webtuyensinh_bachnghe\\webtuyensinh_bachnghe\\controllers\\quanlytaikhoancontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{4566243A-882E-44B7-8E30-D935C8C5B7D4}|WEBTUYENSINH_BACHNGHE\\WEBTUYENSINH_BACHNGHE.csproj|solutionrelative:webtuyensinh_bachnghe\\controllers\\quanlytaikhoancontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{4566243A-882E-44B7-8E30-D935C8C5B7D4}|WEBTUYENSINH_BACHNGHE\\WEBTUYENSINH_BACHNGHE.csproj|c:\\users\\laptop\\downloads\\webtuyensinh_bachnghe\\webtuyensinh_bachnghe\\webtuyensinh_bachnghe\\helpers\\securityhelper.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{4566243A-882E-44B7-8E30-D935C8C5B7D4}|WEBTUYENSINH_BACHNGHE\\WEBTUYENSINH_BACHNGHE.csproj|solutionrelative:webtuyensinh_bachnghe\\helpers\\securityhelper.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     }
   ],
   "DocumentGroupContainers": [
@@ -18,32 +22,45 @@
       "DocumentGroups": [
         {
           "DockedWidth": 200,
-          "SelectedChildIndex": 0,
+          "SelectedChildIndex": 1,
           "Children": [
             {
               "$type": "Document",
-              "DocumentIndex": 0,
-              "Title": "TuVanController.cs",
-              "DocumentMoniker": "C:\\Users\\Laptop\\Downloads\\WEBTUYENSINH_BACHNGHE\\WEBTUYENSINH_BACHNGHE\\WEBTUYENSINH_BACHNGHE\\Controllers\\TuVanController.cs",
-              "RelativeDocumentMoniker": "WEBTUYENSINH_BACHNGHE\\Controllers\\TuVanController.cs",
-              "ToolTip": "C:\\Users\\Laptop\\Downloads\\WEBTUYENSINH_BACHNGHE\\WEBTUYENSINH_BACHNGHE\\WEBTUYENSINH_BACHNGHE\\Controllers\\TuVanController.cs",
-              "RelativeToolTip": "WEBTUYENSINH_BACHNGHE\\Controllers\\TuVanController.cs",
-              "ViewState": "AgIAAOIAAAAAAAAAAADwv7AAAAAnAAAAAAAAAA==",
+              "DocumentIndex": 1,
+              "Title": "QuanLyTaiKhoanController.cs",
+              "DocumentMoniker": "C:\\Users\\Laptop\\Downloads\\WEBTUYENSINH_BACHNGHE\\WEBTUYENSINH_BACHNGHE\\WEBTUYENSINH_BACHNGHE\\Controllers\\QuanLyTaiKhoanController.cs",
+              "RelativeDocumentMoniker": "WEBTUYENSINH_BACHNGHE\\Controllers\\QuanLyTaiKhoanController.cs",
+              "ToolTip": "C:\\Users\\Laptop\\Downloads\\WEBTUYENSINH_BACHNGHE\\WEBTUYENSINH_BACHNGHE\\WEBTUYENSINH_BACHNGHE\\Controllers\\QuanLyTaiKhoanController.cs",
+              "RelativeToolTip": "WEBTUYENSINH_BACHNGHE\\Controllers\\QuanLyTaiKhoanController.cs",
+              "ViewState": "AgIAABEBAAAAAAAAAAAQwCoBAABKAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-12-30T04:03:48.942Z",
+              "WhenOpened": "2026-12-30T08:04:17.338Z",
               "EditorCaption": ""
             },
             {
               "$type": "Document",
-              "DocumentIndex": 1,
-              "Title": "PiiMaskingHelper.cs",
-              "DocumentMoniker": "C:\\Users\\Laptop\\Downloads\\WEBTUYENSINH_BACHNGHE\\WEBTUYENSINH_BACHNGHE\\WEBTUYENSINH_BACHNGHE\\Helpers\\PiiMaskingHelper.cs",
-              "RelativeDocumentMoniker": "WEBTUYENSINH_BACHNGHE\\Helpers\\PiiMaskingHelper.cs",
-              "ToolTip": "C:\\Users\\Laptop\\Downloads\\WEBTUYENSINH_BACHNGHE\\WEBTUYENSINH_BACHNGHE\\WEBTUYENSINH_BACHNGHE\\Helpers\\PiiMaskingHelper.cs",
-              "RelativeToolTip": "WEBTUYENSINH_BACHNGHE\\Helpers\\PiiMaskingHelper.cs",
-              "ViewState": "AgIAAGcAAAAAAAAAAADwvxgAAAASAAAAAAAAAA==",
+              "DocumentIndex": 0,
+              "Title": "AccountController.cs",
+              "DocumentMoniker": "C:\\Users\\Laptop\\Downloads\\WEBTUYENSINH_BACHNGHE\\WEBTUYENSINH_BACHNGHE\\WEBTUYENSINH_BACHNGHE\\Controllers\\AccountController.cs",
+              "RelativeDocumentMoniker": "WEBTUYENSINH_BACHNGHE\\Controllers\\AccountController.cs",
+              "ToolTip": "C:\\Users\\Laptop\\Downloads\\WEBTUYENSINH_BACHNGHE\\WEBTUYENSINH_BACHNGHE\\WEBTUYENSINH_BACHNGHE\\Controllers\\AccountController.cs",
+              "RelativeToolTip": "WEBTUYENSINH_BACHNGHE\\Controllers\\AccountController.cs",
+              "ViewState": "AgIAABsAAAAAAAAAAAAkwEQAAAANAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-12-30T03:28:47.143Z",
+              "WhenOpened": "2026-12-30T07:51:17.276Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 2,
+              "Title": "SecurityHelper.cs",
+              "DocumentMoniker": "C:\\Users\\Laptop\\Downloads\\WEBTUYENSINH_BACHNGHE\\WEBTUYENSINH_BACHNGHE\\WEBTUYENSINH_BACHNGHE\\Helpers\\SecurityHelper.cs",
+              "RelativeDocumentMoniker": "WEBTUYENSINH_BACHNGHE\\Helpers\\SecurityHelper.cs",
+              "ToolTip": "C:\\Users\\Laptop\\Downloads\\WEBTUYENSINH_BACHNGHE\\WEBTUYENSINH_BACHNGHE\\WEBTUYENSINH_BACHNGHE\\Helpers\\SecurityHelper.cs",
+              "RelativeToolTip": "WEBTUYENSINH_BACHNGHE\\Helpers\\SecurityHelper.cs",
+              "ViewState": "AgIAAKwAAAAAAAAAAAAwwM8AAAArAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-30T07:19:50.002Z",
               "EditorCaption": ""
             }
           ]
